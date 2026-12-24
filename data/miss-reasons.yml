@@ -59,11 +59,12 @@
   reason: rule logic did not match
   say: PowerView function; the rule looks for the word PowerView, not for its functions
 1ac61e8284142147 T1059:
-  reason: no rule for that variant
-  say: commands that list the domain
+  reason: rule logic did not match
+  say: commands that list the domain, one of them a PowerView function; the rule looks for the word PowerView, not for its functions
 1c8afc387daee51d T1059:
-  reason: no rule for that variant
-  say: a cloud provider's script that starts and stops services
+  reason: rule logic did not match
+  say: only a signed script of the cloud provider
+  step_seen: false
 2349326b9042ba21 T1059:
   reason: no rule for that variant
   say: download and run on a command line (irm and iex); the download rule only reads script blocks
@@ -75,7 +76,7 @@
   say: PowerShell remoting turned on
 23f802141a9dc33c T1021:
   reason: no rule for that variant
-  say: batch file around a default RDP file; the RDP rule reads logons on the target
+  say: batch file named test_rdp.bat; the RDP rule reads logons on the target
 250282b2b0ccfe81 T1547:
   reason: no rule for that variant
   say: BootExecute value
@@ -147,7 +148,7 @@
   say: 'wmiexec and smbexec: cmd.exe started by WmiPrvSE.exe and services.exe'
 44d9f8b1c6d7e292 T1053:
   reason: no rule for that variant
-  say: Ftp.exe started by the service that runs scheduled tasks
+  say: Ftp.exe started by svchost.exe; the rules look for tasks being created
 46f7cd8e006fd626 T1021:
   reason: rule logic did not match
   say: only start-up processes and logons that are not RDP
@@ -208,7 +209,7 @@
   say: task created with at.exe; the command line rule only covers schtasks
 5a4b56945aa8474b T1562:
   reason: no rule for that variant
-  say: Defender's menus and event trace settings changed; the rules look for other values
+  say: Defender menus changed and its event trace loggers switched off; no rule covers these keys
 5ba1fd612063a04c T1547:
   reason: no rule for that variant
   say: LSASS driver value
@@ -251,8 +252,9 @@
   reason: no rule for that variant
   say: SQL commands with Invoke-Sqlcmd
 6e33c7f4b714863f T1059:
-  reason: no rule for that variant
-  say: files unpacked with expand.exe, started by an installer
+  reason: rule logic did not match
+  say: only files unpacked with expand.exe, started by an installer
+  step_seen: false
 6e87481bcb811ff2 T1059:
   reason: no rule for that variant
   say: cmd.exe with a wmic shadow copy command; no rule covers cmd.exe
@@ -267,7 +269,7 @@
   reason: no rule for that variant
   say: compressed script unpacked in memory and run
 74455199b4784c57 T1021:
-  reason: field mapping
+  reason: rule logic did not match
   say: mmc.exe started over DCOM runs rundll32.exe, which is what the rule looks for, but it also needs the parent command line and event 4688 does not have it
 74a0d3fb973083f0 T1059:
   reason: no rule for that variant
@@ -329,8 +331,8 @@
   say: only the scripts that set up the lab machine
   step_seen: false
 83ae68da1c0adccd T1562:
-  reason: no rule for that variant
-  say: many services disabled with sc config; the rule only covers Defender and the event log
+  reason: rule logic did not match
+  say: many services disabled with sc config; the rules only name Defender and the event log
 841b4bc0bf673cd8 T1558:
   reason: rule logic did not match
   say: RC4 service ticket for a computer account; the rule leaves out services that end in $
@@ -355,8 +357,7 @@
   say: RemCom on the command line of the source machine; the rules look at the new service
 8dae5fcdfb04fd93 T1059:
   reason: rule logic did not match
-  say: only the scripts that set up the lab machine
-  step_seen: false
+  say: PowerShell downloads a remote-control agent and starts it; the rule also needs Invoke-Expression in the same block
 8e6aa4ac6893e467 T1059:
   reason: no rule for that variant
   say: script run with the execution policy RemoteSigned
@@ -471,8 +472,9 @@ bb5dab1e94415268 T1136:
   reason: no rule for that variant
   say: cloud account created with the Azure command line
 bb71e27465ef59d4 T1558:
-  reason: no rule for that variant
-  say: ticket requests by computer accounts, with pre-authentication
+  reason: rule logic did not match
+  say: only ticket requests with pre-authentication and strong encryption, almost all by computer accounts
+  step_seen: false
 be1d3db968635d19 T1059:
   reason: rule logic did not match
   say: SharpHound loaded from memory with [Reflection.Assembly]; the rule only knows the longer name [System.Reflection.Assembly]
@@ -588,7 +590,7 @@ e050a315ccf85303 T1070:
   step_seen: false
 e3a1a1d540d28e4e T1558:
   reason: rule logic did not match
-  say: only set-up commands and start-up processes
+  say: only set-up commands, start-up processes and a remote-control agent; nothing about Kerberos
   step_seen: false
 e48f1861f1aca9cb T1059:
   reason: no rule for that variant
@@ -604,7 +606,7 @@ e6f50e00a97eab28 T1059:
   say: SQL commands with sqlcmd.exe
 e83ff83620cd67fe T1562:
   reason: no rule for that variant
-  say: Defender's start entries, menus and event trace settings removed; the rules look for other values
+  say: Defender start entries and menus removed, and its event trace loggers switched off; no rule covers these keys
 e861bbf5c84d6cfb T1059:
   reason: rule logic did not match
   say: DownloadFile with WebClient; the rule also needs Invoke-Expression in the same block
@@ -621,8 +623,9 @@ f0af80be7365991a T1021:
   reason: no rule for that variant
   say: PowerSploit commands on a command line; no remote service rule names them
 f1834eab3deee7bc T1558:
-  reason: no rule for that variant
-  say: KrbRelayUp; only normal ticket requests with pre-authentication are recorded
+  reason: rule logic did not match
+  say: only ticket requests with pre-authentication
+  step_seen: false
 f1a101015345aa2d T1003:
   reason: no rule for that variant
   say: kernel dump with LiveKD; no rule names it

@@ -258,12 +258,12 @@ def build():
                  + [["All", *(sum(count[x, t] for t in techniques) for x in kinds), sum(count.values())]], len(kinds) + 1)
     unseen = [p for p in pairs if why.get(f"{p['file']} {p['technique']}", {}).get("step_seen") is False]
     out += [f"\"{LIST[1].capitalize()}\" means that none of the technique's rules looks for this way of doing it. \"{LIST[2].capitalize()}\" means that a rule looks for something close, but its conditions leave these events out. "
-            f"In {len(unseen)} of the pairs under \"{LIST[2]}\", the events that the rules read show no step of the technique at all, only things like start-up or set-up. They stay in both rates as missed.", "",
+            f"In {len(unseen)} of the pairs under \"{LIST[2]}\", the events that the rules read show no step of the technique at all, only things like start-up, set-up or unrelated activity. They stay in both rates as missed.", "",
             "Every pair, with the rules that fired or the reason, is in [rule-results-files.md](rule-results-files.md).", "",
             f"Known reader fault: in `{by_id[FAULT]['paths'][0].removeprefix('datasets/attack_techniques/')}` one event was merged into the event before it, so no rule could match it as an event of its own. This was found before the run and affects this file at most.", "",
             "## Alerts on other techniques", "",
             f"Rules fired on files that have none of their techniques in {len(s['cross'])} pairs of rule and file, on {len({i for _, i in s['cross']})} files. "
-            "These are cross-technique alerts, not false positives: recordings often hold several techniques, and only one is in the folder name.", "",
+            "These are cross-technique alerts, not false positives: recordings often hold several techniques, and the folder name usually gives only one.", "",
             "## All 50 rules", "",
             *table(["Group", "Rules"], [[g, sum(x["group"] == g for x in s["rules"])] for g in GROUPS if g != "Error" or any(x["group"] == g for x in s["rules"])], 1),
             f"\"{GROUPS[2]}\" means that files with the rule's event type exist and it matched nothing. It does not prove that a rule is quiet. \"{GROUPS[3]}\" means that no file has its event type. It is not a failure, and not a sign of no false alarms.", "",

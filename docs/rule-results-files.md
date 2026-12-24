@@ -60,7 +60,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1021 | T1021.001/rdp_creation/deafault_rdp_created.log | `48db5e0511cab205` | xml | no | event type not in the file |
 | T1021 | T1021.001/rdp_session_established/4624_10_logon.log | `03a9cef0403dda73` | xml | **yes** | `t1021_rdp_remote_interactive_logon` (16) |
 | T1021 | T1021.001/susp_default_rdp_creation/default_rdp.log | `8167e56244359d72` | xml | no | event type not in the file |
-| T1021 | T1021.001/susp_default_rdp_creation/default_rdp_dropped.log | `23f802141a9dc33c` | xml | no | no rule for that variant: batch file around a default RDP file; the RDP rule reads logons on the target |
+| T1021 | T1021.001/susp_default_rdp_creation/default_rdp_dropped.log | `23f802141a9dc33c` | xml | no | no rule for that variant: batch file named test_rdp.bat; the RDP rule reads logons on the target |
 | T1021 | T1021.001/terminal_server_reg_created/terminal_sever_client_Reg_created.log | `5342e02893436798` | xml | no | event type not in the file |
 | T1021 | T1021.001/unhide_file/unhide_file.log | `e01d3f22c954a724` | xml | no | no rule for that variant: attrib.exe on RDP cache and settings files |
 | T1021 | T1021.002/atomic_red_team/4688_smbexec_windows-security.log | `7955b3f4120d7039` | xml | no | no rule for that variant: smbexec: cmd.exe started by services.exe |
@@ -84,7 +84,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1021 | T1021.003/lateral_movement/windows-powershell.log | `770732e12f9b3324` | text | no | event type not in the file |
 | T1021 | T1021.003/lateral_movement/windows-sysmon.log | `f5708b28b511e303` | xml | no | rule logic did not match: mmc.exe started over DCOM runs calc.exe; the rule only lists shells and script hosts |
 | T1021 | T1021.003/lateral_movement/windows_security_xml.log | `d82650e0e80626cc` | xml | no | no rule for that variant: cmd.exe started by WmiPrvSE.exe |
-| T1021 | T1021.003/lateral_movement_lolbas/windows-security.log | `74455199b4784c57` | text | no | field mapping: mmc.exe started over DCOM runs rundll32.exe, which is what the rule looks for, but it also needs the parent command line and event 4688 does not have it |
+| T1021 | T1021.003/lateral_movement_lolbas/windows-security.log | `74455199b4784c57` | text | no | rule logic did not match: mmc.exe started over DCOM runs rundll32.exe, which is what the rule looks for, but it also needs the parent command line and event 4688 does not have it |
 | T1021 | T1021.003/lateral_movement_lolbas/windows-sysmon.log | `da2b86cd70747a8b` | xml | **yes** | `t1021_dcom_mmc_child_process` (1) |
 | T1021 | T1021.003/lateral_movement_speechruntime/windows-sysmon.log | `cf3358ff725498d5` | xml | no | no rule for that variant: SpeechRuntime.exe started over DCOM runs PowerShell |
 | T1021 | T1021.004/snapattack/snapattack.log | `ff4c18dcc3ca900c` | xml | no | no rule for that variant: SSH client on a command line |
@@ -147,7 +147,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1053 | T1053.005/schtask_system/windows-sysmon.log | `598b761436a1a39b` | xml | **yes** | `t1053_schtasks_create_commandline` (1) |
 | T1053 | T1053.005/schtasks/windows-security.log | `a260d80c6fa8d00b` | text | **yes** | `t1053_scheduled_task_suspicious_action` (2); `t1053_schtasks_create_commandline` (2) |
 | T1053 | T1053.005/schtasks/windows-sysmon.log | `2af70b9815a95c0b` | xml | **yes** | `t1053_schtasks_create_commandline` (2) |
-| T1053 | T1053.005/svchost_lolbas_execution_process_spawn/windows-xml.log | `44d9f8b1c6d7e292` | text + xml | no | no rule for that variant: Ftp.exe started by the service that runs scheduled tasks |
+| T1053 | T1053.005/svchost_lolbas_execution_process_spawn/windows-xml.log | `44d9f8b1c6d7e292` | text + xml | no | no rule for that variant: Ftp.exe started by svchost.exe; the rules look for tasks being created |
 | T1053 | T1053.005/tasksched/windows-security.log | `43de4c250c95ef58` | text | **yes** | `t1053_scheduled_task_suspicious_action` (2) |
 | T1053 | T1053.005/taskschedule/sd_delete_windows-sysmon.log | `dc674b9030db4675` | xml | no | no rule for that variant: security descriptor of tasks deleted from the registry to hide them |
 | T1053 | T1053.005/taskschedule/windows-security-publicpath.log | `0ae8abdceb9589b3` | text | **yes** | `t1053_scheduled_task_suspicious_action` (3) |
@@ -169,7 +169,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059.001/atomic_red_team/enableat_windows-sysmon.log | `277289fa911c6c79` | xml | no | event type not in the file |
 | T1059 | T1059.001/atomic_red_team/get_ciminstance_windows-powershell.log | `3fd8f82c45ba8470` | xml | no | no rule for that variant: system information read from another machine with Get-CimInstance |
 | T1059 | T1059.001/atomic_red_team/irm_powershell.log | `b9112d39b0e88759` | xml | no | no rule for that variant: public IP address and location read with Invoke-RestMethod |
-| T1059 | T1059.001/atomic_red_team/start_stop_service_windows-powershell.log | `1c8afc387daee51d` | xml | no | no rule for that variant: a cloud provider's script that starts and stops services |
+| T1059 | T1059.001/atomic_red_team/start_stop_service_windows-powershell.log | `1c8afc387daee51d` | xml | no | rule logic did not match: no step of the technique seen, only a signed script of the cloud provider |
 | T1059 | T1059.001/atomic_red_team/win32_scheduledjob_windows-powershell.log | `a1ec87412118b5e4` | xml | no | no rule for that variant: scheduled jobs created through WMI |
 | T1059 | T1059.001/atomic_red_team/windows-powershell.log | `e9e52568079c3ad3` | text | **yes** | `t1059_powershell_scriptblock_offensive` (14) |
 | T1059 | T1059.001/atomic_red_team/windows-security-2.log | `3223e7385a0325fc` | xml | no | no rule for that variant: download on a command line; the download rule only reads script blocks |
@@ -188,7 +188,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059.001/malicious_cmd_line_samples/windows-sysmon.log | `64ab32d34f2e6aef` | xml | no | no rule for that variant: long PowerShell script passed through echo on a command line |
 | T1059 | T1059.001/msix_powershell/windows-sysmon.log | `3f349b90eead3e2e` | xml | no | no rule for that variant: script run with a hidden window or without the execution policy |
 | T1059 | T1059.001/powershell_browser_cache_access/windows-powershell.log | `5fb8370d5cf21003` | xml | no | no rule for that variant: script code read out of the browser cache |
-| T1059 | T1059.001/powershell_execution_policy/windows-powershell.log | `8dae5fcdfb04fd93` | text | no | rule logic did not match: no step of the technique seen, only the scripts that set up the lab machine |
+| T1059 | T1059.001/powershell_execution_policy/windows-powershell.log | `8dae5fcdfb04fd93` | text | no | rule logic did not match: PowerShell downloads a remote-control agent and starts it; the rule also needs Invoke-Expression in the same block |
 | T1059 | T1059.001/powershell_execution_policy/windows-security.log | `d7904e836ee3d9f0` | text | no | rule logic did not match: no step of the technique seen, only start-up processes, without command lines |
 | T1059 | T1059.001/powershell_execution_policy/windows-sysmon.log | `7854054b5fa788e7` | xml | **yes** | `t1059_powershell_encoded_command` (12) |
 | T1059 | T1059.001/powershell_execution_policy/windows-system.log | `a9beb302b323a0ff` | text | no | event type not in the file |
@@ -202,7 +202,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059.001/powershell_script_block_logging/domainpolicy.log | `558ec3aac827e285` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
 | T1059 | T1059.001/powershell_script_block_logging/domaintrust.log | `820b94b2bfc79281` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
 | T1059 | T1059.001/powershell_script_block_logging/empire.log | `073f2744f990daeb` | xml | **yes** | `t1059_powershell_scriptblock_offensive` (1) |
-| T1059 | T1059.001/powershell_script_block_logging/enumeration.log | `1ac61e8284142147` | xml | no | no rule for that variant: commands that list the domain |
+| T1059 | T1059.001/powershell_script_block_logging/enumeration.log | `1ac61e8284142147` | xml | no | rule logic did not match: commands that list the domain, one of them a PowerView function; the rule looks for the word PowerView, not for its functions |
 | T1059 | T1059.001/powershell_script_block_logging/frombase64string.log | `0b1706c621b3c8f6` | xml | no | rule logic did not match: pieces of a script that loads a program into memory; the names the rule looks for are not in these pieces |
 | T1059 | T1059.001/powershell_script_block_logging/getdc.log | `19f47bf683f15e43` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
 | T1059 | T1059.001/powershell_script_block_logging/getdomainuser.log | `5fb96689ee4c94c9` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
@@ -254,7 +254,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059.006/snapattack/snapattack.log | `719454c2f24d90f9` | xml | no | event type not in the file |
 | T1059 | T1059.007/node_execute_js_script/node_execute_js_script.log | `0003b303288f2949` | xml | no | no rule for that variant: Node.js runs a script |
 | T1059 | T1059.007/snapattack/snapattack.log | `dd71c1c02bcc19f1` | xml | no | no rule for that variant: JavaScript through mshta.exe |
-| T1059 | T1059/autoit/cab_files.log | `6e33c7f4b714863f` | xml | no | no rule for that variant: files unpacked with expand.exe, started by an installer |
+| T1059 | T1059/autoit/cab_files.log | `6e33c7f4b714863f` | xml | no | rule logic did not match: no step of the technique seen, only files unpacked with expand.exe, started by an installer |
 | T1059 | T1059/autoit/sysmon.log | `a97cf678542378d2` | xml | no | no rule for that variant: AutoIt script |
 | T1059 | T1059/autoit/windbg_autoit.log | `8504e46faab38a86` | xml | no | no rule for that variant: AutoIt started by a debugger |
 | T1059 | T1059/defender/asr_audit.log | `22bdb374cb93709e` | xml | no | event type not in the file |
@@ -399,7 +399,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1558 | T1558.003/atomic_red_team/windows-powershell.log | `de35267b123491f2` | text | no | event type not in the file |
 | T1558 | T1558.003/atomic_red_team/windows-powershell_kerberos.log | `39b81df623640985` | text | no | event type not in the file |
 | T1558 | T1558.003/atomic_red_team/windows-security.log | `1647b6eb3c96c336` | text | no | rule logic did not match: RC4 service ticket for a computer account; the rule leaves out services that end in $ |
-| T1558 | T1558.003/atomic_red_team/windows-sysmon.log | `e3a1a1d540d28e4e` | xml | no | rule logic did not match: no step of the technique seen, only set-up commands and start-up processes |
+| T1558 | T1558.003/atomic_red_team/windows-sysmon.log | `e3a1a1d540d28e4e` | xml | no | rule logic did not match: no step of the technique seen, only set-up commands, start-up processes and a remote-control agent; nothing about Kerberos |
 | T1558 | T1558.003/atomic_red_team/windows-sysmon_setspn.log | `bfb8c159969b2716` | xml | no | no rule for that variant: service accounts looked up with setspn |
 | T1558 | T1558.003/atomic_red_team/windows-system.log | `c226e7febc575119` | text | no | event type not in the file |
 | T1558 | T1558.003/kerberoasting_spn_request_with_rc4_encryption/windows-xml.log | `fd4d9e35bd909647` | xml | **yes** | `t1558_kerberoasting_rc4_service_ticket` (1) |
@@ -420,9 +420,9 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1558 | T1558.004/powerview/windows-security.log | `118886b1a1da4a7a` | text | **yes** | `t1558_asrep_roasting_no_preauth` (1); `t1558_kerberos_ticket_tool_commandline` (1) |
 | T1558 | T1558/diamond_ticket/security.log | `4e11448ecc4e90be` | xml | **yes** | `t1558_kerberos_ticket_tool_commandline` (1) |
 | T1558 | T1558/diamond_ticket/sysmon.log | `dd71310c83a93917` | xml | **yes** | `t1558_kerberos_ticket_tool_commandline` (1) |
-| T1558 | T1558/krbrelayup/krbrelayup.log | `f1834eab3deee7bc` | text | no | no rule for that variant: KrbRelayUp; only normal ticket requests with pre-authentication are recorded |
+| T1558 | T1558/krbrelayup/krbrelayup.log | `f1834eab3deee7bc` | text | no | rule logic did not match: no step of the technique seen, only ticket requests with pre-authentication |
 | T1558 | T1558/windows_computer_account_created_by_computer_account/windows-xml.log | `b97d044264c5851e` | xml | no | event type not in the file |
-| T1558 | T1558/windows_computer_account_requesting_kerberos_ticket/windows-xml.log | `bb71e27465ef59d4` | xml | no | no rule for that variant: ticket requests by computer accounts, with pre-authentication |
+| T1558 | T1558/windows_computer_account_requesting_kerberos_ticket/windows-xml.log | `bb71e27465ef59d4` | xml | no | rule logic did not match: no step of the technique seen, only ticket requests with pre-authentication and strong encryption, almost all by computer accounts |
 | T1558 | T1558/windows_kerberos_local_successful_logon/windows-xml.log | `e69fc32bb7ec626f` | xml | no | event type not in the file |
 | T1562 | T1562.001/atomic_red_team/Disable-WindowsOptionalFeature-powershell.log | `3668bda1646f0962` | xml | no | no rule for that variant: Defender removed as a Windows feature with PowerShell |
 | T1562 | T1562.001/atomic_red_team/attack_data.json | `eb5209493cd6fdb0` | json | no | no rule for that variant: Sysmon driver unloaded with fltmc |
@@ -438,10 +438,10 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1562 | T1562.001/defender_exclusion_defender_operational_wineventlog/defender_operational_wineventlog.log | `e49ea1bdb0d05ec5` | xml | no | event type not in the file |
 | T1562 | T1562.001/defender_exclusion_powershell/powershell.log | `5ed802ec6e0ae20b` | text | **yes** | `t1562_defender_tampering_scriptblock` (5) |
 | T1562 | T1562.001/defender_exclusion_sysmon/sysmon.log | `9898052d0f26516f` | xml | **yes** | `t1562_defender_tampering_commandline` (4) |
-| T1562 | T1562.001/delete_win_defender_context_menu/sysmon.log | `e83ff83620cd67fe` | xml | no | no rule for that variant: Defender's start entries, menus and event trace settings removed; the rules look for other values |
+| T1562 | T1562.001/delete_win_defender_context_menu/sysmon.log | `e83ff83620cd67fe` | xml | no | no rule for that variant: Defender start entries and menus removed, and its event trace loggers switched off; no rule covers these keys |
 | T1562 | T1562.001/disable-windows-security-defender-features/windefender-bypas-2-sysmon.log | `18281db53af01364` | xml | no | rule logic did not match: many Defender policy values changed, but none of the four the rule lists |
 | T1562 | T1562.001/disable_defender_asr_or_threats/disable_defender_asr_or_threats.log | `ba24768e57d593f7` | xml | no | rule logic did not match: Defender changed with MpPreference commands, but not with the options the rule looks for |
-| T1562 | T1562.001/disable_defender_logging/sysmon.log | `5a4b56945aa8474b` | xml | no | no rule for that variant: Defender's menus and event trace settings changed; the rules look for other values |
+| T1562 | T1562.001/disable_defender_logging/sysmon.log | `5a4b56945aa8474b` | xml | no | no rule for that variant: Defender menus changed and its event trace loggers switched off; no rule covers these keys |
 | T1562 | T1562.001/disable_defender_operational_wineventlog/disable_defender_component.log | `b57d92104547cd02` | xml | no | event type not in the file |
 | T1562 | T1562.001/disable_defender_operational_wineventlog/disable_defender_rtm.log | `03c698ff69b9b7af` | xml | no | event type not in the file |
 | T1562 | T1562.001/disable_gpo/windows-security-xml.log | `920ab550d523392a` | xml | **yes** | `t1562_audit_policy_or_eventlog_tampering_security` (1) |
@@ -450,7 +450,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1562 | T1562.001/powershell_windows_defender_exclusion_commands/windows-xml.log | `5588af068a93d3d2` | xml | **yes** | `t1562_defender_tampering_scriptblock` (1) |
 | T1562 | T1562.001/pwh_defender_disabling/windows-sysmon.log | `8ab3d091f0a6fa2c` | xml | **yes** | `t1562_defender_tampering_commandline` (9) |
 | T1562 | T1562.001/rmdir_defender_pwsh/powershell.log | `458ccfd47f7135bc` | text | **yes** | `t1562_defender_tampering_scriptblock` (3) |
-| T1562 | T1562.001/sc_service_start_disabled/windows-sysmon.log | `83ae68da1c0adccd` | xml | no | no rule for that variant: many services disabled with sc config; the rule only covers Defender and the event log |
+| T1562 | T1562.001/sc_service_start_disabled/windows-sysmon.log | `83ae68da1c0adccd` | xml | no | rule logic did not match: many services disabled with sc config; the rules only name Defender and the event log |
 | T1562 | T1562.001/snapattack/snapattack.log | `bc19e0c681cb3994` | xml | no | event type not in the file |
 | T1562 | T1562.001/taskkill/taskkill_im.log | `47f313998031e200` | xml | no | no rule for that variant: process ended with taskkill |
 | T1562 | T1562.001/taskkill_browser/braodo_taskkill.log | `7dc469cf85d0d9c7` | xml | no | no rule for that variant: browsers ended with taskkill |

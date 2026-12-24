@@ -55,21 +55,21 @@ The reasons come from the list in the plan and were chosen after the run. "Event
 | Technique | event type not in the file | no rule for that variant | rule logic did not match | field mapping | Missed |
 |---|---:|---:|---:|---:|---:|
 | T1003 | 7 | 10 | 9 | 2 | 28 |
-| T1021 | 13 | 19 | 8 | 1 | 41 |
+| T1021 | 13 | 19 | 9 | 0 | 41 |
 | T1047 | 10 | 3 | 3 | 0 | 16 |
 | T1053 | 10 | 4 | 8 | 0 | 22 |
-| T1059 | 14 | 64 | 15 | 0 | 93 |
+| T1059 | 14 | 61 | 18 | 0 | 93 |
 | T1070 | 12 | 7 | 2 | 0 | 21 |
 | T1098 | 5 | 1 | 0 | 0 | 6 |
 | T1110 | 3 | 0 | 0 | 0 | 3 |
 | T1136 | 5 | 2 | 0 | 0 | 7 |
 | T1543 | 1 | 4 | 5 | 0 | 10 |
 | T1547 | 7 | 11 | 2 | 0 | 20 |
-| T1558 | 15 | 3 | 6 | 0 | 24 |
-| T1562 | 14 | 20 | 5 | 0 | 39 |
-| All | 116 | 148 | 63 | 3 | 330 |
+| T1558 | 15 | 1 | 8 | 0 | 24 |
+| T1562 | 14 | 19 | 6 | 0 | 39 |
+| All | 116 | 142 | 70 | 2 | 330 |
 
-"No rule for that variant" means that none of the technique's rules looks for this way of doing it. "Rule logic did not match" means that a rule looks for something close, but its conditions leave these events out. In 22 of the pairs under "rule logic did not match", the events that the rules read show no step of the technique at all, only things like start-up or set-up. They stay in both rates as missed.
+"No rule for that variant" means that none of the technique's rules looks for this way of doing it. "Rule logic did not match" means that a rule looks for something close, but its conditions leave these events out. In 25 of the pairs under "rule logic did not match", the events that the rules read show no step of the technique at all, only things like start-up, set-up or unrelated activity. They stay in both rates as missed.
 
 Every pair, with the rules that fired or the reason, is in [rule-results-files.md](rule-results-files.md).
 
@@ -77,7 +77,7 @@ Known reader fault: in `T1003/credential_extraction/logLiveKDFullKernelDump.log`
 
 ## Alerts on other techniques
 
-Rules fired on files that have none of their techniques in 190 pairs of rule and file, on 91 files. These are cross-technique alerts, not false positives: recordings often hold several techniques, and only one is in the folder name.
+Rules fired on files that have none of their techniques in 190 pairs of rule and file, on 91 files. These are cross-technique alerts, not false positives: recordings often hold several techniques, and the folder name usually gives only one.
 
 ## All 50 rules
 

@@ -9,7 +9,7 @@ Status: Phases 0 to 5. Five of the eight cases are done, and the 50 detection ru
 - **Phase 2, the plan:** [PREREG.md](PREREG.md) fixes 8 cases, what counts as found in each, and how 50 detection rules will be tested, before any of it is run. It is in force from the git tag `cases-v1`. [docs/rule-coverage.md](docs/rule-coverage.md) shows what the held-out data can and cannot test.
 - **Phase 3, ingestion:** the case files and the held-out files are loaded by script, and the row count of every file is compared with the catalogue. The reader and all 50 queries were first tested on made-up events. See [docs/ingestion.md](docs/ingestion.md).
 - **Phase 4, investigations:** cases C1 to C5 are done as known-answer exercises, with queries, a timeline and an incident report for each. The scores, misses included, are in [reports/README.md](reports/README.md). Cases H1 to H3 are reserved for hands-on work and have not been queried.
-- **Phase 5, rules:** the 50 frozen rules ran once, unchanged, on 465 held-out files. They detected 143 of 473 scored pairs of file and technique (30.2%), or 40.1% of the 357 pairs where a rule could read the file. Results by technique and format, every miss with a reason, and what these numbers do not show are in [docs/rule-results.md](docs/rule-results.md).
+- **Phase 5, rules:** the 50 frozen rules ran once, unchanged, on 465 held-out files. They detected 143 of 473 scored pairs of file and technique (30.2%), or 40.1% of the 357 pairs where the file has an event type that a rule for the technique reads. Results by technique and format, every miss with a reason, and what these numbers do not show are in [docs/rule-results.md](docs/rule-results.md).
 - **Next:** a runbook for the three reserved cases.
 
 The engine is an Azure Data Explorer free cluster. It uses the same query language as Microsoft Sentinel, but it is not Sentinel.
@@ -53,12 +53,11 @@ The cluster depends on one Microsoft account and a free service, so it can disap
 
 ```
 .venv\Scripts\python scripts\ruletest.py test
-.venv\Scripts\python scripts\ruletest.py run "after harness fix"
 .venv\Scripts\python scripts\ruletest.py report
 .venv\Scripts\python scripts\ruletest.py check
 ```
 
-`test` checks the scoring on made-up results. `run` needs a sign-in and a committed working tree; it checks the frozen files and the loaded table first, and saves every run in `evidence/rules/`. The first complete run is the result and cannot be repeated under its own label, so a later run needs one of the two labels from the plan. `report` builds the two result pages from the first run and from the reasons in `data/miss-reasons.yml`. `check` works offline. It cannot judge whether a reason is right; that needs a reader.
+`test` checks the scoring on made-up results. The run itself was `ruletest.py run`, which needs a sign-in and a committed working tree, checks the frozen files and the loaded table first, and saves every run in `evidence/rules/`. It refuses a second run under the same label: the plan only allows later runs after tuning or after a logged fix of the scoring code, labelled `"after tuning"` or `"after harness fix"`. `report` builds the two result pages from the first run and from the reasons in `data/miss-reasons.yml`. `check` works offline. It cannot judge whether a reason is right; that needs a reader.
 
 ## Check the sources
 
