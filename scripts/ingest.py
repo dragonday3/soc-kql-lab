@@ -482,7 +482,14 @@ def report():
     span = lambda a, b: a if a == b else f"{a} to {b}"
     for f in last["CaseEvents"]["files"]:
         out.append(f"| {case[f['source'], f['path']]} | `{f['file_id']}` | {f['path'].rsplit('/', 1)[-1]} | {f['catalogue']:,} | {f['loaded']:,} | {span(f['first'], f['last'])} | {span(f['catalogue_first'], f['catalogue_last'])} |")
+    known = next(f for f in last["HeldOut"]["files"] if f["path"].endswith("/logLiveKDFullKernelDump.log"))
     out += ["", "Dates can differ by a day: the catalogue counts days as the file writes them, and some files write local time. The table uses UTC where the file gives it.", "",
+            "## Known reader fault", "",
+            f"In `{known['path']}` (`{known['file_id']}`), one event is not a row of its own. The file holds 24 events in Splunk's text format, but the table has {known['loaded']}. "
+            "The time line of the sixth event has no AM or PM, so the reader does not see that a new event starts there, and its text ends up inside the event before it (`EventIndex` 4).", "",
+            "The count above still matches, because the catalogue was made with the same time pattern. So \"matches the catalogue\" does not prove that nothing was missed. "
+            "This one was found by counting the `LogName=` lines in the raw text files, and it is the only case in the 153 held-out files that contain text events. "
+            "It can affect the result of this file at most. The reader is frozen and was not changed.", "",
             "## Mismatches", ""]
     out += [f"- Run {n}: {p}" for n, r in enumerate(runs, 1) for p in problems(r)] or ["None in any run."]
     (ROOT / "docs" / "ingestion.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")

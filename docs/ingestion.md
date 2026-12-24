@@ -81,6 +81,12 @@ The count for every file is in `evidence/ingestion.json`.
 
 Dates can differ by a day: the catalogue counts days as the file writes them, and some files write local time. The table uses UTC where the file gives it.
 
+## Known reader fault
+
+In `datasets/attack_techniques/T1003/credential_extraction/logLiveKDFullKernelDump.log` (`f1a101015345aa2d`), one event is not a row of its own. The file holds 24 events in Splunk's text format, but the table has 23. The time line of the sixth event has no AM or PM, so the reader does not see that a new event starts there, and its text ends up inside the event before it (`EventIndex` 4).
+
+The count above still matches, because the catalogue was made with the same time pattern. So "matches the catalogue" does not prove that nothing was missed. This one was found by counting the `LogName=` lines in the raw text files, and it is the only case in the 153 held-out files that contain text events. It can affect the result of this file at most. The reader is frozen and was not changed.
+
 ## Mismatches
 
 None in any run.

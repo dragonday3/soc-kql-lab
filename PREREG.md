@@ -481,3 +481,10 @@ No frozen file, query, case or rule has been changed.
 - *Correction:* the entry above first said that the rewritten date is always the same moment in UTC. That is wrong for a time without a zone: it gets a `Z` although it may be local time.
 - *Added field:* some case files give both a UTC time and local times. `TimeCreated` is the UTC one. The local ones are kept in `EventData`, for example as `EventTime` (added by the loader) and `EventReceivedTime`, and because of the point above they end in `Z` without being UTC. Timelines must use `TimeCreated`.
 - *Test extended after a review:* near misses, more branches, and the exact number of matching events per file. All 50 queries passed. The test used its own table, not the loaded data.
+
+**2026-12-24, before any rule was run on held-out data and before any investigation query.**
+
+- *Known reader fault:* in `datasets/attack_techniques/T1003/credential_extraction/logLiveKDFullKernelDump.log`, one event is merged into the event before it. The file holds 24 events in the text format; the reader finds 23. The time line of the sixth event has no AM or PM, so `scripts/events.py` does not see that a new event starts there. The merged event is a 4624, and its text is now part of a 4634 event.
+- *Why the row counts did not show it:* `data/sources.yml` and `data/heldout.yml` were made with the same time pattern, so both sides miss the same event. The match in `docs/ingestion.md` is a match against that catalogue. Counting the `LogName=` lines in the raw text files showed the difference. No other held-out file has it.
+- *Effect:* at most the result of this one file. A rule that looks for 4624 cannot match the merged event.
+- *Decision:* the frozen reader and the counts stay as they are.
