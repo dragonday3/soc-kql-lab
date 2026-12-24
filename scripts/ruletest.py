@@ -256,7 +256,10 @@ def build():
     kinds = [x for x in [*LIST, "not yet given"] if any(k[0] == x for k in count)]
     out += table(["Technique", *kinds, "Missed"], [[t, *(count[x, t] for x in kinds), sum(count[x, t] for x in kinds)] for t in techniques]
                  + [["All", *(sum(count[x, t] for t in techniques) for x in kinds), sum(count.values())]], len(kinds) + 1)
-    out += ["Every pair, with the rules that fired or the reason, is in [rule-results-files.md](rule-results-files.md).", "",
+    unseen = [p for p in pairs if why.get(f"{p['file']} {p['technique']}", {}).get("step_seen") is False]
+    out += [f"\"{LIST[1].capitalize()}\" means that none of the technique's rules looks for this way of doing it. \"{LIST[2].capitalize()}\" means that a rule looks for something close, but its conditions leave these events out. "
+            f"In {len(unseen)} of the pairs under \"{LIST[2]}\", the events that the rules read show no step of the technique at all, only things like start-up or set-up. They stay in both rates as missed.", "",
+            "Every pair, with the rules that fired or the reason, is in [rule-results-files.md](rule-results-files.md).", "",
             f"Known reader fault: in `{by_id[FAULT]['paths'][0].removeprefix('datasets/attack_techniques/')}` one event was merged into the event before it, so no rule could match it as an event of its own. This was found before the run and affects this file at most.", "",
             "## Alerts on other techniques", "",
             f"Rules fired on files that have none of their techniques in {len(s['cross'])} pairs of rule and file, on {len({i for _, i in s['cross']})} files. "
@@ -279,7 +282,7 @@ def build():
     rows = []
     for p in pairs:
         f, given = by_id[p["file"]], why.get(f"{p['file']} {p['technique']}", {})
-        text = "; ".join(f"`{x}` ({hits[x][p['file']]:,})" for x in p["fired"]) or (state(p, why) or "not yet given") + (f": {given['say']}" if given.get("say") else "")
+        text = "; ".join(f"`{x}` ({hits[x][p['file']]:,})" for x in p["fired"]) or (state(p, why) or "not yet given") + (f": {'no step of the technique seen, ' if given.get('step_seen') is False else ''}{given['say']}" if given.get("say") else "")
         if p["file"] == FAULT:
             text += " **Known reader fault: one event of this file is merged into another.**"
         rows.append([p["technique"], f["paths"][0].removeprefix("datasets/attack_techniques/"), f"`{p['file']}`", f["format"], "**yes**" if p["fired"] else "no", text])

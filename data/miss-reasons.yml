@@ -1,0 +1,667 @@
+# Why a rule for the technique did not fire, one entry per missed pair whose file has a usable event type.
+# Written after the first complete run, by reading the events. A judgement, one main reason per pair.
+# reason: from the list in PREREG.md section 3.5. step_seen: false when the events that the rules read show no step of the technique.
+0003b303288f2949 T1059:
+  reason: no rule for that variant
+  say: Node.js runs a script
+00adb56890d8bce4 T1059:
+  reason: no rule for that variant
+  say: download and run on a command line; the download rule only reads script blocks
+00b7a2dc26cbd9be T1070:
+  reason: no rule for that variant
+  say: logs switched off with wevtutil; the T1070 rules look for clearing
+0186bcb28c10436a T1021:
+  reason: no rule for that variant
+  say: rundll32.exe starts calc.exe
+04415e7dde962295 T1053:
+  reason: rule logic did not match
+  say: task that runs CompMgmtLauncher.exe, which is not on the rule's list of suspicious actions
+04db89547e200b0f T1136:
+  reason: no rule for that variant
+  say: domain group ESX Admins created with net group; the rule covers net user
+06b7b40323fab113 T1021:
+  reason: no rule for that variant
+  say: 'smbexec: cmd.exe started by services.exe'
+09584b182588aaba T1021:
+  reason: no rule for that variant
+  say: 'wmiexec and smbexec: cmd.exe started by WmiPrvSE.exe and services.exe'
+0b1706c621b3c8f6 T1059:
+  reason: rule logic did not match
+  say: pieces of a script that loads a program into memory; the names the rule looks for are not in these pieces
+0b840eb0315fcbfd T1021:
+  reason: rule logic did not match
+  say: PsExec files and pipes on ADMIN$ and IPC$, but from the machine itself; the rules leave out loopback addresses
+0d22f7f0a6b0a255 T1059:
+  reason: no rule for that variant
+  say: service program with a random name
+0f531ac45216cb4e T1562:
+  reason: no rule for that variant
+  say: Defender's signatures removed with MpCmdRun
+0faecc0797d5b9c3 T1021:
+  reason: no rule for that variant
+  say: programs started from a drive shared over RDP
+151c77e301c05f9d T1021:
+  reason: rule logic did not match
+  say: Excel started over DCOM runs another program; the rule only lists shells and script hosts
+15bb2d4158b5fafb T1547:
+  reason: no rule for that variant
+  say: security package library
+1647b6eb3c96c336 T1558:
+  reason: rule logic did not match
+  say: RC4 service ticket for a computer account; the rule leaves out services that end in $
+17928635e5b91552 T1059:
+  reason: no rule for that variant
+  say: shadow copies deleted through WMI
+18281db53af01364 T1562:
+  reason: rule logic did not match
+  say: many Defender policy values changed, but none of the four the rule lists
+19f47bf683f15e43 T1059:
+  reason: rule logic did not match
+  say: PowerView function; the rule looks for the word PowerView, not for its functions
+1ac61e8284142147 T1059:
+  reason: no rule for that variant
+  say: commands that list the domain
+1c8afc387daee51d T1059:
+  reason: no rule for that variant
+  say: a cloud provider's script that starts and stops services
+2349326b9042ba21 T1059:
+  reason: no rule for that variant
+  say: download and run on a command line (irm and iex); the download rule only reads script blocks
+23add1ce31cc0ebb T1070:
+  reason: no rule for that variant
+  say: folder deleted with rmdir
+23c1d16765c25038 T1059:
+  reason: no rule for that variant
+  say: PowerShell remoting turned on
+23f802141a9dc33c T1021:
+  reason: no rule for that variant
+  say: batch file around a default RDP file; the RDP rule reads logons on the target
+250282b2b0ccfe81 T1547:
+  reason: no rule for that variant
+  say: BootExecute value
+258c0eb5e2c8b48d T1547:
+  reason: no rule for that variant
+  say: Excel writes a shortcut on the Desktop; the file rule covers the Startup folder
+27c6a9890a04620b T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by unusual parents; no rule covers cmd.exe
+28efd456106f6bd0 T1562:
+  reason: no rule for that variant
+  say: account hidden from the logon screen
+2927bab62cef3c2c T1562:
+  reason: no rule for that variant
+  say: Defender's signatures removed in a loop, and EDRSilencer
+29f4f1a561c219f2 T1059:
+  reason: no rule for that variant
+  say: SharpHound and AzureHound on a command line
+2b4e043ffb2a24d2 T1021:
+  reason: no rule for that variant
+  say: mstsc.exe started with /admin; the RDP rule reads logons on the target
+2d29d8d01bb1d328 T1021:
+  reason: no rule for that variant
+  say: 'smbexec: cmd.exe started by services.exe'
+30b08831e7f6ca0f T1003:
+  reason: no rule for that variant
+  say: PowerShell script copies the SAM hive from a shadow copy; the PowerShell rule only lists tool and function names
+31159e87ede76931 T1021:
+  reason: no rule for that variant
+  say: Computer Management opened for another machine
+3223e7385a0325fc T1059:
+  reason: no rule for that variant
+  say: download on a command line; the download rule only reads script blocks
+33d5ceaac9bf6ff4 T1070:
+  reason: no rule for that variant
+  say: free space wiped with cipher.exe and files hidden with attrib.exe
+3463e96d68b35a7c T1558:
+  reason: rule logic did not match
+  say: RC4 service ticket for a computer account; the rule leaves out services that end in $
+353cf1d3cd134016 T1021:
+  reason: no rule for that variant
+  say: 'wmiexec: cmd.exe started by WmiPrvSE.exe'
+357f76c1c87540b9 T1059:
+  reason: rule logic did not match
+  say: PowerView function; the rule looks for the word PowerView, not for its functions
+35e4fa9f014c8863 T1543:
+  reason: no rule for that variant
+  say: PowerShell started by services.exe through cmd.exe
+3668bda1646f0962 T1562:
+  reason: no rule for that variant
+  say: Defender removed as a Windows feature with PowerShell
+3899a55d5c0a8df3 T1003:
+  reason: rule logic did not match
+  say: mimikatz.exe without arguments; the rule looks for module names on the command line
+39685d672931f6da T1021:
+  reason: no rule for that variant
+  say: PsExec on the command line of the source machine; the PsExec rule reads pipes on the target
+3f349b90eead3e2e T1059:
+  reason: no rule for that variant
+  say: script run with a hidden window or without the execution policy
+3fd8f82c45ba8470 T1059:
+  reason: no rule for that variant
+  say: system information read from another machine with Get-CimInstance
+411c7c804d42e2d8 T1070:
+  reason: no rule for that variant
+  say: folder deleted with rmdir
+43ef3b4cdf39ed51 T1021:
+  reason: no rule for that variant
+  say: 'wmiexec and smbexec: cmd.exe started by WmiPrvSE.exe and services.exe'
+44d9f8b1c6d7e292 T1053:
+  reason: no rule for that variant
+  say: Ftp.exe started by the service that runs scheduled tasks
+46f7cd8e006fd626 T1021:
+  reason: rule logic did not match
+  say: only start-up processes and logons that are not RDP
+  step_seen: false
+47f313998031e200 T1562:
+  reason: no rule for that variant
+  say: process ended with taskkill
+481008b95fe0f46a T1543:
+  reason: no rule for that variant
+  say: service parameter changed and a service set to start by itself; the rules look for a new program path
+4899a06394394744 T1558:
+  reason: rule logic did not match
+  say: only start-up processes and tickets requested with pre-authentication and strong encryption
+  step_seen: false
+49ae5741c73c977d T1059:
+  reason: no rule for that variant
+  say: cmd.exe runs whoami; no rule covers cmd.exe
+4af0e2d1b8dfae2e T1053:
+  reason: rule logic did not match
+  say: task that runs calc.exe, which is not on the rule's list of suspicious actions
+4c313fc6ddd9a32c T1003:
+  reason: field mapping
+  say: replication request by a user account, but this export has the name of the right instead of its GUID
+4d4894fe9a4d6bc1 T1047:
+  reason: no rule for that variant
+  say: wmic used to read system information, not to start a process
+4dcc608c6f827d40 T1059:
+  reason: no rule for that variant
+  say: commands that list and change Active Directory users
+4e42aff31b9a33b2 T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by a web server, and a VBS file
+4ed13872c41a8db3 T1047:
+  reason: no rule for that variant
+  say: remote process creation with Invoke-WmiMethod in PowerShell; the rule only covers wmic
+51b50514a9599a0f T1047:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+5468577ff1e3b78f T1547:
+  reason: no rule for that variant
+  say: security package library
+548ad04f39f8ec27 T1021:
+  reason: rule logic did not match
+  say: remote commands through winrs; the rule only knows the parent wsmprovhost.exe, not winrshost.exe
+5545f67c5d276d43 T1053:
+  reason: rule logic did not match
+  say: task created with at.exe for a program in the root of C:, which is not on the rule's list of suspicious actions
+558ec3aac827e285 T1059:
+  reason: rule logic did not match
+  say: PowerView function; the rule looks for the word PowerView, not for its functions
+57d7d9159fb48e07 T1047:
+  reason: rule logic did not match
+  say: only a RAR archive made with a password
+  step_seen: false
+58aecee33a94c56a T1053:
+  reason: no rule for that variant
+  say: task created with at.exe; the command line rule only covers schtasks
+5a4b56945aa8474b T1562:
+  reason: no rule for that variant
+  say: Defender's menus and event trace settings changed; the rules look for other values
+5ba1fd612063a04c T1547:
+  reason: no rule for that variant
+  say: LSASS driver value
+5fb8370d5cf21003 T1059:
+  reason: no rule for that variant
+  say: script code read out of the browser cache
+5fb96689ee4c94c9 T1059:
+  reason: rule logic did not match
+  say: PowerView function; the rule looks for the word PowerView, not for its functions
+5fee45165d56b7dc T1003:
+  reason: rule logic did not match
+  say: access to a SAM object, but under another object name than the one the rule looks for
+61136235563b4cc1 T1003:
+  reason: rule logic did not match
+  say: only the scripts that set up the lab machine
+  step_seen: false
+6181de032b63ca66 T1047:
+  reason: no rule for that variant
+  say: scrcons.exe, the script consumer of WMI, started by hand
+62ab2627237caa7c T1059:
+  reason: no rule for that variant
+  say: Ryuk program run from the Public folder
+631a357a6305fba5 T1059:
+  reason: no rule for that variant
+  say: Exchange mailbox export to a web folder
+6370f139b06c5de9 T1021:
+  reason: rule logic did not match
+  say: remote commands through winrs; the rule only knows the parent wsmprovhost.exe, not winrshost.exe
+64ab32d34f2e6aef T1059:
+  reason: no rule for that variant
+  say: long PowerShell script passed through echo on a command line
+69d5c0a665e22718 T1003:
+  reason: no rule for that variant
+  say: PowerShell Copy-Item on the SAM hive; the PowerShell rule only lists tool and function names
+6b8f041412680fc4 T1558:
+  reason: rule logic did not match
+  say: only processes of the log collector and of WMI
+  step_seen: false
+6ccd2afe7db25e7c T1059:
+  reason: no rule for that variant
+  say: SQL commands with Invoke-Sqlcmd
+6e33c7f4b714863f T1059:
+  reason: no rule for that variant
+  say: files unpacked with expand.exe, started by an installer
+6e87481bcb811ff2 T1059:
+  reason: no rule for that variant
+  say: cmd.exe with a wmic shadow copy command; no rule covers cmd.exe
+7047b1218ce0ebb5 T1543:
+  reason: rule logic did not match
+  say: KrbRelayUp service installed from a Desktop folder, which is not on the rule's list
+70787fcec2ce3922 T1547:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+71c0d1f05e89d1f7 T1059:
+  reason: no rule for that variant
+  say: compressed script unpacked in memory and run
+74455199b4784c57 T1021:
+  reason: field mapping
+  say: mmc.exe started over DCOM runs rundll32.exe, which is what the rule looks for, but it also needs the parent command line and event 4688 does not have it
+74a0d3fb973083f0 T1059:
+  reason: no rule for that variant
+  say: AppLocker policy replaced
+74d58573599a4186 T1562:
+  reason: no rule for that variant
+  say: RDP port changed in the registry
+753422f11067b2d8 T1059:
+  reason: no rule for that variant
+  say: code run from an environment variable
+7616cda17c5804f4 T1059:
+  reason: rule logic did not match
+  say: loads a program from memory, with the method names written backwards
+76df287386412533 T1003:
+  reason: rule logic did not match
+  say: ntdsutil.exe, vssadmin.exe and reg.exe ran, but the log has no command lines and the rule needs them
+77631bd5add2bf1e T1059:
+  reason: rule logic did not match
+  say: AMSI bypass and a download, with split strings and another load method than the one the rule looks for
+77cf39210cb8acde T1059:
+  reason: no rule for that variant
+  say: msdt.exe with code in its arguments
+77fcffd11ad33213 T1562:
+  reason: no rule for that variant
+  say: .NET event tracing switched off in the environment
+78cded986f1fbfc8 T1059:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+7955b3f4120d7039 T1021:
+  reason: no rule for that variant
+  say: 'smbexec: cmd.exe started by services.exe'
+7ba1d02c6b44d877 T1059:
+  reason: rule logic did not match
+  say: encoded PowerShell command in the command line of cmd.exe; the rule only looks at the PowerShell process
+7bf9e6a750c86f2b T1003:
+  reason: rule logic did not match
+  say: replication requests with the right GUIDs, made with a computer account; the rule leaves out accounts that end in $
+7d0980265daf4f26 T1059:
+  reason: no rule for that variant
+  say: local groups listed
+7dc469cf85d0d9c7 T1562:
+  reason: no rule for that variant
+  say: browsers ended with taskkill
+7f261d65748dae02 T1070:
+  reason: no rule for that variant
+  say: Mimikatz event::clear on a command line; no T1070 rule names it
+80cbcd002d88bf75 T1562:
+  reason: no rule for that variant
+  say: boot settings changed with bcdedit
+80d5d0b9f604981d T1003:
+  reason: no rule for that variant
+  say: DSInternals commands on a command line; no rule names them
+820b94b2bfc79281 T1059:
+  reason: rule logic did not match
+  say: PowerView function; the rule looks for the word PowerView, not for its functions
+8359bf52d73dd80d T1562:
+  reason: rule logic did not match
+  say: only the scripts that set up the lab machine
+  step_seen: false
+83ae68da1c0adccd T1562:
+  reason: no rule for that variant
+  say: many services disabled with sc config; the rule only covers Defender and the event log
+841b4bc0bf673cd8 T1558:
+  reason: rule logic did not match
+  say: RC4 service ticket for a computer account; the rule leaves out services that end in $
+84bb1c893f877cc0 T1543:
+  reason: rule logic did not match
+  say: service for a program in the root of C:, which is not on the rule's list
+8504e46faab38a86 T1059:
+  reason: no rule for that variant
+  say: AutoIt started by a debugger
+864e3e421ec61222 T1059:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+86ddf5d473d2be5d T1059:
+  reason: no rule for that variant
+  say: wscript.exe runs a VBS file; no rule covers script hosts
+8754cc0b57729054 T1059:
+  reason: no rule for that variant
+  say: cmd.exe starts cscript.exe; no rule covers cmd.exe or script hosts
+895713978ccfe5d1 T1543:
+  reason: no rule for that variant
+  say: RemCom on the command line of the source machine; the rules look at the new service
+8dae5fcdfb04fd93 T1059:
+  reason: rule logic did not match
+  say: only the scripts that set up the lab machine
+  step_seen: false
+8e6aa4ac6893e467 T1059:
+  reason: no rule for that variant
+  say: script run with the execution policy RemoteSigned
+90866301fc414b4b T1003:
+  reason: field mapping
+  say: replication request by a user account, but this export has the name of the right instead of its GUID
+909d15cda096e5e9 T1003:
+  reason: no rule for that variant
+  say: fgdump and cachedump; no rule names them
+91c6880f060c56a0 T1059:
+  reason: no rule for that variant
+  say: script run with the execution policy RemoteSigned
+93608781b0e7a046 T1059:
+  reason: no rule for that variant
+  say: Meterpreter's PowerShell functions; no rule names them
+93ce15580ad5bb98 T1003:
+  reason: rule logic did not match
+  say: only the scripts that set up the lab machine
+  step_seen: false
+940602c8e83c8386 T1543:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+9636d177d27e78f3 T1070:
+  reason: no rule for that variant
+  say: file content overwritten with zeros by fsutil; the rule only covers the change journal
+98cb1b14a2c3d5cd T1059:
+  reason: no rule for that variant
+  say: script run with the execution policy RemoteSigned
+99d01ead83b5a6d4 T1059:
+  reason: no rule for that variant
+  say: SOAPHound on a command line
+99ebf6dab3ce8d63 T1562:
+  reason: no rule for that variant
+  say: Sysmon driver unloaded with fltmc
+9a7aac39a9182db8 T1059:
+  reason: no rule for that variant
+  say: Exchange mailbox export to a web folder
+9b508a71ee800626 T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by unusual parents; no rule covers cmd.exe
+9e09d4f161216094 T1547:
+  reason: no rule for that variant
+  say: time provider library
+9e81c89ff677979c T1003:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+9f4cc04679371d7e T1059:
+  reason: no rule for that variant
+  say: download on a command line; the download rule only reads script blocks
+a10d6758676734cc T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by PowerShell; no rule covers cmd.exe
+a119d59a78cccd57 T1053:
+  reason: rule logic did not match
+  say: hidden task that runs a batch file; the rule does not look at the hidden setting or at batch files
+a1ec87412118b5e4 T1059:
+  reason: no rule for that variant
+  say: scheduled jobs created through WMI
+a256be181069af82 T1003:
+  reason: rule logic did not match
+  say: only the scripts that set up the lab machine
+  step_seen: false
+a414909e4bd23f96 T1003:
+  reason: rule logic did not match
+  say: mimikatz.exe without arguments; the rule looks for module names on the command line
+a47baee10e74c0f6 T1059:
+  reason: no rule for that variant
+  say: script run with the execution policy RemoteSigned
+a7b0cacac904be0a T1003:
+  reason: no rule for that variant
+  say: file access to the SAM hive in a shadow copy; the rules for these events look for the registry key and for lsass.exe
+a8cd46c28a06cf75 T1021:
+  reason: rule logic did not match
+  say: PsExec file on ADMIN$, but from the machine itself; the rule leaves out loopback addresses
+a97cf678542378d2 T1059:
+  reason: no rule for that variant
+  say: AutoIt script
+ab3a21a2a944682b T1059:
+  reason: no rule for that variant
+  say: many programs under Windows Temp
+ac4dee2e3cbd8d9a T1070:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+addb0fe9ed128163 T1059:
+  reason: no rule for that variant
+  say: program with a very long command line
+affb0f7c66423a41 T1543:
+  reason: rule logic did not match
+  say: test service installed from a folder that is not on the rule's list
+b49ad482812355bd T1021:
+  reason: no rule for that variant
+  say: mstsc.exe started with a target name; the RDP rule reads logons on the target
+b4c6ca9e813ca91d T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by unusual parents; no rule covers cmd.exe
+b898327b2b446ba6 T1003:
+  reason: no rule for that variant
+  say: createdump.exe writes a dump of a process; no rule names this tool
+b9112d39b0e88759 T1059:
+  reason: no rule for that variant
+  say: public IP address and location read with Invoke-RestMethod
+ba24768e57d593f7 T1562:
+  reason: rule logic did not match
+  say: Defender changed with MpPreference commands, but not with the options the rule looks for
+ba596b20db348b03 T1059:
+  reason: no rule for that variant
+  say: many programs under Windows Temp, without command lines
+bb5dab1e94415268 T1136:
+  reason: no rule for that variant
+  say: cloud account created with the Azure command line
+bb71e27465ef59d4 T1558:
+  reason: no rule for that variant
+  say: ticket requests by computer accounts, with pre-authentication
+be1d3db968635d19 T1059:
+  reason: rule logic did not match
+  say: SharpHound loaded from memory with [Reflection.Assembly]; the rule only knows the longer name [System.Reflection.Assembly]
+bfb0355e0eb12c12 T1059:
+  reason: no rule for that variant
+  say: 'mixed commands: cmd.exe, certutil and a Git hook'
+bfb8c159969b2716 T1558:
+  reason: no rule for that variant
+  say: service accounts looked up with setspn
+c033133e797207f1 T1547:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+c06d818a919af396 T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by PowerShell; no rule covers cmd.exe
+c4c136f7115500f6 T1562:
+  reason: no rule for that variant
+  say: Defender removed as a Windows feature with DISM
+c4d1c1c2e2cbbbac T1053:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+c5959a3ea71f381f T1047:
+  reason: rule logic did not match
+  say: WmiPrvSE.exe starts calc.exe; the rule only lists shells and script hosts
+c59e0199afa92b07 T1059:
+  reason: no rule for that variant
+  say: Defender's default actions set to allow; no T1059 rule looks for this
+c7f4485d1cc21f91 T1562:
+  reason: no rule for that variant
+  say: memory integrity (HVCI) switched off in the registry
+c8bef2025e86b901 T1562:
+  reason: no rule for that variant
+  say: access rights of event logs changed in the registry
+c8ff8cfebf335713 T1003:
+  reason: no rule for that variant
+  say: registry change that makes WDigest keep clear-text passwords
+cafa411c6706fab4 T1053:
+  reason: rule logic did not match
+  say: schtasks creates a task that shuts the machine down; shutdown is not on the rule's list of suspicious actions
+cb5ce3df232717ff T1547:
+  reason: no rule for that variant
+  say: print monitor library
+cb5ea7112ec60ef8 T1059:
+  reason: no rule for that variant
+  say: renamed compiler that runs C code
+cba7e1da30f22edd T1547:
+  reason: no rule for that variant
+  say: print monitor library
+cc9931629c5f53f0 T1053:
+  reason: rule logic did not match
+  say: task of a remote management tool under Program Files, which is not on the rule's list of suspicious actions
+cdb0794700ffe957 T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by VMware Tools
+cf3358ff725498d5 T1021:
+  reason: no rule for that variant
+  say: SpeechRuntime.exe started over DCOM runs PowerShell
+cfacbb447566204f T1562:
+  reason: no rule for that variant
+  say: Control Panel and System Restore switched off in the registry
+cfacf575e1cf64fe T1547:
+  reason: no rule for that variant
+  say: print processor registry keys
+d0a3b18a00faa54d T1059:
+  reason: no rule for that variant
+  say: many taskhost.exe processes, without command lines
+d72de9c47e723fa9 T1059:
+  reason: no rule for that variant
+  say: network connections listed
+d7904e836ee3d9f0 T1059:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+d7d5a9462b5f5e88 T1547:
+  reason: no rule for that variant
+  say: printer driver file
+d82650e0e80626cc T1021:
+  reason: no rule for that variant
+  say: cmd.exe started by WmiPrvSE.exe
+d892e534679ed250 T1021:
+  reason: no rule for that variant
+  say: mstsc.exe started with a target address; the RDP rule reads logons on the target
+dad07c208742ffd8 T1543:
+  reason: no rule for that variant
+  say: msiexec.exe started by services.exe
+db03626e00b334ae T1070:
+  reason: no rule for that variant
+  say: network share removed
+dc674b9030db4675 T1053:
+  reason: no rule for that variant
+  say: security descriptor of tasks deleted from the registry to hide them
+dc6e1228dbb2d1f0 T1562:
+  reason: rule logic did not match
+  say: only the scripts that set up the lab machine
+  step_seen: false
+dd71c1c02bcc19f1 T1059:
+  reason: no rule for that variant
+  say: JavaScript through mshta.exe
+dd8c5e27b2e62997 T1021:
+  reason: rule logic did not match
+  say: remote commands through winrs; the rule only knows the parent wsmprovhost.exe, not winrshost.exe
+ddae693ab57a5a81 T1053:
+  reason: no rule for that variant
+  say: cmd.exe writes the definition of a task to a file
+e01d3f22c954a724 T1021:
+  reason: no rule for that variant
+  say: attrib.exe on RDP cache and settings files
+e050a315ccf85303 T1070:
+  reason: rule logic did not match
+  say: only start-up processes, without command lines
+  step_seen: false
+e3a1a1d540d28e4e T1558:
+  reason: rule logic did not match
+  say: only set-up commands and start-up processes
+  step_seen: false
+e48f1861f1aca9cb T1059:
+  reason: no rule for that variant
+  say: cscript.exe runs a VBS file; no rule covers script hosts
+e500ce256523846f T1543:
+  reason: rule logic did not match
+  say: service path with a PowerShell command in the registry, but the rule leaves out changes made by services.exe
+e501011a01c92bec T1059:
+  reason: no rule for that variant
+  say: WMI query for the video mode
+e6f50e00a97eab28 T1059:
+  reason: no rule for that variant
+  say: SQL commands with sqlcmd.exe
+e83ff83620cd67fe T1562:
+  reason: no rule for that variant
+  say: Defender's start entries, menus and event trace settings removed; the rules look for other values
+e861bbf5c84d6cfb T1059:
+  reason: rule logic did not match
+  say: DownloadFile with WebClient; the rule also needs Invoke-Expression in the same block
+eb5209493cd6fdb0 T1562:
+  reason: no rule for that variant
+  say: Sysmon driver unloaded with fltmc
+ee1f07df0c6c5b9f T1059:
+  reason: no rule for that variant
+  say: cmd.exe started by PowerShell; no rule covers cmd.exe
+f0af80be7365991a T1003:
+  reason: no rule for that variant
+  say: PowerSploit commands on a command line; the names are only in the rule for script blocks
+f0af80be7365991a T1021:
+  reason: no rule for that variant
+  say: PowerSploit commands on a command line; no remote service rule names them
+f1834eab3deee7bc T1558:
+  reason: no rule for that variant
+  say: KrbRelayUp; only normal ticket requests with pre-authentication are recorded
+f1a101015345aa2d T1003:
+  reason: no rule for that variant
+  say: kernel dump with LiveKD; no rule names it
+f4008ca368591eff T1059:
+  reason: no rule for that variant
+  say: PowerShell Web Access installed
+f424d7dad8f504aa T1562:
+  reason: no rule for that variant
+  say: Cisco Secure Endpoint stopped
+f53dbb9fa07332be T1059:
+  reason: no rule for that variant
+  say: test script for a golden ticket with Mimikatz; the names are only in the credential rules
+f5708b28b511e303 T1021:
+  reason: rule logic did not match
+  say: mmc.exe started over DCOM runs calc.exe; the rule only lists shells and script hosts
+f6e66def655541bb T1562:
+  reason: no rule for that variant
+  say: Raccine removed
+f9dc84160d71a405 T1562:
+  reason: rule logic did not match
+  say: sc stop windefend, typed with two spaces after sc; the rule looks for one space
+fb716a8fa15b9a77 T1547:
+  reason: no rule for that variant
+  say: print processor library
+fc059a757bc0e0fc T1059:
+  reason: no rule for that variant
+  say: mshta.exe, hh.exe and an Office protocol handler open remote files
+fd1b721d76d5a0d7 T1098:
+  reason: no rule for that variant
+  say: registry value that lets the DSRM account log on
+fd8797b5dbbbae51 T1059:
+  reason: no rule for that variant
+  say: cmd.exe changes a file type; no rule covers cmd.exe
+fdfe5a2436d1ed61 T1053:
+  reason: rule logic did not match
+  say: task for a program in the root of C:, which is not on the rule's list of suspicious actions
+fe7276e7a2f18a5f T1003:
+  reason: no rule for that variant
+  say: PowerShell copies SAM, SYSTEM and SECURITY from a shadow copy; the PowerShell rule only lists tool and function names
+ff4c18dcc3ca900c T1021:
+  reason: no rule for that variant
+  say: SSH client on a command line

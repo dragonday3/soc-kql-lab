@@ -2,14 +2,15 @@
 
 Public attack datasets loaded into a real Kusto (KQL) engine and investigated as known-answer exercises.
 
-Status: Phases 0 to 4. Five of the eight cases are done. No detection-rule results exist yet.
+Status: Phases 0 to 5. Five of the eight cases are done, and the 50 detection rules have been run on held-out data.
 
 - **Phase 0, feasibility:** one small dataset was ingested and one query was run. See [docs/phase0-feasibility.md](docs/phase0-feasibility.md).
 - **Phase 1, sources:** candidate files are pinned by commit, size and sha256, and their event dates were checked. See [docs/sources.md](docs/sources.md), and [docs/licences.md](docs/licences.md) for licences and similar work.
 - **Phase 2, the plan:** [PREREG.md](PREREG.md) fixes 8 cases, what counts as found in each, and how 50 detection rules will be tested, before any of it is run. It is in force from the git tag `cases-v1`. [docs/rule-coverage.md](docs/rule-coverage.md) shows what the held-out data can and cannot test.
 - **Phase 3, ingestion:** the case files and the held-out files are loaded by script, and the row count of every file is compared with the catalogue. The reader and all 50 queries were first tested on made-up events. See [docs/ingestion.md](docs/ingestion.md).
 - **Phase 4, investigations:** cases C1 to C5 are done as known-answer exercises, with queries, a timeline and an incident report for each. The scores, misses included, are in [reports/README.md](reports/README.md). Cases H1 to H3 are reserved for hands-on work and have not been queried.
-- **Next:** the 50 rules on the held-out data. None has been run on it yet.
+- **Phase 5, rules:** the 50 frozen rules ran once, unchanged, on 465 held-out files. They detected 143 of 473 scored pairs of file and technique (30.2%), or 40.1% of the 357 pairs where a rule could read the file. Results by technique and format, every miss with a reason, and what these numbers do not show are in [docs/rule-results.md](docs/rule-results.md).
+- **Next:** a runbook for the three reserved cases.
 
 The engine is an Azure Data Explorer free cluster. It uses the same query language as Microsoft Sentinel, but it is not Sentinel.
 
@@ -48,6 +49,17 @@ The cluster depends on one Microsoft account and a free service, so it can disap
 
 `run` needs a sign-in, sends the queries in `queries/cases/` and saves their output, with passwords, hashes and long encoded text removed. `report` builds the pages in `reports/` from that output and from the texts in `data/findings/`. `check` works offline: every cited event must be in the saved output, and every score must match what its query returned. It cannot judge whether an event really proves an item; that needs a reader.
 
+## Run the rules
+
+```
+.venv\Scripts\python scripts\ruletest.py test
+.venv\Scripts\python scripts\ruletest.py run "after harness fix"
+.venv\Scripts\python scripts\ruletest.py report
+.venv\Scripts\python scripts\ruletest.py check
+```
+
+`test` checks the scoring on made-up results. `run` needs a sign-in and a committed working tree; it checks the frozen files and the loaded table first, and saves every run in `evidence/rules/`. The first complete run is the result and cannot be repeated under its own label, so a later run needs one of the two labels from the plan. `report` builds the two result pages from the first run and from the reasons in `data/miss-reasons.yml`. `check` works offline. It cannot judge whether a reason is right; that needs a reader.
+
 ## Check the sources
 
 ```
@@ -74,4 +86,4 @@ Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copie
 
 ## AI assistance
 
-An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, wrote and ran the queries of cases C1 to C5 and wrote their reports, and researched the licences and similar work. Cluster creation and sign-in were done by hand.
+An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, wrote and ran the queries of cases C1 to C5 and wrote their reports, wrote the code that runs and scores the rules, ran it, chose the reasons for the misses, and researched the licences and similar work. Cluster creation and sign-in were done by hand.

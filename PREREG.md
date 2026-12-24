@@ -504,3 +504,11 @@ No frozen file, query, case or rule has been changed.
 - *Errors:* a query is tried up to three times, unchanged. If it never gives a result, a missed pair counts as "query error" when that rule reads an event type in the file and no other rule for the technique fired on it. The rule is listed in a fifth group, "Error".
 - *Complete and partial runs:* a run is complete when every rule gave a result or failed on all its attempts. If three rules in a row fail on all attempts, the service is taken to be down, the run stops and is kept as partial.
 - *One reason per miss:* a file can be missed for several reasons. The table gives the main one. "Event type not in the file" is filled in from `data/heldout.yml`, not by judgement.
+
+**2026-12-24, after the first complete run of the rules.**
+
+- *The run:* all 50 rules ran unchanged and gave a result on the first attempt. There was no partial or failed run. The raw output was committed before any event was read for the reasons of misses, and has not been edited.
+- *Reasons for misses:* they were chosen by reading the events of the missed files with read-only queries on `HeldOut`. The output of those queries is not kept in the repository; `data/miss-reasons.yml` has the FileIds and a short description. "No rule for that variant" is used when none of the technique's rules looks for this way of doing it, and "rule logic did not match" when a rule looks for something close but its conditions leave the events out. The line between the two is a judgement.
+- *Files that show no step of the technique:* the list of reasons has no entry for a file whose readable events hold only things like start-up or set-up. These pairs are given as "rule logic did not match", marked `step_seen: false` and counted separately. They stay in both rates as missed.
+- *Code changed after the run:* only the text of the result pages, for that count and for the meaning of the two reasons. The scoring did not change.
+- *Not done:* no rule was changed or tuned, and no later run was made. H1 to H3 were not queried.
