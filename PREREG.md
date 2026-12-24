@@ -497,3 +497,10 @@ No frozen file, query, case or rule has been changed.
 - *Queries changed after their first run:* A3, K1, K3 and J3 now ask for the deciding evidence, and what they returned before moved to `A3-near`, `K1-near`, `K3-near` and `J3-near`. `K1-near` also returns connections to file sharing. K2, A10 and A12 return the effect next to the command. L1, L2, L3, L9, L11, G2, G3 and `A9-near` show more fields or more events. The `also` queries of all five cases were changed; the one of C5 now returns less. `dc-logons` (C1) and `addresses` (C3) are new. The first output was replaced and is not kept.
 - *Items that turned out badly worded:* A1 says "from the desktop", but the program ran from another folder. A3 says "documents", but the script found only shortcuts. K1 and K3 describe an effect, but the public detections behind them look only at the command. All were kept as registered and scored as written.
 - *Not touched:* no file of H1 to H3 was read or queried, and no rule was run on held-out data. No case, item, question or other frozen file was changed.
+
+**2026-12-24, before any rule was run on held-out data.** The code that runs and scores the rules (`scripts/ruletest.py`) was written and tested on made-up results. It settles these details that section 3 leaves open:
+
+- *Files with both XML and text events* (4 files) get their own line in the results by format, so they do not blur the other two.
+- *Errors:* a query is tried up to three times, unchanged. If it never gives a result, a missed pair counts as "query error" when that rule reads an event type in the file and no other rule for the technique fired on it. The rule is listed in a fifth group, "Error".
+- *Complete and partial runs:* a run is complete when every rule gave a result or failed on all its attempts. If three rules in a row fail on all attempts, the service is taken to be down, the run stops and is kept as partial.
+- *One reason per miss:* a file can be missed for several reasons. The table gives the main one. "Event type not in the file" is filled in from `data/heldout.yml`, not by judgement.
