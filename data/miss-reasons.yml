@@ -1,5 +1,6 @@
 # Why a rule for the technique did not fire, one entry per missed pair whose file has a usable event type.
-# Written after the first complete run, by reading the events. A judgement, one main reason per pair.
+# Written after the first complete run, from summaries of the events. A judgement, one main reason per pair.
+# Large files were searched and summarised with queries, not read event by event. See PREREG.md section 6.
 # reason: from the list in PREREG.md section 3.5. step_seen: false when the events that the rules read show no step of the technique.
 0003b303288f2949 T1059:
   reason: no rule for that variant

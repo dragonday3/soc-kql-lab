@@ -251,7 +251,7 @@ def build():
            *table(["Format", *head], [["both in one file (text and XML)" if "+" in x else x, *both([p for p in pairs if p["format"] == x])] for x in sorted({p["format"] for p in pairs}, key=lambda x: ("+" in x, x))], 5),
            "## Why pairs were missed", "",
            "The reasons come from the list in the plan and were chosen after the run. "
-           f"\"{NO_TYPE.capitalize()}\" follows from the list of event types; the others were chosen by reading the events, which is a judgement. One pair gets one reason, the main one.", ""]
+           f"\"{NO_TYPE.capitalize()}\" follows from the list of event types; the others were chosen from summaries of the events, which is a judgement. Large files were searched and summarised with queries, not read event by event. One pair gets one reason, the main one.", ""]
     count = collections.Counter((state(p, why) or "not yet given", p["technique"]) for p in pairs if not p["fired"])
     kinds = [x for x in [*LIST, "not yet given"] if any(k[0] == x for k in count)]
     out += table(["Technique", *kinds, "Missed"], [[t, *(count[x, t] for x in kinds), sum(count[x, t] for x in kinds)] for t in techniques]

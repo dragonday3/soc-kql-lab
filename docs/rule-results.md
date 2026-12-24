@@ -50,7 +50,7 @@ The mapping for text files is new in this project; the detection lab had no such
 
 ## Why pairs were missed
 
-The reasons come from the list in the plan and were chosen after the run. "Event type not in the file" follows from the list of event types; the others were chosen by reading the events, which is a judgement. One pair gets one reason, the main one.
+The reasons come from the list in the plan and were chosen after the run. "Event type not in the file" follows from the list of event types; the others were chosen from summaries of the events, which is a judgement. Large files were searched and summarised with queries, not read event by event. One pair gets one reason, the main one.
 
 | Technique | event type not in the file | no rule for that variant | rule logic did not match | field mapping | Missed |
 |---|---:|---:|---:|---:|---:|
