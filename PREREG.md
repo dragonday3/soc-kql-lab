@@ -469,4 +469,15 @@ Files marked `excluded` in `data/sources.yml` are not loaded at all.
 
 ## 6. Changelog after `cases-v1`
 
-None.
+No frozen file, query, case or rule has been changed.
+
+**2026-12-24, before any case or held-out data was loaded.** The reader and all 50 queries were tested on made-up events (`tests/made_up.py`, results in `evidence/reader-test.json`). Every query fired on every file written to trigger it, and on none of the files written not to.
+
+- *Found:* when a field in `EventData` holds nothing but an ISO date, Kusto rewrites it with seven decimals and a `Z`. For example, `2024-01-01 02:03:04.123` becomes `2024-01-01T02:03:04.1230000Z`. A time with an offset is converted to UTC, and digits after the seventh are dropped. Dates inside longer text are not touched. The first attempts of the test failed only because of this, and those attempts were not kept.
+- *Decision:* accepted, not worked around, because it comes from the column type fixed in section 3.2. No rule compares a field with a date. Case reports must not quote such a value as the original spelling.
+
+**2026-12-24, after loading, before any investigation query or rule run.**
+
+- *Correction:* the entry above first said that the rewritten date is always the same moment in UTC. That is wrong for a time without a zone: it gets a `Z` although it may be local time.
+- *Added field:* some case files give both a UTC time and local times. `TimeCreated` is the UTC one. The local ones are kept in `EventData`, for example as `EventTime` (added by the loader) and `EventReceivedTime`, and because of the point above they end in `Z` without being UTC. Timelines must use `TimeCreated`.
+- *Test extended after a review:* near misses, more branches, and the exact number of matching events per file. All 50 queries passed. The test used its own table, not the loaded data.

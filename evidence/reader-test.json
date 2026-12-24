@@ -1,0 +1,1202 @@
+{
+ "runs": [
+  {
+   "ran": "2026-12-24 14:13 UTC",
+   "files": {
+    "xml": 199,
+    "json": 199,
+    "text": 133
+   },
+   "rows_sent": 2160,
+   "rows_loaded": 2160,
+   "seconds_to_queryable": 19.0,
+   "rows_changed_by_loading": {},
+   "dates_respelled": [
+    "2024-01-01 -> 2024-01-01T00:00:00.0000000Z",
+    "2024-01-01 02:03:04.123 -> 2024-01-01T02:03:04.1230000Z",
+    "2024-01-01T00:00:00Z -> 2024-01-01T00:00:00.0000000Z",
+    "2024-01-01T02:03:04 -> 2024-01-01T02:03:04.0000000Z",
+    "2024-01-01T02:03:04+05:30 -> 2023-12-31T20:33:04.0000000Z",
+    "2024-01-01T02:03:04.123456789Z -> 2024-01-01T02:03:04.1234567Z"
+   ],
+   "rules_with_problems": [],
+   "passed": true,
+   "rules": [
+    {
+     "rule": "t1003_credential_dump_commandline",
+     "must_fire": 15,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "b4e7e0f46cefb9d65d7fe3b27bce7a973662c155311ad90ed46cef03100608f7"
+    },
+    {
+     "rule": "t1003_credential_dump_powershell",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "43fe6d841ce5786328937560042ddacfc13b234a066c107153d53849ff69e857"
+    },
+    {
+     "rule": "t1003_dcsync_replication_request",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "e59321ecb3d216b3ad4cdcdc918bde0d024bf07c9c6afd3a1d44e6fdc76fe480"
+    },
+    {
+     "rule": "t1003_lsass_handle_request_security",
+     "must_fire": 5,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "0457ff2cdd373b7d5c5f7506208e2d305e98d874ec616548424d02d5c0b8ff67"
+    },
+    {
+     "rule": "t1003_lsass_memory_access_sysmon",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "2a24813b2f07d65b5c62fd9484d860261bcb3e4b7e6df30eb7f5c30b37d5cffc"
+    },
+    {
+     "rule": "t1003_sam_registry_handle_security",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "dd7bf45346f4785a2cbc88f61ffe05b6cc904444bfbbb74ae7352e85364444d7"
+    },
+    {
+     "rule": "t1021_admin_share_access_remote",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "ae3754fec7fb2589bf9c21102d098007c06c01a92a14ece34150cca811ac2be0"
+    },
+    {
+     "rule": "t1021_dcom_mmc_child_process",
+     "must_fire": 2,
+     "must_not_fire": 8,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "ce3a4addc98d7bed494bf81beb20d0d012baf46519499ae88c9998bd3a18079a"
+    },
+    {
+     "rule": "t1021_rdp_remote_interactive_logon",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "7c76ce24b0dbe494cf6ee2d152b270fe899be0931e521547338a705ab35b0bbd"
+    },
+    {
+     "rule": "t1021_remote_exec_named_pipes",
+     "must_fire": 3,
+     "must_not_fire": 6,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "ae150eb18ee165386c1d28013d1b780e628fdcb94a564b01d1e2e186dc042d66"
+    },
+    {
+     "rule": "t1021_winrm_remote_shell_child",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "de285b8bcc702328544a30a9982f25e28b0ca526ab9abe6333b561c87195128c"
+    },
+    {
+     "rule": "t1047_wmic_remote_process_create",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "30bf11410c7083f9d103015e4844a6fe8228decb469ce5e2764a8339eae3010d"
+    },
+    {
+     "rule": "t1047_wmiprvse_spawns_shell",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "a4f834453f882a75d20ed7f6f36a5cfbfbcef0679bce57dd6ec9d2bb292bd155"
+    },
+    {
+     "rule": "t1053_scheduled_task_suspicious_action",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "0d60433e55657c893c5ffbc4c03353a5e895f8e032eee5787ed69af07e0dbd02"
+    },
+    {
+     "rule": "t1053_schtasks_create_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "7820756d6ad6b7af86699c64d8a3d58a61ea03d5afa2403625c60964219f44e4"
+    },
+    {
+     "rule": "t1059_powershell_encoded_command",
+     "must_fire": 7,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "96a88761d6d1d87fb3f4503febfb0d229f1d4f47f6195e1d05f93378ba1ee363"
+    },
+    {
+     "rule": "t1059_powershell_scriptblock_offensive",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "365e52e6c788116079789cc5313e17b0da227af6db43e25a6bf5bfe29827945d"
+    },
+    {
+     "rule": "t1070_event_log_cleared_system",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "0711fca0b6e96f9e15d5b41186cd23c8280947dd4b5d575f4ef8b51dca868214"
+    },
+    {
+     "rule": "t1070_log_clear_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "3ce820d4ed8b469ddcc6ac30bb3fbafd3bdba9575e9dd8b1007d5036822fbf3e"
+    },
+    {
+     "rule": "t1070_security_log_cleared",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "daee4d3fdf53eee0594497e7af914d5be235f88a557a52fe1ea2008c2f7eb0d4"
+    },
+    {
+     "rule": "t1098_account_security_change",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "b025991561fcc1c7ff0620a3367dab69f0f1923ce28131fdf1a5df480461d660"
+    },
+    {
+     "rule": "t1098_ad_acl_abuse_rights_granted",
+     "must_fire": 3,
+     "must_not_fire": 6,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "ad700ba7b8df2d39774398c29815c64d0d98b64243bb13d7a9a6465362f89098"
+    },
+    {
+     "rule": "t1098_ad_sensitive_attribute_modified",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "b8bb9dbc39cb596382d22e20b5610e640662b347e3ff32df18578813e58d8d98"
+    },
+    {
+     "rule": "t1098_privileged_group_member_added",
+     "must_fire": 12,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "49456538be5a326944ed52c5616d399041324437faa282edfecaa428d0fba75e"
+    },
+    {
+     "rule": "t1098_rid_hijack_registry",
+     "must_fire": 2,
+     "must_not_fire": 4,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "7af40881eae0ae8a5656b19a35d2e2b781ca76d8cfedde3b3e22362ae90321a9"
+    },
+    {
+     "rule": "t1110_failed_logon_burst",
+     "must_fire": 18,
+     "must_not_fire": 15,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "cf6dadb32efdb975c40938003afdcd91be7db05af8b93f0ea623623262a4c0bc"
+    },
+    {
+     "rule": "t1110_kerberos_preauth_failure_burst",
+     "must_fire": 18,
+     "must_not_fire": 18,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "9836617cc41390b4b772d248823359bc9e166f8ccb1fa3f124d252003829cbb6"
+    },
+    {
+     "rule": "t1110_ntlm_validation_failure_burst",
+     "must_fire": 18,
+     "must_not_fire": 18,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "0f5bf30b70d5479bb41a584bbe57fdd66904f9d560c5fbf6073895e03d846e2e"
+    },
+    {
+     "rule": "t1136_hidden_or_computer_like_account_created",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "5a7e25c00593c8e35a0e8a88e0b7ead84e6d4395e0b10c57066799f63afec596"
+    },
+    {
+     "rule": "t1136_local_account_created_registry",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "022c0b9a2cdce70f62ef7f91169b6d705eaea2abc09baa3e1c844ac214f4a46b"
+    },
+    {
+     "rule": "t1136_net_user_add_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "d6ca82409353d05acfc26c730faebc4aa16a686145162e7c70ccff001a68254d"
+    },
+    {
+     "rule": "t1136_user_account_created",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "72b5ae0644cd169ed89164c56de8f84fb8fc7e6cb5002e175914ac615a779d12"
+    },
+    {
+     "rule": "t1543_sc_create_or_config_binpath",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "737440770fb4a3cdb238a4eec88d7e22902edac613b5ff71e0b2c6196de8f22d"
+    },
+    {
+     "rule": "t1543_service_imagepath_modified_registry",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "d54304c6be8534faa7767e17216e908680c3a59790cc83082f55f98d41e347db"
+    },
+    {
+     "rule": "t1543_service_install_suspicious_path_security",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "5292515e03fb773ee8d6352b01329c730d5d31b59ef934da13844261d71bc315"
+    },
+    {
+     "rule": "t1543_service_install_suspicious_path_system",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "2f68afc887b08750ccdae7873a05bbabf47f4ff03ca21fefce65e2352c8ddf2b"
+    },
+    {
+     "rule": "t1547_autorun_registry_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "34934fab1368ec1bb5b4022b541fa32d2d95ac1d41711090ebf18af55622ec67"
+    },
+    {
+     "rule": "t1547_autorun_registry_modified",
+     "must_fire": 4,
+     "must_not_fire": 4,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "626d01b8d210933c3488fad71ab2d649982144d53827af742316d8acc33b6b2d"
+    },
+    {
+     "rule": "t1547_autorun_registry_modified_security",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "e87d0facf7355c69c4ee5f35b1634784436e4c44ed2589ce32e1b5c495318dd7"
+    },
+    {
+     "rule": "t1547_startup_folder_file_created",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "661b2629996240769fab7f97b062c3ff4bc3d702668b51c065a0c775fe8bd8a0"
+    },
+    {
+     "rule": "t1558_asrep_roasting_no_preauth",
+     "must_fire": 3,
+     "must_not_fire": 9,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "8afe349ad843c24b7f15496d3bf0cb402da342b99b9d43bd0e29a0294fc23f11"
+    },
+    {
+     "rule": "t1558_kerberoasting_rc4_service_ticket",
+     "must_fire": 3,
+     "must_not_fire": 9,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "214b09c0cea21016671c7e6d4a3ada8161cee6033e55d9e8b5a75a7e88927e4c"
+    },
+    {
+     "rule": "t1558_kerberos_ticket_tool_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "b2eceec0e70e7575aee8a5b232ba734ea9282f1519e47dec5f6220e141d44b42"
+    },
+    {
+     "rule": "t1562_audit_policy_or_eventlog_tampering_security",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "8576dd43c8dc877c3ac4e9264b0c437e0b8b92715e4fe65c16d5c0e4ff542302"
+    },
+    {
+     "rule": "t1562_defender_tampering_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "e0e84ed4dba6cecc9e48b67ad4ed8be5f2894ff41fc7cb9fbeec49b98f933db5"
+    },
+    {
+     "rule": "t1562_defender_tampering_scriptblock",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "07d60d422cdb64a051ca0433365cdf807d6cca0e592187ed59fe5b9c02df9be9"
+    },
+    {
+     "rule": "t1562_logging_or_firewall_tampering_commandline",
+     "must_fire": 15,
+     "must_not_fire": 5,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "72bdf01c5563f648619a108232d6efbfab98b83c8ff9bd9b31acb873b4974c0e"
+    },
+    {
+     "rule": "t1562_logging_tampering_powershell",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "2c58f1d2f987f98103fa56ed57ab3c6308af8dd11663012351d20b54a7d5a6f8"
+    },
+    {
+     "rule": "t1562_logging_tampering_registry",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "a5853449aa03c15765c934aaf91df8e524c82d046ecab58fb63b073c306bb376"
+    },
+    {
+     "rule": "t1562_logging_tampering_registry_security",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "missed": [],
+     "wrong": [],
+     "query_sha256": "fc544497f8a3adf731ed61d0abf31db8b8937ffd4821e7153cddce3ab5ca0546"
+    }
+   ]
+  },
+  {
+   "ran": "2026-12-24 14:35 UTC",
+   "code_sha256": {
+    "scripts/events.py": "d71048609fbf125b2237c989cd3c6d2f3489a524c1f36eec06bf4603a2a4645e",
+    "tests/made_up.py": "23c9d1bba9301c107487a6f42edc333b6365da1cd8c08a514f51ddacbab64214",
+    "scripts/ingest.py, up to the report": "7e204275c03ffc8420b8941d64fdbe1e007e235c9b6d5f0aba48334ff6974fab",
+    "queries/rules": "969e037b4af5525fa20332e4d7fa827b2ddf8820942e1e8eb2e7ab95ef183c9f"
+   },
+   "files": {
+    "xml": 223,
+    "json": 223,
+    "text": 144
+   },
+   "files_misread": {},
+   "rows_sent": 2278,
+   "rows_loaded": 2278,
+   "seconds_to_queryable": 23.6,
+   "rows_changed_by_loading": {},
+   "dates_respelled": [
+    "2024-01-01 -> 2024-01-01T00:00:00.0000000Z",
+    "2024-01-01 02:03:04.123 -> 2024-01-01T02:03:04.1230000Z",
+    "2024-01-01T00:00:00Z -> 2024-01-01T00:00:00.0000000Z",
+    "2024-01-01T02:03:04 -> 2024-01-01T02:03:04.0000000Z",
+    "2024-01-01T02:03:04+05:30 -> 2023-12-31T20:33:04.0000000Z",
+    "2024-01-01T02:03:04.123456789Z -> 2024-01-01T02:03:04.1234567Z"
+   ],
+   "rules_with_problems": [],
+   "passed": true,
+   "rules": [
+    {
+     "rule": "t1003_credential_dump_commandline",
+     "must_fire": 15,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_credential_dump_powershell",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_dcsync_replication_request",
+     "must_fire": 3,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_lsass_handle_request_security",
+     "must_fire": 5,
+     "must_not_fire": 9,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_lsass_memory_access_sysmon",
+     "must_fire": 2,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_sam_registry_handle_security",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_admin_share_access_remote",
+     "must_fire": 6,
+     "must_not_fire": 9,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_dcom_mmc_child_process",
+     "must_fire": 4,
+     "must_not_fire": 11,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_rdp_remote_interactive_logon",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_remote_exec_named_pipes",
+     "must_fire": 3,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_winrm_remote_shell_child",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1047_wmic_remote_process_create",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1047_wmiprvse_spawns_shell",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1053_scheduled_task_suspicious_action",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1053_schtasks_create_commandline",
+     "must_fire": 10,
+     "must_not_fire": 10,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1059_powershell_encoded_command",
+     "must_fire": 7,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1059_powershell_scriptblock_offensive",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1070_event_log_cleared_system",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1070_log_clear_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1070_security_log_cleared",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_account_security_change",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_ad_acl_abuse_rights_granted",
+     "must_fire": 6,
+     "must_not_fire": 10,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_ad_sensitive_attribute_modified",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_privileged_group_member_added",
+     "must_fire": 13,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_rid_hijack_registry",
+     "must_fire": 4,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1110_failed_logon_burst",
+     "must_fire": 18,
+     "must_not_fire": 15,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1110_kerberos_preauth_failure_burst",
+     "must_fire": 18,
+     "must_not_fire": 18,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1110_ntlm_validation_failure_burst",
+     "must_fire": 18,
+     "must_not_fire": 18,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1136_hidden_or_computer_like_account_created",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {
+      "t1136_user_account_created": 3
+     }
+    },
+    {
+     "rule": "t1136_local_account_created_registry",
+     "must_fire": 4,
+     "must_not_fire": 4,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1136_net_user_add_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1136_user_account_created",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {
+      "t1136_hidden_or_computer_like_account_created": 6
+     }
+    },
+    {
+     "rule": "t1543_sc_create_or_config_binpath",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1543_service_imagepath_modified_registry",
+     "must_fire": 4,
+     "must_not_fire": 4,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1543_service_install_suspicious_path_security",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1543_service_install_suspicious_path_system",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1547_autorun_registry_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1547_autorun_registry_modified",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1547_autorun_registry_modified_security",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {
+      "t1547_autorun_registry_modified": 4
+     }
+    },
+    {
+     "rule": "t1547_startup_folder_file_created",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1558_asrep_roasting_no_preauth",
+     "must_fire": 3,
+     "must_not_fire": 9,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1558_kerberoasting_rc4_service_ticket",
+     "must_fire": 3,
+     "must_not_fire": 12,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1558_kerberos_ticket_tool_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_audit_policy_or_eventlog_tampering_security",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_defender_tampering_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_defender_tampering_scriptblock",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_or_firewall_tampering_commandline",
+     "must_fire": 15,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_tampering_powershell",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_tampering_registry",
+     "must_fire": 8,
+     "must_not_fire": 4,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_tampering_registry_security",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    }
+   ]
+  },
+  {
+   "ran": "2026-12-24 14:42 UTC",
+   "code_sha256": {
+    "scripts/events.py": "d71048609fbf125b2237c989cd3c6d2f3489a524c1f36eec06bf4603a2a4645e",
+    "tests/made_up.py": "23c9d1bba9301c107487a6f42edc333b6365da1cd8c08a514f51ddacbab64214",
+    "scripts/ingest.py, up to the report": "7d109a9823f5f81bca1f86cead46b05790dbbdfea6321f233c063521a2b3fa08",
+    "queries/rules": "969e037b4af5525fa20332e4d7fa827b2ddf8820942e1e8eb2e7ab95ef183c9f"
+   },
+   "files": {
+    "xml": 223,
+    "json": 223,
+    "text": 144
+   },
+   "files_misread": {},
+   "rows_sent": 2278,
+   "rows_loaded": 2278,
+   "seconds_to_queryable": 23.7,
+   "rows_changed_by_loading": {},
+   "dates_respelled": [
+    "2024-01-01 -> 2024-01-01T00:00:00.0000000Z",
+    "2024-01-01 02:03:04.123 -> 2024-01-01T02:03:04.1230000Z",
+    "2024-01-01T00:00:00Z -> 2024-01-01T00:00:00.0000000Z",
+    "2024-01-01T02:03:04 -> 2024-01-01T02:03:04.0000000Z",
+    "2024-01-01T02:03:04+05:30 -> 2023-12-31T20:33:04.0000000Z",
+    "2024-01-01T02:03:04.123456789Z -> 2024-01-01T02:03:04.1234567Z"
+   ],
+   "rules_with_problems": [],
+   "passed": true,
+   "rules": [
+    {
+     "rule": "t1003_credential_dump_commandline",
+     "must_fire": 15,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_credential_dump_powershell",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_dcsync_replication_request",
+     "must_fire": 3,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_lsass_handle_request_security",
+     "must_fire": 5,
+     "must_not_fire": 9,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_lsass_memory_access_sysmon",
+     "must_fire": 2,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1003_sam_registry_handle_security",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_admin_share_access_remote",
+     "must_fire": 6,
+     "must_not_fire": 9,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_dcom_mmc_child_process",
+     "must_fire": 4,
+     "must_not_fire": 11,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_rdp_remote_interactive_logon",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_remote_exec_named_pipes",
+     "must_fire": 3,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1021_winrm_remote_shell_child",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1047_wmic_remote_process_create",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1047_wmiprvse_spawns_shell",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1053_scheduled_task_suspicious_action",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1053_schtasks_create_commandline",
+     "must_fire": 10,
+     "must_not_fire": 10,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1059_powershell_encoded_command",
+     "must_fire": 7,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1059_powershell_scriptblock_offensive",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1070_event_log_cleared_system",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1070_log_clear_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1070_security_log_cleared",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_account_security_change",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_ad_acl_abuse_rights_granted",
+     "must_fire": 6,
+     "must_not_fire": 10,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_ad_sensitive_attribute_modified",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_privileged_group_member_added",
+     "must_fire": 13,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1098_rid_hijack_registry",
+     "must_fire": 4,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1110_failed_logon_burst",
+     "must_fire": 18,
+     "must_not_fire": 15,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1110_kerberos_preauth_failure_burst",
+     "must_fire": 18,
+     "must_not_fire": 18,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1110_ntlm_validation_failure_burst",
+     "must_fire": 18,
+     "must_not_fire": 18,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1136_hidden_or_computer_like_account_created",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {
+      "t1136_user_account_created": 3
+     }
+    },
+    {
+     "rule": "t1136_local_account_created_registry",
+     "must_fire": 4,
+     "must_not_fire": 4,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1136_net_user_add_commandline",
+     "must_fire": 10,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1136_user_account_created",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {
+      "t1136_hidden_or_computer_like_account_created": 6
+     }
+    },
+    {
+     "rule": "t1543_sc_create_or_config_binpath",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1543_service_imagepath_modified_registry",
+     "must_fire": 4,
+     "must_not_fire": 4,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1543_service_install_suspicious_path_security",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1543_service_install_suspicious_path_system",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1547_autorun_registry_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1547_autorun_registry_modified",
+     "must_fire": 6,
+     "must_not_fire": 6,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1547_autorun_registry_modified_security",
+     "must_fire": 4,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {
+      "t1547_autorun_registry_modified": 4
+     }
+    },
+    {
+     "rule": "t1547_startup_folder_file_created",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1558_asrep_roasting_no_preauth",
+     "must_fire": 3,
+     "must_not_fire": 9,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1558_kerberoasting_rc4_service_ticket",
+     "must_fire": 3,
+     "must_not_fire": 12,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1558_kerberos_ticket_tool_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_audit_policy_or_eventlog_tampering_security",
+     "must_fire": 6,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_defender_tampering_commandline",
+     "must_fire": 5,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_defender_tampering_scriptblock",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_or_firewall_tampering_commandline",
+     "must_fire": 15,
+     "must_not_fire": 5,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_tampering_powershell",
+     "must_fire": 3,
+     "must_not_fire": 3,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_tampering_registry",
+     "must_fire": 8,
+     "must_not_fire": 4,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    },
+    {
+     "rule": "t1562_logging_tampering_registry_security",
+     "must_fire": 2,
+     "must_not_fire": 2,
+     "wrong": {},
+     "files_of_other_rules_matched": {}
+    }
+   ]
+  }
+ ]
+}

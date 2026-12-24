@@ -2,12 +2,13 @@
 
 Public attack datasets loaded into a real Kusto (KQL) engine and investigated as known-answer exercises.
 
-Status: Phases 0 to 2. No investigations and no detection-rule results exist yet.
+Status: Phases 0 to 3. No investigations and no detection-rule results exist yet.
 
 - **Phase 0, feasibility:** one small dataset was ingested and one query was run. See [docs/phase0-feasibility.md](docs/phase0-feasibility.md).
 - **Phase 1, sources:** candidate files are pinned by commit, size and sha256, and their event dates were checked. See [docs/sources.md](docs/sources.md), and [docs/licences.md](docs/licences.md) for licences and similar work.
 - **Phase 2, the plan:** [PREREG.md](PREREG.md) fixes 8 cases, what counts as found in each, and how 50 detection rules will be tested, before any of it is run. It is in force from the git tag `cases-v1`. [docs/rule-coverage.md](docs/rule-coverage.md) shows what the held-out data can and cannot test.
-- **Next:** scripted ingestion of the case files and the held-out files.
+- **Phase 3, ingestion:** the case files and the held-out files are loaded by script, and the row count of every file is compared with the catalogue. The reader and all 50 queries were first tested on made-up events. See [docs/ingestion.md](docs/ingestion.md).
+- **Next:** the investigations. No rule has been run on the held-out data yet.
 
 The engine is an Azure Data Explorer free cluster. It uses the same query language as Microsoft Sentinel, but it is not Sentinel.
 
@@ -24,7 +25,17 @@ Download [the T1197 Sysmon log at the pinned commit](https://media.githubusercon
 
 ## If the cluster is lost
 
-The cluster depends on one Microsoft account and a free service, so it can disappear. Nothing is stored only there: create a new free cluster, change `.env`, and run the scripts again. The data is downloaded again from the pinned commits. So far that covers the Phase 0 table, the only one that exists; ingestion of the other datasets will be scripted in the same way.
+The cluster depends on one Microsoft account and a free service, so it can disappear. Nothing is stored only there: create a new free cluster, change `.env`, and load the data again as below.
+
+## Load the data
+
+```
+.venv\Scripts\python scripts\ingest.py test
+.venv\Scripts\python scripts\ingest.py load
+.venv\Scripts\python scripts\ingest.py report
+```
+
+`test` sends made-up events through the reader and the 50 queries. `load` drops and rebuilds the tables `CaseEvents` and `HeldOut`, so it can be repeated; it reads the files from the pinned commits into memory, checks their hashes and keeps no dataset file on disk. It refuses to run if the test has not passed on the same code. Each of the two asks for a device-code sign-in. `ingest.py dry` reads everything without a cluster.
 
 ## Check the sources
 
@@ -52,4 +63,4 @@ Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copie
 
 ## AI assistance
 
-An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and query, drafted the cases and the test plan, and researched the licences and similar work. Cluster creation and sign-in were done by hand.
+An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, and researched the licences and similar work. Cluster creation and sign-in were done by hand.
