@@ -19,8 +19,9 @@ MAX_ROWS = 100
 CITE = r"`([0-9a-f]{4}:\d+)`"
 MOMENT = r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d"
 SECRETS = [  # more forms than cases.redact() knows; still not every form
-    r"(?i)/user:[^\s`\"]+\s+(?![</*])\S+", r"(?i)\bnet1?(?:\.exe)?\"?\s+use\s+(?:\S:\s+)?\\\\\S+\s+(?![</*])\S+",
-    r"(?i)\bnet1?(?:\.exe)?\"?\s+user\s+[^\s`\"/]+\s+(?![</*])\S+", r"(?i)/p(?:ass(?:word)?)?:(?!<)[^\s*]", r"(?i)\b(?:password|passwd|pwd)\s*[:=]\s*(?![<*])\S"]
+    r"(?i)\bnet1?(?:\.exe)?\"?\s+use\b[^\r\n]*?/user:[^\s`\"]+\s+(?![</*])\S+", r"(?i)\bnet1?(?:\.exe)?\"?\s+use\s+(?:\S:\s+)?\\\\\S+\s+(?![</*])\S+",
+    r"(?i)\bnet1?(?:\.exe)?\"?\s+user\s+[^\s`\"/]+\s+(?![</*])\S+", r"(?i)/p(?:ass(?:word)?)?:(?!<|\w+=)[^\s*]"]
+IN_LOGS = r"(?i)\b(?:password|passwd|pwd)\s*[:=]\s*(?![<*])\S"  # an ordinary sentence in a report can look like this
 
 
 def paths(case):
@@ -51,9 +52,18 @@ def rows(section):
     return out
 
 
-def scored(text):
-    """The names of the items are not known before they are shown, so a row that starts with one means that scoring has begun."""
-    return any(re.fullmatch(r"[A-Z]\d+", r[0]) for r in rows(text.split("## Scored items")[-1]))
+def touched(text):
+    """The table of scored items is no longer the empty one."""
+    return rows(text.split("## Scored items")[-1]) != [["TODO"] * 3]
+
+
+def before_secret(text, patterns):
+    """The words before the first thing that looks like a secret, never the thing itself. None if there is nothing."""
+    clean = cases.redact(text)
+    at = [m.start() for p in patterns if (m := re.search(p, text))]
+    if clean != text:
+        at.append(next((i for i, (a, b) in enumerate(zip(text, clean)) if a != b), len(clean)))
+    return " ".join(text[max(0, min(at) - 40):min(at)].split()) if at else None
 
 
 def read(p):
@@ -74,7 +84,7 @@ def read(p):
 def private():
     """Parts of the cluster address that must not be in a file. The address itself is only in .env."""
     env = ROOT / ".env"
-    host = re.search(r"(?m)^\s*KUSTO_CLUSTER\s*=\s*[\"']?(?:https://)?([^./\s\"']+)", env.read_text(encoding="utf-8-sig")) if env.exists() else None
+    host = re.search(r"(?m)^\s*KUSTO_CLUSTER\s*=\s*[\"']?(?:https://)?([^./\s\"']+)", read(env)) if env.exists() else None
     return ["kusto.windows.net", "dataexplorer.azure.com/clusters", *([host[1].lower()] if host else [])]
 
 
@@ -144,7 +154,7 @@ def problems(case, text, queries, results, secret, scoring=True):
     if scoring:
         table, items = rows(sections.get("Scored items", "")), [i["id"] for i in HANDS_ON[case]["found"]]
         if [r[0] for r in table] != items:
-            bad.append(f"Scored items: one row for each of {', '.join(items)} is needed, in this order")
+            bad.append(f"Scored items: one row for each of {', '.join(items)} is needed, in this order, with only that name in the first column")
         for r in table:
             if len(r) != 3 or r[1] not in RESULTS or not r[2] or "TODO" in r[2]:
                 bad.append(f"Scored items: {r[0]} needs one of {', '.join(RESULTS)}, and a text")
@@ -163,8 +173,10 @@ def problems(case, text, queries, results, secret, scoring=True):
     everything = {"the report": [text], **{f"query {n}": [q] for n, q in queries.items()},
                   **{f"result {n}": [str(v) for r in t for v in r.values()] for n, t in results.items()}}
     for where, texts in everything.items():
-        if any(cases.redact(t) != t or any(re.search(p, t) for p in SECRETS) for t in texts):
-            bad.append(f"{where}: something that looks like a password, a hash or a long encoded text; replace it with <removed>, or show other fields if it is harmless")
+        for t in texts:
+            if (words := before_secret(t, SECRETS if where == "the report" else [*SECRETS, IN_LOGS])) is not None:
+                bad.append(f'{where}: something that looks like a password, a hash or a long encoded text, after "...{words}". Replace it with <removed>. If it is harmless, reword the sentence or show other fields.')
+                break
         if any(s in t.lower() for t in texts for s in secret):
             bad.append(f"{where}: something that looks like the cluster address")
     if cases.defang(text) != text:
@@ -206,8 +218,11 @@ def new(case):
 def check(case):
     parts = load(case)
     notes(case, parts[0])
-    if not scored(parts[0]):
+    committed = not subprocess.run(["git", "cat-file", "-e", f"HEAD:reports/{case}.md"], cwd=ROOT, capture_output=True).returncode
+    if not (committed and touched(parts[0])):  # not scored yet; the names of the items are not shown before the first commit
         bad = problems(case, *parts, private(), scoring=False)
+        if touched(parts[0]):
+            bad.append("Scored items: leave this table as it was in the empty report until the report is committed: | TODO | TODO | TODO |")
         print("\n".join(bad) or f"{case} is ready to commit. After that, show the scored items with: handson.py items {case}")
         return not bad
     bad = problems(case, *parts, private())
@@ -263,7 +278,10 @@ def test():
     assert not problems("H1", text.replace(first, first + "\n### Recording 2\n\n" + head + first), queries, results, secret)
     assert not problems("H1", text.replace("### 2. ", "### Recording 2\n\nmade up\n\n### 2. "), queries, results, secret)
     assert not problems("H1", text.replace("made up |", r"made \| up |"), queries, {"made-up": [{**row, "Shows": r"net use \\x\y /user:bob <removed>"}]}, secret)
-    assert scored(text) and not scored(blank("H1")) and not scored(blank("H1").replace("| TODO | TODO | TODO |", "|  made up  | x | y |"))
+    assert touched(text) and not touched(blank("H1")) and not touched(blank("H1").replace("| TODO | TODO | TODO |", "| TODO  |  TODO | TODO   |"))
+    for harmless in ("a wrong password: this is", "runas /user:bob cmd.exe", "msbuild /p:Configuration=Release", "`net use` was run"):
+        assert before_secret(harmless, SECRETS) is None, harmless
+    assert before_secret("then net user bob letmein", SECRETS) == "then"
     assert not problems("H1", re.sub(r"\*\*Result.*", "**Result: TODO**", text), queries, results, secret, scoring=False)
     # The runbook asks the registered questions, names every recording, and gives nothing away.
     book = RUNBOOK.read_text(encoding="utf-8")

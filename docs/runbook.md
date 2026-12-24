@@ -258,7 +258,7 @@ If a query in the table has a `|`, write it as `\|`. Write it down at the time, 
 | What an event ID, field or code means in general | Yes, write it down | None |
 | Correcting spelling and grammar | Yes, write it down | None |
 | What to look for in this case, a query for it, or what an event in it means | Better not. If you did, write it down | The item counts as "Found with help" |
-| Writing an answer or the report | No: the report has to be yours | |
+| Writing an answer or the report | No: the report has to be yours | If it happened, write it down. The items it touched count as "Found with help" |
 
 An assistant that can read this repository can see the scored items. Tell it not to open them, or ask your question somewhere else. Never give an assistant the address of your cluster.
 
@@ -289,7 +289,7 @@ Do not push yet.
 
 This works only when the report is complete and committed.
 
-**4. Score yourself** in the table at the end of the report, one row per item:
+**4. Score yourself** in the table at the end of the report, one row per item. Write only its short name, the part before the colon, in the first column:
 
 | Result | When |
 |---|---|
