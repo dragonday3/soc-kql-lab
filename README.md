@@ -2,7 +2,7 @@
 
 Public attack datasets loaded into a real Kusto (KQL) engine and investigated as known-answer exercises.
 
-Status: Phases 0 to 5. Five of the eight cases are done, and the 50 detection rules have been run on held-out data.
+Status: Phases 0 to 5 are done: five of the eight cases, and the 50 detection rules on held-out data. The runbook for the other three cases is written; the cases themselves are still to be done.
 
 - **Phase 0, feasibility:** one small dataset was ingested and one query was run. See [docs/phase0-feasibility.md](docs/phase0-feasibility.md).
 - **Phase 1, sources:** candidate files are pinned by commit, size and sha256, and their event dates were checked. See [docs/sources.md](docs/sources.md), and [docs/licences.md](docs/licences.md) for licences and similar work.

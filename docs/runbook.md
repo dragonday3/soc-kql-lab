@@ -14,8 +14,8 @@ These are known-answer exercises on public lab recordings, not real incidents. T
 
 **Keep these closed until a case is scored.** They hold hints or answers:
 
-- `PREREG.md`, `data/cases.yml`, `data/sources.yml` and `docs/ingestion.md`: file names and scored items of H1 to H3.
-- The reports of C1 to C4, and `docs/rule-results-files.md`: other cases, but some steps are alike. [The report of C5](../reports/C5-log4shell.md) is safe, and a good model for your own.
+- `PREREG.md`, `data/cases.yml`, `data/sources.yml`, `docs/ingestion.md` and `evidence/ingestion.json`: file names and scored items of H1 to H3.
+- The reports of C1 to C4, and `docs/rule-results-files.md`. [The report of C5](../reports/C5-log4shell.md) is safe, and a good model for your own.
 - Web pages about these datasets.
 
 If you have already seen some of it, that is fine. Write it in the report under "What I had seen before".
@@ -98,6 +98,8 @@ CaseEvents
 ### Lesson 4: pull fields out and leave the noise away
 
 `EventData.Image` takes one field out of `EventData`. Put `tostring()` around it, so that it can be compared as text.
+
+**Copy field names exactly, with the same capital letters.** `EventData.image` is not `EventData.Image`. A wrong name gives an empty value and no error, so an empty column can be a typing mistake. Check it before you conclude that the log does not show something.
 
 ```kql
 CaseEvents
@@ -215,18 +217,21 @@ Save every query that an answer rests on, also one that shows that something is 
 
 **3. Save the result.** Select the query, then **Export** > **Export to CSV**. Move the file to `evidence/hands-on/H3/<name>.csv`, with the same name as the query. Do not open it in Excel and save it, because Excel changes dates and long numbers.
 
-**4. Look through the file for secrets.** Replace a password, a hash or a token with `<removed>`, in Notepad. Add a line to the query that says so: `// one password removed from the result`.
+**4. Read the whole file and look for secrets.** The script in step 7 knows only some forms of passwords, and the repository is public, so your eyes are the real check. Replace a password, a hash or a token with `<removed>`, in Notepad. Add a line to the query that says so: `// one password removed from the result`.
 
-Keep each result under 100 rows. If it is longer, narrow the query or count.
+Keep only `.kql` files in the first folder and `.csv` files in the second. Notes and pictures belong outside the repository.
+
+Keep each result at 100 rows or fewer. If it is longer, narrow the query or count.
 
 A result with no rows cannot be exported as evidence. To show that something is missing, save a count of what is there instead, such as the events by kind.
 
 ## 5. Write the report
 
-Write in `reports/H3.md`, in your own words. Replace every `TODO`. If something does not apply, write "None" and why.
+Write in `reports/H3.md`, in your own words. Replace every `TODO`, except in the line with the result at the top and under "Scored items": leave those two as they are until step 7. If something does not apply, write "None" and why.
 
 - **Cite events** like this: `` `d7e5:11322` ``, the first four characters of the `FileId`, a colon and the `EventIndex`. Every cited event has to be in a saved result.
 - **Timeline:** one row per step that matters, oldest first, each with an event, with the time as in your result, such as `2021-08-10 11:11:19`. Leave out events more than 30 days away from the middle of the recording and mention them under "Also seen, not scored".
+- **More than one recording:** make one timeline table for each, with an empty line and a heading such as `### Recording 1` above it. In an answer you can use the same headings.
 - **Answers:** begin with the answer, then the evidence. If the log does not show it, say that, and say what would show it. "The log does not show this" is a good answer when it is true.
 - **Keep apart what you see and what you conclude.** "The event shows X" and "this suggests Y" are different sentences.
 - **Impact:** what the attacker could now do or know, and what you cannot tell.
@@ -245,7 +250,7 @@ Using help is fine. Hiding it is not. Under "Help I had", start the line with `y
 |---|---|---|---|---|
 | 2026-01-31 14:05 | name of the assistant | Why does this query give an error? (query for question 2) | A bracket was missing | Fixed it myself; question 2, no effect on the evidence |
 
-Write it down at the time, not at the end. List web pages, reports and people in the line "Other help".
+If a query in the table has a `|`, write it as `\|`. Write it down at the time, not at the end. List web pages, reports and people in the line "Other help".
 
 | What you asked for | Allowed? | Effect on the score |
 |---|---|---|
@@ -265,7 +270,7 @@ An assistant that can read this repository can see the scored items. Tell it not
 .venv\Scripts\python scripts\handson.py check H3
 ```
 
-It lists what is missing: empty parts, events you cite but did not save, times that do not match, or something that looks like a password. It does not know whether an answer is right, and it does not say so. When nothing is missing, it says that the report is ready to commit.
+It lists what is missing: empty parts, events you cite but did not save, times that do not match, or something that looks like a password. It misses some forms of passwords, so it does not replace reading the files yourself. A line that starts with "note" is a question to you, not an error. The script does not know whether an answer is right, and it does not say so. When nothing is missing, it says that the report is ready to commit.
 
 **2. Commit, before you see the scored items.** The history then shows that your evidence came first:
 
@@ -288,9 +293,11 @@ This works only when the report is complete and committed.
 
 | Result | When |
 |---|---|
-| Found | A saved result has an event that shows it, and you cite that event with its record number: `` `d7e5:11322` (record 51393) `` |
-| Not found | Everything else, also "partly" and "probably". Say why |
+| Found | A saved result has an event that shows it, and you cite that event, with its record number if it has one: `` `d7e5:11322` (record 51393) `` |
+| Not found | Everything else, also "partly", "probably", and a step that was never recorded. Say why |
 | Found with help | You have the evidence, but help pointed you to it. It is not counted |
+
+If an item names an effect, such as "deleted" or "copied", an event has to show the effect. A command that asks for it is not enough. The other cases were scored in the same way.
 
 Leave the answers as they were, also if the items show that you missed something. Put what you noticed later under "Lessons" and say that it came after scoring. Then fill in the line at the top, such as `**Result: found 2 of 3**`. Only "Found" counts.
 

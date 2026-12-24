@@ -7,7 +7,7 @@
 
 See docs/runbook.md. This script never reads the recordings and holds no answers.
 """
-import csv, pathlib, re, subprocess, sys
+import csv, io, pathlib, re, subprocess, sys
 
 import cases, prereg
 
@@ -17,6 +17,10 @@ HANDS_ON = {c["id"].split("-")[0]: c for c in prereg.load("cases.yml")["cases"] 
 RESULTS = "Found", "Not found", "Found with help"
 MAX_ROWS = 100
 CITE = r"`([0-9a-f]{4}:\d+)`"
+MOMENT = r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d"
+SECRETS = [  # more forms than cases.redact() knows; still not every form
+    r"(?i)/user:[^\s`\"]+\s+(?![</*])\S+", r"(?i)\bnet1?(?:\.exe)?\"?\s+use\s+(?:\S:\s+)?\\\\\S+\s+(?![</*])\S+",
+    r"(?i)\bnet1?(?:\.exe)?\"?\s+user\s+[^\s`\"/]+\s+(?![</*])\S+", r"(?i)/p(?:ass(?:word)?)?:(?!<)[^\s*]", r"(?i)\b(?:password|passwd|pwd)\s*[:=]\s*(?![<*])\S"]
 
 
 def paths(case):
@@ -38,23 +42,39 @@ def blank(case):
 
 
 def rows(section):
-    """The cells of a table, without its two header lines."""
-    lines = [x.strip() for x in section.splitlines() if x.strip().startswith("|")]
-    return [[c.strip() for c in re.split(r"(?<!\\)\|", x.strip("|"))] for x in lines[2:]]
-
-
-def read_results(folder):
-    out = {}
-    for p in sorted(folder.glob("*.csv")):
-        with p.open(encoding="utf-8-sig", newline="") as f:
-            out[p.stem] = list(csv.DictReader(f))
+    """The cells of all tables, without the two header lines of each."""
+    out, line_in_table = [], 0
+    for x in map(str.strip, section.splitlines()):
+        line_in_table = line_in_table + 1 if x.startswith("|") else 0
+        if line_in_table > 2:
+            out.append([c.strip() for c in re.split(r"(?<!\\)\|", re.sub(r"(?<!\\)\|$", "", x[1:]))])
     return out
+
+
+def scored(text):
+    """The names of the items are not known before they are shown, so a row that starts with one means that scoring has begun."""
+    return any(re.fullmatch(r"[A-Z]\d+", r[0]) for r in rows(text.split("## Scored items")[-1]))
+
+
+def read(p):
+    """The text of a query or report, or the rows of a result."""
+    csv.field_size_limit(10_000_000)
+    try:
+        text = p.read_text(encoding="utf-8-sig")
+        if p.suffix.lower() != ".csv":
+            return text
+        table = list(csv.DictReader(io.StringIO(text, newline="")))
+    except (UnicodeDecodeError, csv.Error):
+        sys.exit(f"{p.name} cannot be read. Save it again with the encoding UTF-8, or export it again.")
+    if any(None in r or None in r.values() for r in table):
+        sys.exit(f"{p.name} is damaged: a row has more or fewer cells than the header. Export it again.")
+    return table
 
 
 def private():
     """Parts of the cluster address that must not be in a file. The address itself is only in .env."""
     env = ROOT / ".env"
-    host = re.search(r"(?m)^\s*KUSTO_CLUSTER\s*=\s*[\"']?(?:https://)?([^./\s\"']+)", env.read_text(encoding="utf-8")) if env.exists() else None
+    host = re.search(r"(?m)^\s*KUSTO_CLUSTER\s*=\s*[\"']?(?:https://)?([^./\s\"']+)", env.read_text(encoding="utf-8-sig")) if env.exists() else None
     return ["kusto.windows.net", "dataexplorer.azure.com/clusters", *([host[1].lower()] if host else [])]
 
 
@@ -91,19 +111,24 @@ def problems(case, text, queries, results, secret, scoring=True):
         if name in wanted and not body.strip():
             bad.append(f"{name}: is empty")
     for n, q in enumerate(HANDS_ON[case]["questions"], 1):
-        m = re.search(rf"(?ms)^### {n}\. {re.escape(q)}\s*$(.*?)(?=^### |\Z)", sections.get("Answers", ""))
+        m = re.search(rf"(?ms)^### {n}\. {re.escape(q)}\s*$(.*?)(?=^### \d+\. |\Z)", sections.get("Answers", ""))
         if not m or not m[1].strip():
             bad.append(f"question {n}: the question was changed or has no answer")
+    bad += [f"write {m[0]} with four characters before the colon and between two ` signs" for m in re.finditer("|".join(rf"(?<!`)\b{i[:4]}:\d+|\b{i}:\d+" for i in ids), text)]
     bad += [f"{ref} is cited, but is not in a saved result" for ref in sorted(set(re.findall(CITE, text)) - set(seen))]
     timeline = rows(sections.get("Timeline", ""))
     if not timeline:
         bad.append("Timeline: no rows")
+    for block in re.split(r"\n\s*\n", sections.get("Timeline", "")):  # one table per recording is fine, each in order
+        times = [m[0] for r in rows(block) if (m := re.match(MOMENT, r[0]))]
+        if times != sorted(times):
+            bad.append("Timeline: the oldest event has to come first")
     for r in timeline:
         refs = re.findall(CITE, r[-1])
         if not refs:
             bad.append(f"Timeline: the row at {r[0]} cites no event")
-        if any(x in seen and r[0] not in seen[x]["Time"] for x in refs) or not re.search(r"\d\d:\d\d:\d\d", r[0]):
-            bad.append(f"Timeline: the time {r[0]} is not the time of the event it cites, written as in the result")
+        if not re.match(MOMENT, r[0]) or (known := [seen[x]["Time"] for x in refs if x in seen]) and not any(t.startswith(r[0]) for t in known):
+            bad.append(f"Timeline: the time {r[0]} is not the time of an event it cites, written like 2021-08-10 11:11:19")
 
     used = re.search(r"(?m)^- AI assistant used: *(yes|no)\b(.*)$", sections.get("Help I had", ""), re.I)
     log = rows(sections.get("Help I had", ""))
@@ -112,7 +137,7 @@ def problems(case, text, queries, results, secret, scoring=True):
     elif (used[1].lower() == "yes") != bool(log):
         bad.append("Help I had: with yes, fill in one row per use; with no, the table stays empty")
     if any(len(r) != 5 or not all(r) for r in log):
-        bad.append("Help I had: a row has an empty cell")
+        bad.append("Help I had: a row needs five cells with text; a | inside a cell is written as \\|")
     if case == "H1" and not re.search(r"(?m)^- Documentation page of this case opened .*: *(not opened|\d{4}-\d\d-\d\d \d\d:\d\d)", text):
         bad.append('What I had seen before: the line about the documentation page needs "not opened" or a date and time, like 2026-01-31 14:05')
 
@@ -138,8 +163,8 @@ def problems(case, text, queries, results, secret, scoring=True):
     everything = {"the report": [text], **{f"query {n}": [q] for n, q in queries.items()},
                   **{f"result {n}": [str(v) for r in t for v in r.values()] for n, t in results.items()}}
     for where, texts in everything.items():
-        if any(cases.redact(t) != t for t in texts):
-            bad.append(f"{where}: something that looks like a password, a hash or a long encoded text; replace it with <removed>")
+        if any(cases.redact(t) != t or any(re.search(p, t) for p in SECRETS) for t in texts):
+            bad.append(f"{where}: something that looks like a password, a hash or a long encoded text; replace it with <removed>, or show other fields if it is harmless")
         if any(s in t.lower() for t in texts for s in secret):
             bad.append(f"{where}: something that looks like the cluster address")
     if cases.defang(text) != text:
@@ -151,7 +176,21 @@ def load(case):
     report, q, e = paths(case)
     if not report.exists():
         sys.exit(f"no report yet; run: handson.py new {case}")
-    return report.read_text(encoding="utf-8-sig"), {p.stem: p.read_text(encoding="utf-8-sig") for p in sorted(q.glob("*.kql"))}, read_results(e)
+    for folder, kind in ((q, ".kql"), (e, ".csv")):
+        if other := [p.name for p in folder.rglob("*") if p.is_dir() or p.suffix.lower() != kind]:
+            sys.exit(f"{folder.relative_to(ROOT)} may only hold {kind} files, because nothing else is checked. Move away: {', '.join(other)}")
+    return read(report), *({p.stem: read(p) for p in sorted(folder.iterdir())} if folder.exists() else {} for folder in (q, e))
+
+
+def notes(case, text):
+    """Things that can be right, but are worth a second look."""
+    for n, part in enumerate(re.split(r"(?m)^### \d+\. ", text.split("## Impact")[0])[1:], 1):
+        if not re.search(CITE, part):
+            print(f"note: the answer to question {n} cites no event. If the log does not show it, say so in the answer.")
+    if m := re.search(r"(?m)^- Documentation page of this case opened .*: *(\d{4}-\S+ \S+)", text):
+        print(f"note: the documentation page was opened at {m[1]}. An item found after that is \"Found with help\".")
+    if len(private()) < 3:
+        print("note: no cluster address found in .env, so the check for it only knows the general form")
 
 
 def new(case):
@@ -166,7 +205,8 @@ def new(case):
 
 def check(case):
     parts = load(case)
-    if re.search(r"(?m)^\| TODO \| TODO \| TODO \|$", parts[0]):  # not scored yet
+    notes(case, parts[0])
+    if not scored(parts[0]):
         bad = problems(case, *parts, private(), scoring=False)
         print("\n".join(bad) or f"{case} is ready to commit. After that, show the scored items with: handson.py items {case}")
         return not bad
@@ -179,7 +219,11 @@ def items(case):
     bad = problems(case, *load(case), private(), scoring=False)
     if bad:
         sys.exit("finish the report first:\n" + "\n".join(bad))
-    if subprocess.run(["git", "status", "--porcelain", "--", *map(str, paths(case))], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip():
+    report, *folders = paths(case)
+    files = [report, *(p for folder in folders for p in folder.iterdir())]
+    git = lambda *a: subprocess.run(["git", *a, "--", *map(str, files)], cwd=ROOT, capture_output=True, text=True)
+    known, changed = git("ls-files", "--error-unmatch"), git("status", "--porcelain", "--untracked-files=all")
+    if known.returncode or changed.returncode or changed.stdout.strip():  # the first also catches files that git ignores
         sys.exit("commit the report, queries and results first, so that the history shows they were written before the items were opened")
     for i in HANDS_ON[case]["found"]:
         print(f"{i['id']}: {i['what']} ({i['technique']})")
@@ -196,6 +240,8 @@ def test():
     queries, secret = {"made-up": "made up"}, ["secret-host"]
     assert problems("H1", text, queries, results, secret) == [], problems("H1", text, queries, results, secret)
     row = results["made-up"][0]
+    first = f"| 2000-01-01 00:00:01 | X | made up | `{ref}` |\n"
+    assert first in text
     used = text.replace("used: no", "used: yes")
     for name, args in {
             "blank report": (blank("H1"), queries, results), "no results": (text, {}, {}), "no query": (text, {}, results), "no result": (text, {**queries, "b": "x"}, results),
@@ -205,10 +251,19 @@ def test():
             "help without a log": (used, queries, results), "page line empty": (text.replace("not opened\n", "\n"), queries, results),
             "wrong count": (text.replace(f"found {n} of", f"found {n - 1} of"), queries, results), "help counted": (text.replace("| Found |", "| Found with help |", 1), queries, results),
             "no record number": (text.replace("(record 7)", "", 1), queries, results), "password": (text + "net user bob letmein /add", queries, results),
-            "cluster address": (text, {"made-up": "// Secret-Host"}, results), "live address": (text + "192.0.2.1", queries, results)}.items():
+            "cluster address": (text, {"made-up": "// Secret-Host"}, results), "live address": (text + "192.0.2.1", queries, results),
+            "reference without marks": (text + f" {ref} ", queries, results), "full FileId": (text + f"`{fid}:0`", queries, results),
+            "wrong order": (text.replace(first, first + first.replace("00:01", "00:00")), queries, {"made-up": [row, {**row, "EventIndex": "1", "Time": "2000-01-01 00:00:00"}]}),
+            **{f"password form {p}": (text, queries, {"made-up": [{**row, "Shows": p}]}) for p in (
+                r"net use \\x\y /user:bob letmein", r"net use Z: \\x\y letmein /user:bob", "net user bob letmein", "cmdkey /add:x /user:bob /pass:letmein", "x /p:letmein", "password: letmein")}}.items():
         assert problems("H1", *args, secret), f"not noticed: {name}"
     log = "|---|---|---|---|---|\n"
     assert not problems("H1", used.replace(log, log + "| a | b | c | d | e |\n"), queries, results, secret)
+    head = "| Time (UTC) | Computer | What the event shows | Event |\n|---|---|---|---|\n"
+    assert not problems("H1", text.replace(first, first + "\n### Recording 2\n\n" + head + first), queries, results, secret)
+    assert not problems("H1", text.replace("### 2. ", "### Recording 2\n\nmade up\n\n### 2. "), queries, results, secret)
+    assert not problems("H1", text.replace("made up |", r"made \| up |"), queries, {"made-up": [{**row, "Shows": r"net use \\x\y /user:bob <removed>"}]}, secret)
+    assert scored(text) and not scored(blank("H1")) and not scored(blank("H1").replace("| TODO | TODO | TODO |", "|  made up  | x | y |"))
     assert not problems("H1", re.sub(r"\*\*Result.*", "**Result: TODO**", text), queries, results, secret, scoring=False)
     # The runbook asks the registered questions, names every recording, and gives nothing away.
     book = RUNBOOK.read_text(encoding="utf-8")
