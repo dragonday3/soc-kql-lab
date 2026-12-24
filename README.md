@@ -57,7 +57,7 @@ The cluster depends on one Microsoft account and a free service, so it can disap
 .venv\Scripts\python scripts\ruletest.py check
 ```
 
-`test` checks the scoring on made-up results. The run itself was `ruletest.py run`, which needs a sign-in and a committed working tree, checks the frozen files and the loaded table first, and saves every run in `evidence/rules/`. It refuses a second run under the same label: the plan only allows later runs after tuning or after a logged fix of the scoring code, labelled `"after tuning"` or `"after harness fix"`. `report` builds the two result pages from the first run and from the reasons in `data/miss-reasons.yml`. `check` works offline. It cannot judge whether a reason is right; that needs a reader.
+`test` checks the scoring on made-up results. The run itself was `ruletest.py run`, which needs a sign-in and a committed working tree, checks the frozen files and the loaded table first, and saves every run in `evidence/rules/`. Now that the first complete run exists, it refuses another one unless it is labelled `"after tuning"` or `"after harness fix"`, the only two kinds of later run in the plan. `report` builds the two result pages from the first run and from the reasons in `data/miss-reasons.yml`. `check` works offline. It cannot judge whether a reason is right; that needs a reader.
 
 ## Check the sources
 

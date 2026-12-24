@@ -6,7 +6,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 
 | Technique | File | FileId | Format | Detected | Rules that fired, or reason for the miss |
 |---|---|---|---|---|---|
-| T1003 | T1003.001/atomic_red_team/createdump_windows-sysmon.log | `b898327b2b446ba6` | xml | no | no rule for that variant: createdump.exe writes a dump of a process; no rule names this tool |
+| T1003 | T1003.001/atomic_red_team/createdump_windows-sysmon.log | `b898327b2b446ba6` | xml | no | rule logic did not match: createdump.exe writes a dump of a process; no rule names this tool |
 | T1003 | T1003.001/atomic_red_team/procdump_windows-security.log | `86be8a91228678b0` | xml | **yes** | `t1003_credential_dump_commandline` (6) |
 | T1003 | T1003.001/atomic_red_team/windows-powershell.log | `93ce15580ad5bb98` | text | no | rule logic did not match: no step of the technique seen, only the scripts that set up the lab machine |
 | T1003 | T1003.001/atomic_red_team/windows-security.log | `962debff1935335a` | text | **yes** | `t1003_credential_dump_commandline` (4) |
@@ -15,13 +15,13 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1003 | T1003.001/atomic_red_team/windows-system.log | `4ac7ed133d6a4478` | text | no | event type not in the file |
 | T1003 | T1003.001/snapattack/snapattack.log | `c22994ec5fa48160` | xml | **yes** | `t1003_credential_dump_commandline` (9); `t1003_credential_dump_powershell` (6) |
 | T1003 | T1003.002/atomic_red_team/attack-range-windows-domain-controller.json | `5a748862306485ff` | json | **yes** | `t1003_credential_dump_commandline` (6); `t1003_lsass_memory_access_sysmon` (1) |
-| T1003 | T1003.002/atomic_red_team/copy-powershell.log | `30b08831e7f6ca0f` | xml | no | no rule for that variant: PowerShell script copies the SAM hive from a shadow copy; the PowerShell rule only lists tool and function names |
+| T1003 | T1003.002/atomic_red_team/copy-powershell.log | `30b08831e7f6ca0f` | xml | no | rule logic did not match: PowerShell script copies the SAM hive from a shadow copy; the PowerShell rule only lists tool and function names |
 | T1003 | T1003.002/atomic_red_team/windows-powershell.log | `61136235563b4cc1` | text | no | rule logic did not match: no step of the technique seen, only the scripts that set up the lab machine |
 | T1003 | T1003.002/atomic_red_team/windows-security.log | `d63b49a8e6fa9919` | text | **yes** | `t1003_credential_dump_commandline` (6) |
 | T1003 | T1003.002/atomic_red_team/windows-sysmon.log | `ae66c083bde9f793` | xml | **yes** | `t1003_credential_dump_commandline` (6); `t1003_lsass_memory_access_sysmon` (1) |
 | T1003 | T1003.002/atomic_red_team/windows-system.log | `9bf42e6422a9cc35` | text | no | event type not in the file |
-| T1003 | T1003.002/detect_copy_of_shadowcopy_with_script_block_logging/windows-xml.log | `69d5c0a665e22718` | xml | no | no rule for that variant: PowerShell Copy-Item on the SAM hive; the PowerShell rule only lists tool and function names |
-| T1003 | T1003.002/serioussam/windows-powershell.log | `fe7276e7a2f18a5f` | text | no | no rule for that variant: PowerShell copies SAM, SYSTEM and SECURITY from a shadow copy; the PowerShell rule only lists tool and function names |
+| T1003 | T1003.002/detect_copy_of_shadowcopy_with_script_block_logging/windows-xml.log | `69d5c0a665e22718` | xml | no | rule logic did not match: PowerShell Copy-Item on the SAM hive; the PowerShell rule only lists tool and function names |
+| T1003 | T1003.002/serioussam/windows-powershell.log | `fe7276e7a2f18a5f` | text | no | rule logic did not match: PowerShell copies SAM, SYSTEM and SECURITY from a shadow copy; the PowerShell rule only lists tool and function names |
 | T1003 | T1003.002/serioussam/windows-security.log | `a7b0cacac904be0a` | text | no | no rule for that variant: file access to the SAM hive in a shadow copy; the rules for these events look for the registry key and for lsass.exe |
 | T1003 | T1003.002/serioussam/windows-xml.log | `5fee45165d56b7dc` | xml | no | rule logic did not match: access to a SAM object, but under another object name than the one the rule looks for |
 | T1003 | T1003.002/snapattack/snapattack.log | `f19d2035e279d3a5` | xml | **yes** | `t1003_credential_dump_commandline` (3); `t1003_credential_dump_powershell` (2) |
@@ -42,10 +42,10 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1003 | T1003.006/mimikatz/windows-security.log | `4c313fc6ddd9a32c` | text | no | field mapping: replication request by a user account, but this export has the name of the right instead of its GUID |
 | T1003 | T1003.006/mimikatz/xml-windows-security.log | `a6aae604a62bc25f` | xml | **yes** | `t1003_dcsync_replication_request` (4) |
 | T1003 | T1003.006/snapattack/snapattack.log | `56d382a7d08b2ac8` | xml | **yes** | `t1003_dcsync_replication_request` (2) |
-| T1003 | T1003/credential_extraction/logAllDSInternalsModules.log | `80d5d0b9f604981d` | text | no | no rule for that variant: DSInternals commands on a command line; no rule names them |
+| T1003 | T1003/credential_extraction/logAllDSInternalsModules.log | `80d5d0b9f604981d` | text | no | rule logic did not match: DSInternals commands on a command line; no rule names them |
 | T1003 | T1003/credential_extraction/logAllMimikatzModules.log | `7f261d65748dae02` | text | **yes** | `t1003_credential_dump_commandline` (2) |
-| T1003 | T1003/credential_extraction/logAllPowerSploitModulesWithOldNames.log | `f0af80be7365991a` | text | no | no rule for that variant: PowerSploit commands on a command line; the names are only in the rule for script blocks |
-| T1003 | T1003/credential_extraction/logFgdump.log | `909d15cda096e5e9` | text | no | no rule for that variant: fgdump and cachedump; no rule names them |
+| T1003 | T1003/credential_extraction/logAllPowerSploitModulesWithOldNames.log | `f0af80be7365991a` | text | no | rule logic did not match: PowerSploit commands on a command line; the command line rule does not list them, only the rule for script blocks does |
+| T1003 | T1003/credential_extraction/logFgdump.log | `909d15cda096e5e9` | text | no | rule logic did not match: fgdump and cachedump; no rule names them |
 | T1003 | T1003/credential_extraction/logLazagneCredDump.log | `7841d839a02e4463` | text | **yes** | `t1003_credential_dump_commandline` (6); `t1003_lsass_handle_request_security` (3) |
 | T1003 | T1003/credential_extraction/logLiveKDFullKernelDump.log | `f1a101015345aa2d` | text | no | no rule for that variant: kernel dump with LiveKD; no rule names it **Known reader fault: one event of this file is merged into another.** |
 | T1003 | T1003/credential_extraction/logPowerShellModule.log | `49c1da99bbab5541` | text | **yes** | `t1003_credential_dump_commandline` (1) |
@@ -86,7 +86,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1021 | T1021.003/lateral_movement/windows_security_xml.log | `d82650e0e80626cc` | xml | no | no rule for that variant: cmd.exe started by WmiPrvSE.exe |
 | T1021 | T1021.003/lateral_movement_lolbas/windows-security.log | `74455199b4784c57` | text | no | rule logic did not match: mmc.exe started over DCOM runs rundll32.exe, which is what the rule looks for, but it also needs the parent command line and event 4688 does not have it |
 | T1021 | T1021.003/lateral_movement_lolbas/windows-sysmon.log | `da2b86cd70747a8b` | xml | **yes** | `t1021_dcom_mmc_child_process` (1) |
-| T1021 | T1021.003/lateral_movement_speechruntime/windows-sysmon.log | `cf3358ff725498d5` | xml | no | no rule for that variant: SpeechRuntime.exe started over DCOM runs PowerShell |
+| T1021 | T1021.003/lateral_movement_speechruntime/windows-sysmon.log | `cf3358ff725498d5` | xml | no | rule logic did not match: SpeechRuntime.exe started over DCOM runs PowerShell; the rule does not list this parent |
 | T1021 | T1021.004/snapattack/snapattack.log | `ff4c18dcc3ca900c` | xml | no | no rule for that variant: SSH client on a command line |
 | T1021 | T1021.006/compmgtm_access/compmgmt_load.log | `31159e87ede76931` | xml | no | no rule for that variant: Computer Management opened for another machine |
 | T1021 | T1021.006/lateral_movement/windows-security.log | `dd8c5e27b2e62997` | text | no | rule logic did not match: remote commands through winrs; the rule only knows the parent wsmprovhost.exe, not winrshost.exe |
@@ -115,7 +115,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1047 | T1047/execution_scrcons/windows-sysmon.log | `6181de032b63ca66` | xml | no | no rule for that variant: scrcons.exe, the script consumer of WMI, started by hand |
 | T1047 | T1047/execution_scrcons/windows-system.log | `cbe201f68aa24b6f` | text | no | event type not in the file |
 | T1047 | T1047/lateral_movement/windows-powershell.log | `6828b370ec873d0b` | text | no | event type not in the file |
-| T1047 | T1047/lateral_movement/windows-sysmon.log | `4ed13872c41a8db3` | xml | no | no rule for that variant: remote process creation with Invoke-WmiMethod in PowerShell; the rule only covers wmic |
+| T1047 | T1047/lateral_movement/windows-sysmon.log | `4ed13872c41a8db3` | xml | no | rule logic did not match: remote process creation with Invoke-WmiMethod in PowerShell; the rule only covers wmic |
 | T1047 | T1047/lateral_movement/wmi_remote_process_powershell.log | `2e8d1ff57aa98947` | xml | no | event type not in the file |
 | T1047 | T1047/lateral_movement_lolbas/windows-security.log | `4a86d7c5c7c4ca4a` | text | **yes** | `t1047_wmiprvse_spawns_shell` (1) |
 | T1047 | T1047/lateral_movement_lolbas/windows-sysmon.log | `3498742b7cd8d802` | xml | **yes** | `t1047_wmiprvse_spawns_shell` (1) |
@@ -124,7 +124,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1047 | T1047/wmi_impersonate/sysmon.log | `c5959a3ea71f381f` | xml | no | rule logic did not match: WmiPrvSE.exe starts calc.exe; the rule only lists shells and script hosts |
 | T1047 | T1047/wmic_classes/wmic_cmd.log | `4d4894fe9a4d6bc1` | xml | no | no rule for that variant: wmic used to read system information, not to start a process |
 | T1053 | T1053.002/lateral_movement/windows-security.log | `5545f67c5d276d43` | text | no | rule logic did not match: task created with at.exe for a program in the root of C:, which is not on the rule's list of suspicious actions |
-| T1053 | T1053.002/lateral_movement/windows-sysmon.log | `58aecee33a94c56a` | xml | no | no rule for that variant: task created with at.exe; the command line rule only covers schtasks |
+| T1053 | T1053.002/lateral_movement/windows-sysmon.log | `58aecee33a94c56a` | xml | no | rule logic did not match: task created with at.exe; the command line rule only covers schtasks |
 | T1053 | T1053.005/asyncrat_highest_priv_schtasks/sysmon.log | `068cba2851e13e37` | xml | **yes** | `t1053_schtasks_create_commandline` (1) |
 | T1053 | T1053.005/atomic_red_team/4104_scheduledtaskcreation.log | `83065e1f1e22dd26` | xml | no | event type not in the file |
 | T1053 | T1053.005/atomic_red_team/4698_shell_windows-security.log | `a3ad53ea74a834f1` | xml | **yes** | `t1053_scheduled_task_suspicious_action` (2) |
@@ -147,7 +147,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1053 | T1053.005/schtask_system/windows-sysmon.log | `598b761436a1a39b` | xml | **yes** | `t1053_schtasks_create_commandline` (1) |
 | T1053 | T1053.005/schtasks/windows-security.log | `a260d80c6fa8d00b` | text | **yes** | `t1053_scheduled_task_suspicious_action` (2); `t1053_schtasks_create_commandline` (2) |
 | T1053 | T1053.005/schtasks/windows-sysmon.log | `2af70b9815a95c0b` | xml | **yes** | `t1053_schtasks_create_commandline` (2) |
-| T1053 | T1053.005/svchost_lolbas_execution_process_spawn/windows-xml.log | `44d9f8b1c6d7e292` | text + xml | no | no rule for that variant: Ftp.exe started by svchost.exe; the rules look for tasks being created |
+| T1053 | T1053.005/svchost_lolbas_execution_process_spawn/windows-xml.log | `44d9f8b1c6d7e292` | text + xml | no | no rule for that variant: Ftp.exe started by svchost.exe, mostly the one in the Splunk folder; the rules look for tasks being created |
 | T1053 | T1053.005/tasksched/windows-security.log | `43de4c250c95ef58` | text | **yes** | `t1053_scheduled_task_suspicious_action` (2) |
 | T1053 | T1053.005/taskschedule/sd_delete_windows-sysmon.log | `dc674b9030db4675` | xml | no | no rule for that variant: security descriptor of tasks deleted from the registry to hide them |
 | T1053 | T1053.005/taskschedule/windows-security-publicpath.log | `0ae8abdceb9589b3` | text | **yes** | `t1053_scheduled_task_suspicious_action` (3) |
@@ -197,7 +197,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059.001/powershell_remotesigned/remotesigned_sysmon.log | `a47baee10e74c0f6` | xml | no | no rule for that variant: script run with the execution policy RemoteSigned |
 | T1059 | T1059.001/powershell_remotesigned/windows-powershell-remote-xml.log | `98cb1b14a2c3d5cd` | xml | no | no rule for that variant: script run with the execution policy RemoteSigned |
 | T1059 | T1059.001/powershell_remotesigned/windows-powershell-xml.log | `91c6880f060c56a0` | xml | no | no rule for that variant: script run with the execution policy RemoteSigned |
-| T1059 | T1059.001/powershell_script_block_logging/credaccess-powershell.log | `f53dbb9fa07332be` | xml | no | no rule for that variant: test script for a golden ticket with Mimikatz; the names are only in the credential rules |
+| T1059 | T1059.001/powershell_script_block_logging/credaccess-powershell.log | `f53dbb9fa07332be` | xml | no | rule logic did not match: test script for a golden ticket with Mimikatz; the script rule for this technique does not list the tool |
 | T1059 | T1059.001/powershell_script_block_logging/domaingroup.log | `357f76c1c87540b9` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
 | T1059 | T1059.001/powershell_script_block_logging/domainpolicy.log | `558ec3aac827e285` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
 | T1059 | T1059.001/powershell_script_block_logging/domaintrust.log | `820b94b2bfc79281` | xml | no | rule logic did not match: PowerView function; the rule looks for the word PowerView, not for its functions |
@@ -264,7 +264,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059/defender/asr_registry.log | `1cc49d6c7bae2548` | text + xml | no | event type not in the file |
 | T1059 | T1059/excessive_distinct_processes_from_windows_temp/windows-xml.log | `ab3a21a2a944682b` | xml | no | no rule for that variant: many programs under Windows Temp |
 | T1059 | T1059/metasploit/apachebench_windows-sysmon.log | `4e42aff31b9a33b2` | xml | no | no rule for that variant: cmd.exe started by a web server, and a VBS file |
-| T1059 | T1059/metasploit/msf.powershell.powershell.log | `93608781b0e7a046` | xml | no | no rule for that variant: Meterpreter's PowerShell functions; no rule names them |
+| T1059 | T1059/metasploit/msf.powershell.powershell.log | `93608781b0e7a046` | xml | no | rule logic did not match: Meterpreter's PowerShell functions; no rule names them |
 | T1059 | T1059/meterpreter/taskhost_processes/logExcessiveTaskHost.log | `d0a3b18a00faa54d` | text | no | no rule for that variant: many taskhost.exe processes, without command lines |
 | T1059 | T1059/meterpreter/windows_temp_processes/logExcessiveWindowsTemp.log | `ba596b20db348b03` | text | no | no rule for that variant: many programs under Windows Temp, without command lines |
 | T1059 | T1059/path_traversal/sysmon.log | `77cf39210cb8acde` | xml | no | no rule for that variant: msdt.exe with code in its arguments |
@@ -272,7 +272,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1059 | T1059/snapattack/snapattack.log | `bfb0355e0eb12c12` | xml | no | no rule for that variant: mixed commands: cmd.exe, certutil and a Git hook |
 | T1059 | T1059/suspiciously_named_executables/windows-sysmon.log | `0d22f7f0a6b0a255` | xml | no | no rule for that variant: service program with a random name |
 | T1059 | T1059/vmtoolsd/vmtoolsd_execution.log | `cdb0794700ffe957` | xml | no | no rule for that variant: cmd.exe started by VMware Tools |
-| T1070 | T1003/credential_extraction/logAllMimikatzModules.log | `7f261d65748dae02` | text | no | no rule for that variant: Mimikatz event::clear on a command line; no T1070 rule names it |
+| T1070 | T1003/credential_extraction/logAllMimikatzModules.log | `7f261d65748dae02` | text | no | rule logic did not match: Mimikatz event::clear on a command line; no T1070 rule names it |
 | T1070 | T1059.003/delete_pwh_history/delete_pwh_history_file.log | `be5b6850302e520c` | xml | no | event type not in the file |
 | T1070 | T1070.001/atomic_red_team/windows-powershell.log | `9d384a6429ce3188` | text | no | event type not in the file |
 | T1070 | T1070.001/atomic_red_team/windows-security.log | `0548e1aef0aae426` | text | **yes** | `t1070_security_log_cleared` (1) |
@@ -348,7 +348,7 @@ The number after a rule is how many events it returned. For the three brute-forc
 | T1136 | T1136.001/atomic_red_team/xml-windows-security.log | `9eaa564e74abbc6b` | xml | **yes** | `t1136_user_account_created` (1) |
 | T1136 | T1136.001/net_create_user/net_user_security.log | `d2eec2f947d1be12` | xml | **yes** | `t1136_net_user_add_commandline` (2) |
 | T1136 | T1136.002/snapattack/snapattack.log | `064ad9209748cefb` | xml | no | event type not in the file |
-| T1136 | T1136/snapattack/snapattack.log | `bb5dab1e94415268` | xml | no | no rule for that variant: cloud account created with the Azure command line |
+| T1136 | T1136/snapattack/snapattack.log | `bb5dab1e94415268` | xml | no | rule logic did not match: cloud account created with the Azure command line; the rule only lists Windows and Active Directory commands |
 | T1543 | T1543.003/atomic_red_team/4688-remcom-windows-security.log | `895713978ccfe5d1` | xml | no | no rule for that variant: RemCom on the command line of the source machine; the rules look at the new service |
 | T1543 | T1543.003/atomic_red_team/4688-remote-service-create-windows-security.log | `5bba8a901c6e7d61` | xml | **yes** | `t1543_sc_create_or_config_binpath` (2) |
 | T1543 | T1543.003/atomic_red_team/remcom_windows-system.log | `e7e1c732c173d6d3` | xml | **yes** | `t1543_service_install_suspicious_path_system` (2) |

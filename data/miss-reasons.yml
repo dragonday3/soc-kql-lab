@@ -102,7 +102,7 @@
   reason: no rule for that variant
   say: 'smbexec: cmd.exe started by services.exe'
 30b08831e7f6ca0f T1003:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: PowerShell script copies the SAM hive from a shadow copy; the PowerShell rule only lists tool and function names
 31159e87ede76931 T1021:
   reason: no rule for that variant
@@ -148,7 +148,7 @@
   say: 'wmiexec and smbexec: cmd.exe started by WmiPrvSE.exe and services.exe'
 44d9f8b1c6d7e292 T1053:
   reason: no rule for that variant
-  say: Ftp.exe started by svchost.exe; the rules look for tasks being created
+  say: Ftp.exe started by svchost.exe, mostly the one in the Splunk folder; the rules look for tasks being created
 46f7cd8e006fd626 T1021:
   reason: rule logic did not match
   say: only start-up processes and logons that are not RDP
@@ -182,7 +182,7 @@
   reason: no rule for that variant
   say: cmd.exe started by a web server, and a VBS file
 4ed13872c41a8db3 T1047:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: remote process creation with Invoke-WmiMethod in PowerShell; the rule only covers wmic
 51b50514a9599a0f T1047:
   reason: rule logic did not match
@@ -205,7 +205,7 @@
   say: only a RAR archive made with a password
   step_seen: false
 58aecee33a94c56a T1053:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: task created with at.exe; the command line rule only covers schtasks
 5a4b56945aa8474b T1562:
   reason: no rule for that variant
@@ -242,7 +242,7 @@
   reason: no rule for that variant
   say: long PowerShell script passed through echo on a command line
 69d5c0a665e22718 T1003:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: PowerShell Copy-Item on the SAM hive; the PowerShell rule only lists tool and function names
 6b8f041412680fc4 T1558:
   reason: rule logic did not match
@@ -315,13 +315,13 @@
   reason: no rule for that variant
   say: browsers ended with taskkill
 7f261d65748dae02 T1070:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: Mimikatz event::clear on a command line; no T1070 rule names it
 80cbcd002d88bf75 T1562:
   reason: no rule for that variant
   say: boot settings changed with bcdedit
 80d5d0b9f604981d T1003:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: DSInternals commands on a command line; no rule names them
 820b94b2bfc79281 T1059:
   reason: rule logic did not match
@@ -365,13 +365,13 @@
   reason: field mapping
   say: replication request by a user account, but this export has the name of the right instead of its GUID
 909d15cda096e5e9 T1003:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: fgdump and cachedump; no rule names them
 91c6880f060c56a0 T1059:
   reason: no rule for that variant
   say: script run with the execution policy RemoteSigned
 93608781b0e7a046 T1059:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: Meterpreter's PowerShell functions; no rule names them
 93ce15580ad5bb98 T1003:
   reason: rule logic did not match
@@ -457,7 +457,7 @@ b4c6ca9e813ca91d T1059:
   reason: no rule for that variant
   say: cmd.exe started by unusual parents; no rule covers cmd.exe
 b898327b2b446ba6 T1003:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: createdump.exe writes a dump of a process; no rule names this tool
 b9112d39b0e88759 T1059:
   reason: no rule for that variant
@@ -469,8 +469,8 @@ ba596b20db348b03 T1059:
   reason: no rule for that variant
   say: many programs under Windows Temp, without command lines
 bb5dab1e94415268 T1136:
-  reason: no rule for that variant
-  say: cloud account created with the Azure command line
+  reason: rule logic did not match
+  say: cloud account created with the Azure command line; the rule only lists Windows and Active Directory commands
 bb71e27465ef59d4 T1558:
   reason: rule logic did not match
   say: only ticket requests with pre-authentication and strong encryption, almost all by computer accounts
@@ -532,8 +532,8 @@ cdb0794700ffe957 T1059:
   reason: no rule for that variant
   say: cmd.exe started by VMware Tools
 cf3358ff725498d5 T1021:
-  reason: no rule for that variant
-  say: SpeechRuntime.exe started over DCOM runs PowerShell
+  reason: rule logic did not match
+  say: SpeechRuntime.exe started over DCOM runs PowerShell; the rule does not list this parent
 cfacbb447566204f T1562:
   reason: no rule for that variant
   say: Control Panel and System Restore switched off in the registry
@@ -617,8 +617,8 @@ ee1f07df0c6c5b9f T1059:
   reason: no rule for that variant
   say: cmd.exe started by PowerShell; no rule covers cmd.exe
 f0af80be7365991a T1003:
-  reason: no rule for that variant
-  say: PowerSploit commands on a command line; the names are only in the rule for script blocks
+  reason: rule logic did not match
+  say: PowerSploit commands on a command line; the command line rule does not list them, only the rule for script blocks does
 f0af80be7365991a T1021:
   reason: no rule for that variant
   say: PowerSploit commands on a command line; no remote service rule names them
@@ -636,8 +636,8 @@ f424d7dad8f504aa T1562:
   reason: no rule for that variant
   say: Cisco Secure Endpoint stopped
 f53dbb9fa07332be T1059:
-  reason: no rule for that variant
-  say: test script for a golden ticket with Mimikatz; the names are only in the credential rules
+  reason: rule logic did not match
+  say: test script for a golden ticket with Mimikatz; the script rule for this technique does not list the tool
 f5708b28b511e303 T1021:
   reason: rule logic did not match
   say: mmc.exe started over DCOM runs calc.exe; the rule only lists shells and script hosts
@@ -663,7 +663,7 @@ fdfe5a2436d1ed61 T1053:
   reason: rule logic did not match
   say: task for a program in the root of C:, which is not on the rule's list of suspicious actions
 fe7276e7a2f18a5f T1003:
-  reason: no rule for that variant
+  reason: rule logic did not match
   say: PowerShell copies SAM, SYSTEM and SECURITY from a shadow copy; the PowerShell rule only lists tool and function names
 ff4c18dcc3ca900c T1021:
   reason: no rule for that variant

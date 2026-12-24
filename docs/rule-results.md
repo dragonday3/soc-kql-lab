@@ -54,20 +54,20 @@ The reasons come from the list in the plan and were chosen after the run. "Event
 
 | Technique | event type not in the file | no rule for that variant | rule logic did not match | field mapping | Missed |
 |---|---:|---:|---:|---:|---:|
-| T1003 | 7 | 10 | 9 | 2 | 28 |
-| T1021 | 13 | 19 | 9 | 0 | 41 |
-| T1047 | 10 | 3 | 3 | 0 | 16 |
-| T1053 | 10 | 4 | 8 | 0 | 22 |
-| T1059 | 14 | 61 | 18 | 0 | 93 |
-| T1070 | 12 | 7 | 2 | 0 | 21 |
+| T1003 | 7 | 3 | 16 | 2 | 28 |
+| T1021 | 13 | 18 | 10 | 0 | 41 |
+| T1047 | 10 | 2 | 4 | 0 | 16 |
+| T1053 | 10 | 3 | 9 | 0 | 22 |
+| T1059 | 14 | 59 | 20 | 0 | 93 |
+| T1070 | 12 | 6 | 3 | 0 | 21 |
 | T1098 | 5 | 1 | 0 | 0 | 6 |
 | T1110 | 3 | 0 | 0 | 0 | 3 |
-| T1136 | 5 | 2 | 0 | 0 | 7 |
+| T1136 | 5 | 1 | 1 | 0 | 7 |
 | T1543 | 1 | 4 | 5 | 0 | 10 |
 | T1547 | 7 | 11 | 2 | 0 | 20 |
 | T1558 | 15 | 1 | 8 | 0 | 24 |
 | T1562 | 14 | 19 | 6 | 0 | 39 |
-| All | 116 | 142 | 70 | 2 | 330 |
+| All | 116 | 128 | 84 | 2 | 330 |
 
 "No rule for that variant" means that none of the technique's rules looks for this way of doing it. "Rule logic did not match" means that a rule looks for something close, but its conditions leave these events out. In 25 of the pairs under "rule logic did not match", the events that the rules read show no step of the technique at all, only things like start-up, set-up or unrelated activity. They stay in both rates as missed.
 
