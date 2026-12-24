@@ -1,0 +1,11 @@
+// Burst Of NTLM Credential Validation Failures From One Workstation
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1110/ntlm_validation_failure_burst.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Status = tostring(EventData.Status),
+    Workstation = tostring(EventData.Workstation)
+| where (Channel =~ "Security" and (EventID =~ "4776" and (not(Status =~ "0x0"))))
+| sort by FileId asc, Workstation asc, TimeCreated asc
+| where prev(FileId, 9) == FileId and prev(Workstation, 9) == Workstation
+    and TimeCreated - prev(TimeCreated, 9) <= 5m
+| summarize Events = count() by FileId

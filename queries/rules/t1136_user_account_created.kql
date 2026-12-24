@@ -1,0 +1,6 @@
+// User Account Created
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1136/user_account_created.yml
+HeldOut
+| extend EventID = tostring(EventID)
+| where (Channel =~ "Security" and EventID =~ "4720")
+| summarize Events = count() by FileId

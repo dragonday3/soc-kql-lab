@@ -1,0 +1,8 @@
+// Scheduled Task Created Or Updated With Shell Or Script Action
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1053/scheduled_task_suspicious_action.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    TaskContent = tostring(EventData.TaskContent),
+    TaskContentNew = tostring(EventData.TaskContentNew)
+| where (Channel =~ "Security" and ((EventID =~ "4698" and (TaskContent contains "cmd.exe" or TaskContent contains "cmd /c" or TaskContent contains "powershell" or TaskContent contains "pwsh" or TaskContent contains "mshta" or TaskContent contains "rundll32" or TaskContent contains "regsvr32" or TaskContent contains "wscript" or TaskContent contains "cscript" or TaskContent contains "\\AppData\\" or TaskContent contains "\\Temp\\" or TaskContent contains "\\Users\\Public\\" or TaskContent contains "\\ProgramData\\")) or (EventID =~ "4702" and (TaskContentNew contains "cmd.exe" or TaskContentNew contains "cmd /c" or TaskContentNew contains "powershell" or TaskContentNew contains "pwsh" or TaskContentNew contains "mshta" or TaskContentNew contains "rundll32" or TaskContentNew contains "regsvr32" or TaskContentNew contains "wscript" or TaskContentNew contains "cscript" or TaskContentNew contains "\\AppData\\" or TaskContentNew contains "\\Temp\\" or TaskContentNew contains "\\Users\\Public\\" or TaskContentNew contains "\\ProgramData\\"))))
+| summarize Events = count() by FileId

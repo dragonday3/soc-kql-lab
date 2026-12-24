@@ -1,0 +1,7 @@
+// DSRM Password Set Or Account Password Reset By A User Account
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1098/account_security_change.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    SubjectUserName = tostring(EventData.SubjectUserName)
+| where (Channel =~ "Security" and (EventID =~ "4794" or (EventID =~ "4724" and (not(SubjectUserName endswith "$")))))
+| summarize Events = count() by FileId

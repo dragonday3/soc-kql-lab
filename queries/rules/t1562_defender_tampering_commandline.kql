@@ -1,0 +1,8 @@
+// Microsoft Defender Disabled Or Exclusion Added From Command Line
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1562/defender_tampering_commandline.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((CommandLine contains "Set-MpPreference" and CommandLine contains "-Disable") or (CommandLine contains "Add-MpPreference -Exclusion" or CommandLine contains "Set-MpPreference -Exclusion") or (CommandLine contains "\\Windows Defender" and CommandLine contains "DisableAntiSpyware") or (CommandLine contains "sc stop WinDefend" or CommandLine contains "sc config WinDefend" or CommandLine contains "Stop-Service WinDefend"))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((CommandLine contains "Set-MpPreference" and CommandLine contains "-Disable") or (CommandLine contains "Add-MpPreference -Exclusion" or CommandLine contains "Set-MpPreference -Exclusion") or (CommandLine contains "\\Windows Defender" and CommandLine contains "DisableAntiSpyware") or (CommandLine contains "sc stop WinDefend" or CommandLine contains "sc config WinDefend" or CommandLine contains "Stop-Service WinDefend"))))
+| summarize Events = count() by FileId

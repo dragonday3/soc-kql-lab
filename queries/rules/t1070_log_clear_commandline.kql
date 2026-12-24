@@ -1,0 +1,10 @@
+// Event Log Clearing Or File Timestamp Change Command
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1070/log_clear_commandline.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((Image endswith "\\wevtutil.exe" and (CommandLine contains " cl " or CommandLine contains " clear-log ")) or (CommandLine contains "Clear-EventLog" or CommandLine contains "Remove-EventLog" or CommandLine contains ".ClearLog(") or (CommandLine contains "fsutil" and CommandLine contains "usn" and CommandLine contains "deletejournal") or (CommandLine contains ".CreationTime =" or CommandLine contains ".LastWriteTime =" or CommandLine contains ".LastAccessTime =" or CommandLine contains ".CreationTime=" or CommandLine contains ".LastWriteTime="))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((NewProcessName endswith "\\wevtutil.exe" and (CommandLine contains " cl " or CommandLine contains " clear-log ")) or (CommandLine contains "Clear-EventLog" or CommandLine contains "Remove-EventLog" or CommandLine contains ".ClearLog(") or (CommandLine contains "fsutil" and CommandLine contains "usn" and CommandLine contains "deletejournal") or (CommandLine contains ".CreationTime =" or CommandLine contains ".LastWriteTime =" or CommandLine contains ".LastAccessTime =" or CommandLine contains ".CreationTime=" or CommandLine contains ".LastWriteTime="))))
+| summarize Events = count() by FileId

@@ -2,11 +2,12 @@
 
 Public attack datasets loaded into a real Kusto (KQL) engine and investigated as known-answer exercises.
 
-Status: Phases 0 and 1. No investigations and no detection-rule results exist yet.
+Status: Phases 0 to 2. No investigations and no detection-rule results exist yet.
 
 - **Phase 0, feasibility:** one small dataset was ingested and one query was run. See [docs/phase0-feasibility.md](docs/phase0-feasibility.md).
 - **Phase 1, sources:** candidate files are pinned by commit, size and sha256, and their event dates were checked. See [docs/sources.md](docs/sources.md), and [docs/licences.md](docs/licences.md) for licences and similar work.
-- **Next:** the cases and rules are written down and tagged before anything is queried. [PREREG.md](PREREG.md) so far only records what was already known about the data.
+- **Phase 2, the plan:** [PREREG.md](PREREG.md) fixes 8 cases, what counts as found in each, and how 50 detection rules will be tested, before any of it is run. It is in force from the git tag `cases-v1`. [docs/rule-coverage.md](docs/rule-coverage.md) shows what the held-out data can and cannot test.
+- **Next:** scripted ingestion of the case files and the held-out files.
 
 The engine is an Azure Data Explorer free cluster. It uses the same query language as Microsoft Sentinel, but it is not Sentinel.
 
@@ -33,10 +34,22 @@ The cluster depends on one Microsoft account and a free service, so it can disap
 
 This downloads every catalogued file again, about 1.4 GB, and compares it with `data/sources.yml`. Nothing is written to disk.
 
+## Check the plan
+
+Offline, no cluster needed. The first command checks that the cases, rules and held-out files agree with the catalogue. The others check the 50 queries with Microsoft's KQL parser (Node.js needed).
+
+```
+.venv\Scripts\python scripts\prereg.py check
+npm install --no-save --ignore-scripts @kusto/language-service-next@12.4.1
+node scripts/kql-check.js
+```
+
+`queries/rules/` is regenerated with `scripts/prereg.py rules`, in a separate environment with `requirements-rules.txt`.
+
 ## Data and licence
 
-Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copied into this repository. The rows in `evidence/phase0.json` come from `splunk/attack_data` and stay under Apache-2.0. Details are in [docs/licences.md](docs/licences.md).
+Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copied into this repository. The rules behind `queries/rules/` come from [purple-detection-lab](https://github.com/dragonday3/purple-detection-lab), also MIT. The rows in `evidence/phase0.json` come from `splunk/attack_data` and stay under Apache-2.0. Details are in [docs/licences.md](docs/licences.md).
 
 ## AI assistance
 
-An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and query, and researched the licences and similar work. Cluster creation and sign-in were done by hand.
+An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and query, drafted the cases and the test plan, and researched the licences and similar work. Cluster creation and sign-in were done by hand.

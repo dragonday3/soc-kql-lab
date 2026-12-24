@@ -1,0 +1,6 @@
+// Security Event Log Cleared
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1070/security_log_cleared.yml
+HeldOut
+| extend EventID = tostring(EventID)
+| where (Channel =~ "Security" and EventID =~ "1102")
+| summarize Events = count() by FileId

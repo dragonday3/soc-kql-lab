@@ -1,0 +1,12 @@
+// Event Logging Or Defender Disabled Through Registry
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1562/logging_tampering_registry.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Details = tostring(EventData.Details),
+    NewValue = tostring(EventData.NewValue),
+    ObjectName = tostring(EventData.ObjectName),
+    OperationType = tostring(EventData.OperationType),
+    TargetObject = tostring(EventData.TargetObject)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and ((EventID in~ ("12", "13", "14")) and ((TargetObject endswith "\\Services\\EventLog\\Start" and Details =~ "DWORD (0x00000004)") or TargetObject contains "\\Control\\MiniNt" or ((TargetObject endswith "\\ProcessCreationIncludeCmdLine_Enabled" or TargetObject endswith "\\ScriptBlockLogging\\EnableScriptBlockLogging" or TargetObject endswith "\\ModuleLogging\\EnableModuleLogging") and Details =~ "DWORD (0x00000000)") or ((TargetObject endswith "\\Windows Defender\\DisableAntiSpyware" or TargetObject endswith "\\Windows Defender\\DisableAntiVirus" or TargetObject endswith "\\Real-Time Protection\\DisableRealtimeMonitoring" or TargetObject endswith "\\Real-Time Protection\\DisableBehaviorMonitoring") and Details =~ "DWORD (0x00000001)"))))
+    or (Channel =~ "Security" and ((EventID =~ "4657" and (OperationType in~ ("New registry value created", "Existing registry value modified"))) and ((ObjectName endswith "\\Services\\EventLog\\Start" and NewValue =~ "DWORD (0x00000004)") or ObjectName contains "\\Control\\MiniNt" or ((ObjectName endswith "\\ProcessCreationIncludeCmdLine_Enabled" or ObjectName endswith "\\ScriptBlockLogging\\EnableScriptBlockLogging" or ObjectName endswith "\\ModuleLogging\\EnableModuleLogging") and NewValue =~ "DWORD (0x00000000)") or ((ObjectName endswith "\\Windows Defender\\DisableAntiSpyware" or ObjectName endswith "\\Windows Defender\\DisableAntiVirus" or ObjectName endswith "\\Real-Time Protection\\DisableRealtimeMonitoring" or ObjectName endswith "\\Real-Time Protection\\DisableBehaviorMonitoring") and NewValue =~ "DWORD (0x00000001)"))))
+| summarize Events = count() by FileId

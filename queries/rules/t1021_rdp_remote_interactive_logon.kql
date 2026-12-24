@@ -1,0 +1,7 @@
+// Remote Desktop Logon (RemoteInteractive)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1021/rdp_remote_interactive_logon.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    LogonType = tostring(EventData.LogonType)
+| where (Channel =~ "Security" and (EventID =~ "4624" and LogonType =~ "10"))
+| summarize Events = count() by FileId

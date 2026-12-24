@@ -1,0 +1,10 @@
+// Local Account Created (SAM Registry Key)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1136/local_account_created_registry.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    ObjectName = tostring(EventData.ObjectName),
+    OperationType = tostring(EventData.OperationType),
+    TargetObject = tostring(EventData.TargetObject)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "12" and TargetObject contains "\\SAM\\SAM\\Domains\\Account\\Users\\Names\\"))
+    or (Channel =~ "Security" and ((EventID =~ "4657" and OperationType =~ "New registry value created") and ObjectName contains "\\SAM\\SAM\\Domains\\Account\\Users\\Names\\"))
+| summarize Events = count() by FileId

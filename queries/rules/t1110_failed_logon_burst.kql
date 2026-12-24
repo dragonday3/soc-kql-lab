@@ -1,0 +1,10 @@
+// Burst Of Failed Logons From One Source (Brute Force / Password Spraying)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1110/failed_logon_burst.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    IpAddress = tostring(EventData.IpAddress)
+| where (Channel =~ "Security" and EventID =~ "4625")
+| sort by FileId asc, IpAddress asc, TimeCreated asc
+| where prev(FileId, 9) == FileId and prev(IpAddress, 9) == IpAddress
+    and TimeCreated - prev(TimeCreated, 9) <= 5m
+| summarize Events = count() by FileId

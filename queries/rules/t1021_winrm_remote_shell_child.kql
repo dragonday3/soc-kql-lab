@@ -1,0 +1,11 @@
+// Process Spawned By WinRM Remote Shell Host
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1021/winrm_remote_shell_child.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName),
+    ParentImage = tostring(EventData.ParentImage),
+    ParentProcessName = tostring(EventData.ParentProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and (ParentImage endswith "\\wsmprovhost.exe" and (not(Image endswith "\\conhost.exe")))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and (ParentProcessName endswith "\\wsmprovhost.exe" and (not(NewProcessName endswith "\\conhost.exe")))))
+| summarize Events = count() by FileId

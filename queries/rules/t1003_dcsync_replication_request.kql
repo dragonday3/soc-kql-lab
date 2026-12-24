@@ -1,0 +1,8 @@
+// Directory Replication Requested By Non-Computer Account (DCSync)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1003/dcsync_replication_request.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Properties = tostring(EventData.Properties),
+    SubjectUserName = tostring(EventData.SubjectUserName)
+| where (Channel =~ "Security" and ((EventID =~ "4662" and (Properties contains "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2" or Properties contains "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2" or Properties contains "89e95b76-444d-4c62-991a-0facbeda640c")) and (not(SubjectUserName endswith "$"))))
+| summarize Events = count() by FileId

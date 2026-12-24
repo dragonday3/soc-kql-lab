@@ -1,0 +1,11 @@
+// Shell Or LOLBin Spawned By WMI Provider Host
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1047/wmiprvse_spawns_shell.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName),
+    ParentImage = tostring(EventData.ParentImage),
+    ParentProcessName = tostring(EventData.ParentProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and (ParentImage endswith "\\WmiPrvSE.exe" and (Image endswith "\\cmd.exe" or Image endswith "\\powershell.exe" or Image endswith "\\pwsh.exe" or Image endswith "\\mshta.exe" or Image endswith "\\rundll32.exe" or Image endswith "\\regsvr32.exe" or Image endswith "\\wscript.exe" or Image endswith "\\cscript.exe" or Image endswith "\\certutil.exe"))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and (ParentProcessName endswith "\\WmiPrvSE.exe" and (NewProcessName endswith "\\cmd.exe" or NewProcessName endswith "\\powershell.exe" or NewProcessName endswith "\\pwsh.exe" or NewProcessName endswith "\\mshta.exe" or NewProcessName endswith "\\rundll32.exe" or NewProcessName endswith "\\regsvr32.exe" or NewProcessName endswith "\\wscript.exe" or NewProcessName endswith "\\cscript.exe" or NewProcessName endswith "\\certutil.exe"))))
+| summarize Events = count() by FileId

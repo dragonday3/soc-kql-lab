@@ -1,0 +1,9 @@
+// Kerberos TGT Issued Without Pre-Authentication (AS-REP Roasting)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1558/asrep_roasting_no_preauth.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    PreAuthType = tostring(EventData.PreAuthType),
+    Status = tostring(EventData.Status),
+    TargetUserName = tostring(EventData.TargetUserName)
+| where (Channel =~ "Security" and ((EventID =~ "4768" and PreAuthType =~ "0" and Status =~ "0x0") and (not(TargetUserName endswith "$"))))
+| summarize Events = count() by FileId

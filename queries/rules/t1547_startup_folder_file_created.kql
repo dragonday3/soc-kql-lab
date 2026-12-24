@@ -1,0 +1,7 @@
+// File Created In A Startup Folder
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1547/startup_folder_file_created.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    TargetFilename = tostring(EventData.TargetFilename)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "11" and (TargetFilename contains "\\Start Menu\\Programs\\Startup\\" and (not(TargetFilename endswith "\\desktop.ini")))))
+| summarize Events = count() by FileId

@@ -1,0 +1,6 @@
+// Windows Event Log Cleared (System, Application Or Other Channel)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1070/event_log_cleared_system.yml
+HeldOut
+| extend EventID = tostring(EventID)
+| where (Channel =~ "System" and (EventID =~ "104" and Provider_Name =~ "Microsoft-Windows-Eventlog"))
+| summarize Events = count() by FileId

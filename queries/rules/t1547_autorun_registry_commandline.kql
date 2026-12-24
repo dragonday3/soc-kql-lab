@@ -1,0 +1,8 @@
+// Autostart Registry Location Written From Command Line
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1547/autorun_registry_commandline.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((CommandLine contains "\\CurrentVersion\\Run" or CommandLine contains "\\CurrentVersion\\Policies\\Explorer\\Run" or CommandLine contains "\\CurrentVersion\\Winlogon") and (CommandLine contains "reg add" or CommandLine contains "reg.exe add" or CommandLine contains "Set-ItemProperty" or CommandLine contains "New-ItemProperty"))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((CommandLine contains "\\CurrentVersion\\Run" or CommandLine contains "\\CurrentVersion\\Policies\\Explorer\\Run" or CommandLine contains "\\CurrentVersion\\Winlogon") and (CommandLine contains "reg add" or CommandLine contains "reg.exe add" or CommandLine contains "Set-ItemProperty" or CommandLine contains "New-ItemProperty"))))
+| summarize Events = count() by FileId

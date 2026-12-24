@@ -1,0 +1,10 @@
+// Scheduled Task Created Via Schtasks As SYSTEM, On Remote Host Or With Script Action
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1053/schtasks_create_commandline.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((Image endswith "\\schtasks.exe" and CommandLine contains "/create") and ((CommandLine contains "/ru system" or CommandLine contains "/ru \"system\"" or CommandLine contains "/ru \"NT AUTHORITY\\SYSTEM\"" or CommandLine contains " /s ") or (CommandLine contains "/tr" and (CommandLine contains "cmd" or CommandLine contains "powershell" or CommandLine contains "mshta" or CommandLine contains "rundll32" or CommandLine contains "regsvr32" or CommandLine contains "wscript" or CommandLine contains "cscript" or CommandLine contains "\\AppData\\" or CommandLine contains "\\Temp\\" or CommandLine contains "\\Users\\Public\\" or CommandLine contains "\\ProgramData\\"))))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((NewProcessName endswith "\\schtasks.exe" and CommandLine contains "/create") and ((CommandLine contains "/ru system" or CommandLine contains "/ru \"system\"" or CommandLine contains "/ru \"NT AUTHORITY\\SYSTEM\"" or CommandLine contains " /s ") or (CommandLine contains "/tr" and (CommandLine contains "cmd" or CommandLine contains "powershell" or CommandLine contains "mshta" or CommandLine contains "rundll32" or CommandLine contains "regsvr32" or CommandLine contains "wscript" or CommandLine contains "cscript" or CommandLine contains "\\AppData\\" or CommandLine contains "\\Temp\\" or CommandLine contains "\\Users\\Public\\" or CommandLine contains "\\ProgramData\\"))))))
+| summarize Events = count() by FileId

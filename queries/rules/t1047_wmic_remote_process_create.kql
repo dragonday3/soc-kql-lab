@@ -1,0 +1,10 @@
+// WMIC Process Creation Command
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1047/wmic_remote_process_create.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((CommandLine contains "process" and CommandLine contains "call" and CommandLine contains "create") and (Image endswith "\\wmic.exe" or CommandLine contains "wmic"))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((CommandLine contains "process" and CommandLine contains "call" and CommandLine contains "create") and (NewProcessName endswith "\\wmic.exe" or CommandLine contains "wmic"))))
+| summarize Events = count() by FileId

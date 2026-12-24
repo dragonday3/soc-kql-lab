@@ -1,0 +1,212 @@
+# The investigations, written before any of them was queried. PREREG.md shows the same content;
+# its tables are generated from this file by scripts/prereg.py report.
+#
+# kind: assistant = queries and report prepared with the AI assistant.
+#       hands-on  = reserved for manual work. No evidence, queries or model answers are
+#                   written here or anywhere else in the repository before that work is done.
+# from: which entry under documentation an item comes from, then the place in it.
+cases:
+- id: C1-lockbit-activemq
+  title: ActiveMQ exploit to LockBit ransomware
+  kind: assistant
+  about: A lab recording of an intrusion that starts at an exposed ActiveMQ server and ends with ransomware.
+  source: attack_data
+  files:
+  - datasets/apt_simulations/ActiveMQ_exploit_Lockbit_Ransomware/windows-powershell.log
+  - datasets/apt_simulations/ActiveMQ_exploit_Lockbit_Ransomware/windows-security.log
+  - datasets/apt_simulations/ActiveMQ_exploit_Lockbit_Ransomware/windows-sysmon.log
+  documentation:
+    dataset: https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/apt_simulations/ActiveMQ_exploit_Lockbit_Ransomware
+    report: https://thedfirreport.com/2026/02/23/apache-activemq-exploit-leads-to-lockbit-ransomware/
+  questions:
+  - How did the attacker get code to run on the first server, and which process shows it?
+  - How did they get higher privileges and credentials?
+  - Which other computers were reached, and how?
+  - What was changed to keep access or to hide?
+  - When did encryption start, and how long was that after the first malicious event in the recording?
+  found:
+  - {id: L1, what: The ActiveMQ (Java) process starts a command that downloads a file with CertUtil, technique: "T1190, T1105", from: "report, Initial Access and Execution"}
+  - {id: L2, what: The downloaded program runs, technique: T1059.003, from: "report, Execution"}
+  - {id: L3, what: Privileges raised to SYSTEM through a short-lived service (Meterpreter GetSystem), technique: T1134.001, from: "report, Privilege Escalation"}
+  - {id: L4, what: LSASS memory opened by a process that has no reason to read it, technique: T1003.001, from: "report, Credential Access"}
+  - {id: L5, what: Domain administrators group queried, technique: T1069.002, from: "report, Discovery"}
+  - {id: L6, what: A service with an encoded PowerShell command created on another host, technique: "T1021.002, T1569.002", from: "report, Lateral Movement"}
+  - {id: L7, what: RDP allowed through the firewall or its port set by command line, technique: "T1562.004, T1021.001", from: "report, Defense Evasion"}
+  - {id: L8, what: AnyDesk installed, technique: T1219, from: "report, Persistence"}
+  - {id: L9, what: Windows event logs cleared, technique: T1070.001, from: "report, Defense Evasion"}
+  - {id: L10, what: Defender settings changed with SystemSettingsAdminFlows.exe, technique: T1562.001, from: "report, Defense Evasion"}
+  - {id: L11, what: The LockBit program runs or its effect on files is visible, technique: T1486, from: "report, Impact"}
+  limits: The dataset says it is based on the report. It does not say which steps were repeated, and all events are from one day while the report covers 19. Steps that were left out will count as not found. There is no System log, so L3 and L8 depend on other logs.
+
+- id: C2-apt29-day1
+  title: APT29 emulation, day 1
+  kind: assistant
+  about: MITRE's public emulation plan for its APT29 evaluation, day 1, replayed in a lab and recorded.
+  source: otrf
+  files:
+  - datasets/compound/apt29/day1/apt29_evals_day1_manual.zip
+  documentation:
+    dataset: https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/compound/apt29
+    plan: https://github.com/mitre-attack/attack-arsenal/tree/201db70f403676cc8ec090035f17d98cf9995244/adversary_emulation/APT29/Emulation_Plan/Day%201
+  questions:
+  - Which file did the user open, and what did it start?
+  - How did the attacker get past User Account Control?
+  - Which persistence was set, and did it run later?
+  - How was the second computer reached?
+  - What was collected, and what was deleted afterwards?
+  found:
+  - {id: A1, what: A payload whose name is disguised with a right-to-left character is run from the desktop, technique: "T1204.002, T1036.002", from: "plan, step 1.A"}
+  - {id: A2, what: The payload starts cmd.exe and PowerShell, technique: "T1059.003, T1059.001", from: "plan, step 1.B"}
+  - {id: A3, what: PowerShell collects documents by extension into Draft.Zip, technique: "T1119, T1560.001", from: "plan, step 2.A"}
+  - {id: A4, what: "sdclt.exe used to bypass User Account Control through a key under HKCU\\Software\\Classes\\Folder", technique: T1548.002, from: "plan, step 3.B"}
+  - {id: A5, what: That registry key removed again, technique: T1112, from: "plan, step 3.C"}
+  - {id: A6, what: sdelete64.exe deletes the payload and archives, technique: T1070.004, from: "plan, step 4.B"}
+  - {id: A7, what: Service javamtsup created, technique: T1543.003, from: "plan, step 5.A and its readme.txt script"}
+  - {id: A8, what: hostui.lnk placed in the Startup folder, technique: T1547.001, from: "plan, step 5.B and its readme.txt script"}
+  - {id: A9, what: A browser password collector run under the name accesschk.exe, technique: "T1555.003, T1036.005", from: "plan, step 6.A"}
+  - {id: A10, what: Data copied to a WebDAV share on the attacker's server, technique: T1048, from: "plan, step 7.B and its psversion.txt script"}
+  - {id: A11, what: PsExec64.exe starts a program on the second computer, technique: "T1021.002, T1569.002", from: "plan, step 8.C"}
+  - {id: A12, what: Rar.exe makes a password-protected archive on the second computer, technique: T1560.001, from: "plan, step 9.B"}
+  - {id: A13, what: Tools and archives deleted on the second computer, technique: T1070.004, from: "plan, step 9.C"}
+  - {id: A14, what: Service javamtsup runs after the restart, technique: T1543.003, from: "plan, step 10.A"}
+  limits: The plan was written for MITRE's own lab, so names and paths may differ here. The dataset page does not say that every step was run. The recording holds one BITS client event; the BITS rule below applies.
+
+- id: C3-conti-leak
+  title: Tools from the Conti leak
+  kind: assistant
+  about: A lab run of tools from the leaked Conti material.
+  source: attack_data
+  files:
+  - datasets/malware/conti/conti_leak/windows-powershell.log
+  - datasets/malware/conti/conti_leak/windows-sysmon.log
+  - datasets/malware/conti/conti_leak/windows-sysmon_7z.log
+  documentation:
+    dataset: https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/malware/conti/conti_leak
+    detections: https://github.com/splunk/security_content/tree/f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba/detections/endpoint
+  questions:
+  - Which programs were run, by which account, and from where?
+  - Was data prepared to be taken out, and where was it going?
+  - Which steps make the computer harder to use or to defend?
+  found:
+  - {id: K1, what: 7-Zip archives to a network share, technique: T1560.001, from: "detections, 7zip_commandline_to_smb_share_path.yml, tested on windows-sysmon_7z.log"}
+  - {id: K2, what: rundll32.exe locks the workstation, technique: T1218.011, from: "detections, rundll32_lockworkstation.yml, tested on windows-sysmon.log"}
+  - {id: K3, what: msiexec.exe uninstalls an application, technique: T1218.007, from: "detections, uninstall_app_using_msiexec.yml, tested on windows-sysmon.log"}
+  limits: The dataset's own description is one sentence, so the scored items come from the three public detections that name these files as test data. That is a short list, and anything else seen is reported but not scored. The recordings are from 10 and 17 August 2021 and get separate timelines. The folder's windows-security.log is from 2024 and is not used.
+
+- id: C4-golden-saml
+  title: Forged SAML token to mailbox access
+  kind: assistant
+  about: An attacker on a federation server steals the token signing certificate, signs in to the cloud as another user and reads mail.
+  source: otrf
+  files:
+  - datasets/compound/GoldenSAMLADFSMailAccess/AADAuditEvents.Zip
+  - datasets/compound/GoldenSAMLADFSMailAccess/Microsoft365DefenderEvents.Zip
+  - datasets/compound/GoldenSAMLADFSMailAccess/OfficeActivityEvents.Zip
+  - datasets/compound/GoldenSAMLADFSMailAccess/WindowsEvents.Zip
+  documentation:
+    dataset: https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/compound/_metadata/GoldenSAMLADFSMailAccess.yaml
+    lab: https://github.com/Azure/SimuLand/blob/9fa37c31e9ac66ba3cfbf98998e135d2c51a326f/docs/labs/GoldenSAML/README.md
+  questions:
+  - What was read on the federation server, and by which account?
+  - What changed in the cloud directory?
+  - Whose mail was read, and through which application?
+  - Which step has no evidence in these four files?
+  found:
+  - {id: G1, what: AD FS configuration read from its database, technique: T1552, from: "lab, step 1"}
+  - {id: G2, what: AD FS key material (DKM) read from Active Directory, technique: T1552, from: "lab, step 2"}
+  - {id: G3, what: Cloud activity as the impersonated user, technique: "T1606.002, T1078.004", from: "lab, steps 4 and 5"}
+  - {id: G4, what: Mail read through the Microsoft Graph API, technique: T1114, from: "lab, step 6"}
+  limits: There are 52 events in total. Decrypting the certificate and signing the token (steps 3 and 4) happen on the attacker's side and may leave no event, so G3 is scored on the sign-in or later activity. The dataset also lists T1098.002, but neither page describes that step, so a change in the cloud directory is reported and not scored.
+
+- id: C5-log4shell
+  title: Log4Shell on a Java web application
+  kind: assistant
+  about: One HTTP request makes a vulnerable Log4j application load code from the attacker's server. Two variants were recorded, on 11 and 13 May 2022.
+  source: otrf
+  files:
+  - datasets/compound/Log4Shell/securityauditing_log4shell_cve2021_44228_java_serialized_object.zip
+  - datasets/compound/Log4Shell/syslog_auoms_auditd_log4shell_cve2021_44228_jndi_reference.zip
+  - datasets/compound/Log4Shell/syslog_sysmon_log4shell_cve2021_44228_jndi_reference.zip
+  - datasets/compound/Log4Shell/sysmon_log4shell_cve2021_44228_java_serialized_object.zip
+  - datasets/compound/Log4Shell/vminsights_vmconnection_log4shell_cve2021_44228_jndi_reference.zip
+  documentation:
+    dataset: https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/compound/_metadata/Log4Shell.yaml
+    lab: https://github.com/Cyb3rWard0g/log4jshell-lab/blob/b5aac686824df9d5f6716c6ff68826c6d5a8659f/research-notes/2021-12-11_01-CVE-2021-44228-simulation.md
+  questions:
+  - Which process was exploited, and what did it start?
+  - Which outside address did it contact, and on which ports?
+  - Did the attacker get a shell?
+  - How do the two variants differ in the logs?
+  found:
+  - {id: J1, what: "The Java process connects to the attacker's LDAP or HTTP port (1389 or 8888)", technique: T1190, from: "lab, Initialize Rogue JNDI"}
+  - {id: J2, what: The Java process starts a shell or command, technique: T1203, from: "lab, Start Netcat Listener and Trigger Vulnerability"}
+  - {id: J3, what: "A reverse shell connects to the attacker's listener (port 443)", technique: T1059, from: "lab, Start Netcat Listener"}
+  limits: Each item needs evidence in at least one variant; results are shown per variant. Ports are from the lab notes and may have been changed for the recording. There is no web server log, so the HTTP request itself is not scored.
+
+- id: H1-credential-dump
+  title: Credentials taken from a workstation
+  kind: hands-on
+  about: One workstation, from the first malicious program to stolen credentials.
+  source: otrf
+  files:
+  - datasets/compound/LSASS_campaign_02/metasploit_procdump_lsass_memory_dump.zip
+  documentation:
+    dataset: https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/compound/_metadata/LSASS_campaign_02.yaml
+  questions:
+  - Which user and which computer are affected?
+  - What was the first malicious program, and how was it started?
+  - What did the attacker look up about the computer and the user?
+  - How were the credentials taken, and where was the result saved?
+  - Which outside address was contacted?
+  - What should be done first to contain this?
+  found:
+  - {id: W1, what: "The malicious program that gave the attacker access, run as the affected user", technique: T1204.002, from: "dataset, description"}
+  - {id: W2, what: The commands used to look up the computer and the user, technique: "T1082, T1033", from: "dataset, simulation steps"}
+  - {id: W3, what: The tool that was brought in from outside, technique: T1105, from: "dataset, simulation steps"}
+  - {id: W4, what: "The process, command and output file of the credential dump", technique: T1003.001, from: "dataset, simulation steps"}
+  - {id: W5, what: The address and port used to control the computer, technique: T1071.001, from: "dataset, simulation steps"}
+  limits: This is the largest hands-on case, so it needs filtering first. The file name gives away the kind of tool. The linked page contains the full answers, so read it only after writing the report.
+
+- id: H2-kerberos-logons
+  title: Kerberos logon failures on a domain controller
+  kind: hands-on
+  about: Three short Security log recordings that look alike at first. The task is to tell them apart.
+  source: evtx_to_mitre
+  files:
+  - TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos brutforce with non existing users.evtx
+  - TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos user enumeration (Kerbrute).evtx
+  - TA0006-Credential Access/T1110.xxx-Brut force/ID4771-Kerberos brutforce with valid user.evtx
+  documentation:
+    dataset: https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack
+  questions:
+  - Which accounts were tried in each recording, and from which address?
+  - Which result codes appear, and what do they mean?
+  - Which accounts exist and which do not, judging only from the logs?
+  - Did any attempt succeed?
+  - Which of the three would you escalate first, and why?
+  found:
+  - {id: U1, what: "Recording 1: evidence that the accounts tried do not exist", technique: T1110, from: "dataset, file name"}
+  - {id: U2, what: "Recording 2: evidence of user enumeration rather than password guessing", technique: T1087.002, from: "dataset, file name"}
+  - {id: U3, what: "Recording 3: evidence of password guessing against an account that exists", technique: T1110.001, from: "dataset, file name"}
+  limits: The only documentation is the file names, which give the conclusion but not the evidence. The score is about showing the evidence. The detection lab scored rules on this source, so these files are not new to that project.
+
+- id: H3-remote-service
+  title: Remote command execution between two computers
+  kind: hands-on
+  about: One short Security log recording of a remote execution tool. The task is to rebuild the order of events.
+  source: evtx_to_mitre
+  files:
+  - TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx
+  documentation:
+    dataset: https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack
+  questions:
+  - Which account was used, and from which address?
+  - What was copied to the target, and through which share?
+  - What was installed on the target, and what did it run?
+  - In which order did this happen?
+  - Could this be normal administration? What would you check to decide?
+  found:
+  - {id: R1, what: Access to an administrative share from another computer, technique: T1021.002, from: "dataset, file name"}
+  - {id: R2, what: The service that was installed, technique: T1569.002, from: "dataset, file name"}
+  - {id: R3, what: The process that ran as a result, technique: T1569.002, from: "dataset, file name"}
+  limits: The file name names the tool and the event IDs. The detection lab scored rules on this source, so this file is not new to that project.

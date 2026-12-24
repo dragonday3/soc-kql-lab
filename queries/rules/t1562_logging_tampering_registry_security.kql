@@ -1,0 +1,9 @@
+// Event Logging Or Defender Disabled Through Registry (Security Audit)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1562/logging_tampering_registry_security.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    NewValue = tostring(EventData.NewValue),
+    ObjectName = tostring(EventData.ObjectName),
+    ObjectValueName = tostring(EventData.ObjectValueName)
+| where (Channel =~ "Security" and (EventID =~ "4657" and ((ObjectName endswith "\\Services\\EventLog" and ObjectValueName =~ "Start" and NewValue =~ "4") or ObjectName contains "\\Control\\MiniNt" or ((ObjectValueName in~ ("ProcessCreationIncludeCmdLine_Enabled", "EnableScriptBlockLogging", "EnableModuleLogging")) and NewValue =~ "0") or ((ObjectValueName in~ ("DisableAntiSpyware", "DisableAntiVirus", "DisableRealtimeMonitoring", "DisableBehaviorMonitoring")) and NewValue =~ "1"))))
+| summarize Events = count() by FileId

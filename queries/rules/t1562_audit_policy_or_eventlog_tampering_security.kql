@@ -1,0 +1,7 @@
+// Audit Policy Changed Or Event Logging Service Shut Down
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1562/audit_policy_or_eventlog_tampering_security.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    AuditPolicyChanges = tostring(EventData.AuditPolicyChanges)
+| where (Channel =~ "Security" and ((EventID =~ "4719" and (AuditPolicyChanges contains "%%8448" or AuditPolicyChanges contains "%%8450" or AuditPolicyChanges contains "removed")) or EventID =~ "1100"))
+| summarize Events = count() by FileId

@@ -1,0 +1,11 @@
+// PowerShell Started With Encoded Command
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1059/powershell_encoded_command.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName),
+    OriginalFileName = tostring(EventData.OriginalFileName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and (((Image endswith "\\powershell.exe" or Image endswith "\\pwsh.exe") or (OriginalFileName in~ ("PowerShell.EXE", "pwsh.dll"))) and CommandLine matches regex "(?i)\\s[-/](e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\\s+[A-Za-z0-9+/=]{16,}")))
+    or (Channel =~ "Security" and (EventID =~ "4688" and (((NewProcessName endswith "\\powershell.exe" or NewProcessName endswith "\\pwsh.exe") or (OriginalFileName in~ ("PowerShell.EXE", "pwsh.dll"))) and CommandLine matches regex "(?i)\\s[-/](e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\\s+[A-Za-z0-9+/=]{16,}")))
+| summarize Events = count() by FileId

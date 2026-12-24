@@ -1,0 +1,7 @@
+// Service Installed With Shell, Script Or Remote-Execution Binary Path (Security Audit)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1543/service_install_suspicious_path_security.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    ServiceFileName = tostring(EventData.ServiceFileName)
+| where (Channel =~ "Security" and (EventID =~ "4697" and (ServiceFileName contains "cmd.exe" or ServiceFileName contains "cmd /c" or ServiceFileName contains "%COMSPEC%" or ServiceFileName contains "powershell" or ServiceFileName contains "pwsh" or ServiceFileName contains "mshta" or ServiceFileName contains "rundll32" or ServiceFileName contains "regsvr32" or ServiceFileName contains "\\AppData\\" or ServiceFileName contains "\\Temp\\" or ServiceFileName contains "\\Users\\Public\\" or ServiceFileName contains "\\127.0.0.1\\" or ServiceFileName contains "ADMIN$" or ServiceFileName contains "PSEXESVC" or ServiceFileName contains "RemComSvc")))
+| summarize Events = count() by FileId

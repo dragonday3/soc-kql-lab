@@ -1,0 +1,11 @@
+// Burst Of Kerberos Pre-Authentication Failures (Password Spraying)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1110/kerberos_preauth_failure_burst.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    IpAddress = tostring(EventData.IpAddress),
+    Status = tostring(EventData.Status)
+| where (Channel =~ "Security" and (EventID =~ "4771" and Status =~ "0x18"))
+| sort by FileId asc, IpAddress asc, TimeCreated asc
+| where prev(FileId, 9) == FileId and prev(IpAddress, 9) == IpAddress
+    and TimeCreated - prev(TimeCreated, 9) <= 5m
+| summarize Events = count() by FileId

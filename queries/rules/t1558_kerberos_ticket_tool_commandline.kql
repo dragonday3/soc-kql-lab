@@ -1,0 +1,8 @@
+// Kerberos Ticket Attack Tool On Command Line
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1558/kerberos_ticket_tool_commandline.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((CommandLine contains " kerberoast" or CommandLine contains " asreproast" or CommandLine contains " asktgt " or CommandLine contains " asktgs " or CommandLine contains " s4u " or CommandLine contains " golden " or CommandLine contains " silver " or CommandLine contains " ptt " or CommandLine contains " dump /service:krbtgt") or (CommandLine contains "kerberos::golden" or CommandLine contains "kerberos::ptt" or CommandLine contains "kerberos::list") or (CommandLine contains "GetUserSPNs" or CommandLine contains "GetNPUsers" or CommandLine contains "ticketer.py" or CommandLine contains "getST.py"))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((CommandLine contains " kerberoast" or CommandLine contains " asreproast" or CommandLine contains " asktgt " or CommandLine contains " asktgs " or CommandLine contains " s4u " or CommandLine contains " golden " or CommandLine contains " silver " or CommandLine contains " ptt " or CommandLine contains " dump /service:krbtgt") or (CommandLine contains "kerberos::golden" or CommandLine contains "kerberos::ptt" or CommandLine contains "kerberos::list") or (CommandLine contains "GetUserSPNs" or CommandLine contains "GetNPUsers" or CommandLine contains "ticketer.py" or CommandLine contains "getST.py"))))
+| summarize Events = count() by FileId

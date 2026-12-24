@@ -1,0 +1,8 @@
+// Sensitive Active Directory Attribute Or AdminSDHolder Modified
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1098/ad_sensitive_attribute_modified.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    AttributeLDAPDisplayName = tostring(EventData.AttributeLDAPDisplayName),
+    ObjectDN = tostring(EventData.ObjectDN)
+| where (Channel =~ "Security" and (EventID =~ "5136" and ((AttributeLDAPDisplayName in~ ("servicePrincipalName", "msDS-KeyCredentialLink", "msDS-AllowedToActOnBehalfOfOtherIdentity", "msDS-AllowedToDelegateTo", "sIDHistory", "scriptPath")) or ObjectDN contains "CN=AdminSDHolder,CN=System")))
+| summarize Events = count() by FileId

@@ -1,0 +1,8 @@
+// SAM Account Database Registry Opened By Unexpected Process
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1003/sam_registry_handle_security.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    ObjectName = tostring(EventData.ObjectName),
+    ProcessName = tostring(EventData.ProcessName)
+| where (Channel =~ "Security" and (((EventID in~ ("4656", "4663")) and ObjectName contains "\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account") and (not((ProcessName endswith "\\lsass.exe" or ProcessName endswith "\\services.exe")))))
+| summarize Events = count() by FileId

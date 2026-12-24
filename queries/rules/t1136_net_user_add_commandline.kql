@@ -1,0 +1,10 @@
+// Account Created With Net User Or New-LocalUser
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1136/net_user_add_commandline.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and (((Image endswith "\\net.exe" or Image endswith "\\net1.exe") and (CommandLine contains "user" and CommandLine contains "/add")) or (CommandLine contains "New-LocalUser" or CommandLine contains "New-ADUser"))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and (((NewProcessName endswith "\\net.exe" or NewProcessName endswith "\\net1.exe") and (CommandLine contains "user" and CommandLine contains "/add")) or (CommandLine contains "New-LocalUser" or CommandLine contains "New-ADUser"))))
+| summarize Events = count() by FileId

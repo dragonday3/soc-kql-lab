@@ -1,0 +1,7 @@
+// Microsoft Defender Disabled Or Exclusion Added In PowerShell Script
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1562/defender_tampering_scriptblock.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    ScriptBlockText = tostring(EventData.ScriptBlockText)
+| where ((Channel in~ ("Microsoft-Windows-PowerShell/Operational", "PowerShellCore/Operational")) and (EventID =~ "4104" and ((ScriptBlockText contains "Set-MpPreference" and ScriptBlockText contains "-Disable") or (ScriptBlockText contains "Add-MpPreference -Exclusion" or ScriptBlockText contains "Set-MpPreference -Exclusion") or (ScriptBlockText contains "amsiInitFailed" or ScriptBlockText contains "AmsiScanBuffer" or ScriptBlockText contains "AmsiUtils"))))
+| summarize Events = count() by FileId

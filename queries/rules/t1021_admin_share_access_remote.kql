@@ -1,0 +1,9 @@
+// Administrative Share Accessed From Remote Host
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1021/admin_share_access_remote.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    IpAddress = tostring(EventData.IpAddress),
+    ShareName = tostring(EventData.ShareName),
+    SubjectUserName = tostring(EventData.SubjectUserName)
+| where (Channel =~ "Security" and (((EventID in~ ("5140", "5145")) and (ShareName endswith "\\C$" or ShareName endswith "\\ADMIN$" or ShareName endswith "\\D$" or ShareName endswith "\\E$")) and (not(((IpAddress in~ ("::1", "127.0.0.1", "-")) or SubjectUserName endswith "$")))))
+| summarize Events = count() by FileId

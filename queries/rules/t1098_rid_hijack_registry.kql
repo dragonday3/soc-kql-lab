@@ -1,0 +1,12 @@
+// Local Account F Value Modified (RID Hijacking)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1098/rid_hijack_registry.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Image = tostring(EventData.Image),
+    ObjectName = tostring(EventData.ObjectName),
+    OperationType = tostring(EventData.OperationType),
+    ProcessName = tostring(EventData.ProcessName),
+    TargetObject = tostring(EventData.TargetObject)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "13" and ((TargetObject contains "\\SAM\\SAM\\Domains\\Account\\Users\\" and TargetObject endswith "\\F") and (not(Image endswith "\\lsass.exe")))))
+    or (Channel =~ "Security" and ((EventID =~ "4657" and OperationType =~ "Existing registry value modified") and ((ObjectName contains "\\SAM\\SAM\\Domains\\Account\\Users\\" and ObjectName endswith "\\F") and (not(ProcessName endswith "\\lsass.exe")))))
+| summarize Events = count() by FileId

@@ -1,0 +1,7 @@
+// Event Logging, Firewall Or Defender Disabled In PowerShell (Module Logging)
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1562/logging_tampering_powershell.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Payload = tostring(EventData.Payload)
+| where ((Channel in~ ("Microsoft-Windows-PowerShell/Operational", "PowerShellCore/Operational")) and (EventID =~ "4103" and ((Payload contains "EventLog" and Payload contains "Disabled") or (Payload contains "Stop-Service" and Payload contains "EventLog") or (Payload contains "\\Control\\MiniNt" or Payload contains "ProcessCreationIncludeCmdLine_Enabled" or Payload contains "EnableScriptBlockLogging") or (Payload contains "Set-NetFirewallProfile" and Payload contains "False") or (Payload contains "Set-MpPreference" and Payload contains "Disable"))))
+| summarize Events = count() by FileId

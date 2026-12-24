@@ -1,0 +1,10 @@
+// Service Created Or Reconfigured With Sc.exe
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1543/sc_create_or_config_binpath.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    CommandLine = tostring(EventData.CommandLine),
+    Image = tostring(EventData.Image),
+    NewProcessName = tostring(EventData.NewProcessName)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "1" and ((Image endswith "\\sc.exe" and CommandLine contains "binpath") and (CommandLine contains " create " or CommandLine contains " config "))))
+    or (Channel =~ "Security" and (EventID =~ "4688" and ((NewProcessName endswith "\\sc.exe" and CommandLine contains "binpath") and (CommandLine contains " create " or CommandLine contains " config "))))
+| summarize Events = count() by FileId

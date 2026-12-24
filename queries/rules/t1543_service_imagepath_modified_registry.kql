@@ -1,0 +1,12 @@
+// Service ImagePath Changed By Process Other Than The Service Control Manager
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1543/service_imagepath_modified_registry.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Image = tostring(EventData.Image),
+    ObjectName = tostring(EventData.ObjectName),
+    OperationType = tostring(EventData.OperationType),
+    ProcessName = tostring(EventData.ProcessName),
+    TargetObject = tostring(EventData.TargetObject)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "13" and ((TargetObject contains "\\CurrentControlSet\\Services\\" and TargetObject endswith "\\ImagePath") and (not((Image endswith "\\services.exe" or Image endswith "\\msiexec.exe" or Image endswith "\\TrustedInstaller.exe" or Image endswith "\\TiWorker.exe" or Image endswith "\\poqexec.exe"))))))
+    or (Channel =~ "Security" and ((EventID =~ "4657" and OperationType =~ "Existing registry value modified") and ((ObjectName contains "\\CurrentControlSet\\Services\\" and ObjectName endswith "\\ImagePath") and (not((ProcessName endswith "\\services.exe" or ProcessName endswith "\\msiexec.exe" or ProcessName endswith "\\TrustedInstaller.exe" or ProcessName endswith "\\TiWorker.exe" or ProcessName endswith "\\poqexec.exe"))))))
+| summarize Events = count() by FileId

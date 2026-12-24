@@ -1,0 +1,7 @@
+// PowerShell Script Block With Download Cradle Or Offensive Tooling
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1059/powershell_scriptblock_offensive.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    ScriptBlockText = tostring(EventData.ScriptBlockText)
+| where ((Channel in~ ("Microsoft-Windows-PowerShell/Operational", "PowerShellCore/Operational")) and (EventID =~ "4104" and (((ScriptBlockText contains "DownloadString(" or ScriptBlockText contains "DownloadData(" or ScriptBlockText contains "Net.WebClient).Download") and (ScriptBlockText contains "IEX" or ScriptBlockText contains "Invoke-Expression")) or (ScriptBlockText contains "Invoke-ShareFinder" or ScriptBlockText contains "Invoke-TokenManipulation" or ScriptBlockText contains "Invoke-ReflectivePEInjection" or ScriptBlockText contains "Invoke-Shellcode" or ScriptBlockText contains "PowerView" or ScriptBlockText contains "[System.Reflection.Assembly]::Load(" or ScriptBlockText contains "VirtualAlloc"))))
+| summarize Events = count() by FileId

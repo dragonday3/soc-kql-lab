@@ -1,0 +1,8 @@
+// Hidden User Account (Name Ending In $) Or Computer Account Created By A User
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1136/hidden_or_computer_like_account_created.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    SubjectUserName = tostring(EventData.SubjectUserName),
+    TargetUserName = tostring(EventData.TargetUserName)
+| where (Channel =~ "Security" and ((EventID =~ "4720" and TargetUserName endswith "$") or (EventID =~ "4741" and (not(SubjectUserName endswith "$")))))
+| summarize Events = count() by FileId

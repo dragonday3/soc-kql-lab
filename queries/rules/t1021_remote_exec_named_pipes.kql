@@ -1,0 +1,9 @@
+// Remote Execution Tool Named Pipe Opened Over SMB
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1021/remote_exec_named_pipes.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    IpAddress = tostring(EventData.IpAddress),
+    RelativeTargetName = tostring(EventData.RelativeTargetName),
+    ShareName = tostring(EventData.ShareName)
+| where (Channel =~ "Security" and ((EventID =~ "5145" and ShareName endswith "\\IPC$" and (RelativeTargetName contains "PSEXESVC" or RelativeTargetName contains "RemCom" or RelativeTargetName contains "-stdin" or RelativeTargetName contains "-stdout" or RelativeTargetName contains "-stderr" or RelativeTargetName contains "svcctl" or RelativeTargetName contains "atsvc")) and (not((IpAddress in~ ("::1", "127.0.0.1"))))))
+| summarize Events = count() by FileId

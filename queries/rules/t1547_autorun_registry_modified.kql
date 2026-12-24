@@ -1,0 +1,12 @@
+// Autostart Registry Location Modified
+// Converted from dragonday3/purple-detection-lab@dacc18d rules/windows/t1547/autorun_registry_modified.yml
+HeldOut
+| extend EventID = tostring(EventID),
+    Details = tostring(EventData.Details),
+    NewValue = tostring(EventData.NewValue),
+    ObjectName = tostring(EventData.ObjectName),
+    OperationType = tostring(EventData.OperationType),
+    TargetObject = tostring(EventData.TargetObject)
+| where (Channel =~ "Microsoft-Windows-Sysmon/Operational" and (EventID =~ "13" and (((TargetObject contains "\\Microsoft\\Windows\\CurrentVersion\\Run\\" or TargetObject contains "\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\" or TargetObject contains "\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx\\" or TargetObject contains "\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run\\") or (TargetObject endswith "\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell" or TargetObject endswith "\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Userinit" or TargetObject endswith "\\Explorer\\User Shell Folders\\Startup" or TargetObject endswith "\\Explorer\\User Shell Folders\\Common Startup")) and (not(Details =~ "(Empty)")))))
+    or (Channel =~ "Security" and ((EventID =~ "4657" and OperationType =~ "Existing registry value modified") and (((ObjectName contains "\\Microsoft\\Windows\\CurrentVersion\\Run\\" or ObjectName contains "\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\" or ObjectName contains "\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx\\" or ObjectName contains "\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run\\") or (ObjectName endswith "\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell" or ObjectName endswith "\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Userinit" or ObjectName endswith "\\Explorer\\User Shell Folders\\Startup" or ObjectName endswith "\\Explorer\\User Shell Folders\\Common Startup")) and (not(NewValue =~ "(Empty)")))))
+| summarize Events = count() by FileId
