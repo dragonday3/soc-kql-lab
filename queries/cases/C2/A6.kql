@@ -1,0 +1,6 @@
+// A6 needs the payload and the archives deleted. This asks for the part that decides it: a delete event for the payload,
+// under its own name, or under the name SDelete gives a file before deleting it (only Z).
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 23 and tostring(EventData.Image) endswith @"\sdelete64.exe"
+| where tostring(EventData.TargetFilename) contains @"\programdata\" or tostring(EventData.TargetFilename) endswith ".scr"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat("deleted ", EventData.TargetFilename)

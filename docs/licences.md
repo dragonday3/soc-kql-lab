@@ -2,7 +2,10 @@
 
 Checked on 2026-12-24 against the licence file at each pinned commit. The file list, hashes and event dates are in [sources.md](sources.md) and [`data/sources.yml`](../data/sources.yml).
 
-Code and documentation in this repository are MIT ([LICENSE](../LICENSE)). No dataset file is committed. The one exception to MIT is query output: the event rows in `evidence/phase0.json` come from `splunk/attack_data`, were parsed from XML into JSON, and stay under Apache-2.0 ([text](../LICENSES/Apache-2.0.txt)), Copyright Splunk Inc.
+Code and documentation in this repository are MIT ([LICENSE](../LICENSE)). No dataset file is committed. The one exception is query output, which holds excerpts of events, shortened and with passwords and hashes removed:
+
+- `evidence/phase0.json`, `evidence/cases/C1.json` and `C3.json`, and the excerpts in the C1 and C3 reports, come from `splunk/attack_data` and stay under Apache-2.0 ([text](../LICENSES/Apache-2.0.txt)), Copyright Splunk Inc.
+- `evidence/cases/C2.json`, `C4.json` and `C5.json`, and the excerpts in those reports, come from `OTRF/Security-Datasets` and are used under its MIT licence ([text](../LICENSES/MIT-OTRF.txt)), Copyright (c) 2021 Open Threat Research Forge. The open question below applies to them.
 
 | Source | Licence | Use here |
 |---|---|---|
@@ -25,7 +28,7 @@ The repository contradicts itself, so its history was checked:
 
 **Conclusion:** at the pinned commit the licence is MIT. The licence file, the badge and GitHub's detection agree, and the README heading is a leftover from before the change.
 
-**What stays open:** nobody from the project has confirmed this. [Issue 71](https://github.com/OTRF/Security-Datasets/issues/71) asks the same question and had no reply when checked. The history also does not show whether contributors from the GPL period agreed to the change. So OTRF files are downloaded at run time and never copied into this repository, which avoids redistributing them under either licence. This is a reading of the public record, not legal advice.
+**What stays open:** nobody from the project has confirmed this. [Issue 71](https://github.com/OTRF/Security-Datasets/issues/71) asks the same question and had no reply when checked. The history also does not show whether contributors from the GPL period agreed to the change. So OTRF files are downloaded at run time and never copied into this repository. Only short excerpts of single events, needed as evidence, are included. This is a reading of the public record, not legal advice.
 
 ## Similar work
 

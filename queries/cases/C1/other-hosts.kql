@@ -1,0 +1,6 @@
+// Did the attacker's tools or address appear on a computer other than the ActiveMQ server? See dc-logons for logons coming from that server.
+CaseEvents
+| where FileId in ("55555312391cf49c", "6fb7acc46cae3150") and TimeCreated >= datetime(2026-04-24 09:19:00)
+| where tostring(EventData) has_any ("qSwUwejx", "LB3", "AnyDesk", "10.0.2.13")
+| summarize Events = count(), First = min(TimeCreated), Last = max(TimeCreated) by Computer
+| order by Computer asc

@@ -1,0 +1,6 @@
+// A11: PsExec64.exe on the first computer, and the program its service starts on the second.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 1
+| where (tostring(EventData.Image) endswith @"\PsExec64.exe" and Computer startswith "SCRANTON") or (tostring(EventData.ParentImage) endswith @"\PSEXESVC.exe" and Computer startswith "NASHUA")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started: ", EventData.CommandLine)
+| order by TimeCreated asc

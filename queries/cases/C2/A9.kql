@@ -1,0 +1,6 @@
+// A9 needs a browser password collector. This asks for the part that decides it: does anything tie the program to browser data?
+CaseEvents
+| where FileId == "98a073140860560d"
+| where tostring(EventData.Image) endswith @"\accesschk.exe" or tostring(EventData.ProcessName) endswith @"\accesschk.exe"
+| where tostring(EventData) has_any ("chrome", "firefox", "mozilla", "browser", "cookies") or tostring(EventData) contains "Login Data" or tostring(EventData) contains "User Data"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.TargetFilename, EventData.ObjectName, EventData.CommandLine)

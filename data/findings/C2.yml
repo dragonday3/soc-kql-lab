@@ -1,0 +1,79 @@
+summary: >-
+  A user opened a program with a disguised name. The attacker searched for documents by file type, but only shortcuts were packed, then got around User Account Control, set two kinds of persistence and moved to a second computer with the user's password.
+  After a restart both kinds of persistence ran.
+what: >-
+  A user on SCRANTON opened a file that looked like a document. A right-to-left character in its name hid the .scr ending [98a0:372]. It connected to {q network.To} on port {q network.Port}, then started cmd.exe and PowerShell.
+
+  PowerShell searched for documents by file type [98a0:1558]. Only three .lnk files and one .url file were packed into Draft.Zip [98a0:1933]. The attacker then wrote a command into the registry and started sdclt.exe, and the command ran with high integrity [98a0:6929]. The key was removed afterwards.
+
+  With these rights the attacker installed the service javamtsup and a shortcut in the Startup folder, ran a program that wrote a file called passwordsDB, exported data to a WebDAV share, and used PsExec with a password to start a program on NASHUA [98a0:102445].
+  On NASHUA files were packed with Rar and a password, and the tools and archives were deleted. SCRANTON was restarted, and the service [98a0:132297] and the Startup item [98a0:183717] both ran.
+timeline:
+  - {at: "98a0:372", say: "The user opens the disguised program"}
+  - {at: "98a0:649", say: "It starts cmd.exe"}
+  - {at: "98a0:827", say: "cmd.exe starts PowerShell"}
+  - {at: "98a0:1558", say: "A script searches for documents by file type"}
+  - {at: "98a0:2461", say: "Draft.Zip is written, holding four shortcut files"}
+  - {at: "98a0:5628", say: "A command is written under Classes\\Folder in the registry"}
+  - {at: "98a0:6066", say: "sdclt.exe is started"}
+  - {at: "98a0:6929", say: "The command runs with high integrity, past User Account Control"}
+  - {at: "98a0:9160", say: "The registry key is removed"}
+  - {at: "98a0:45304", say: "SDelete is run on the disguised program"}
+  - {at: "98a0:49020", say: "SDelete deletes Draft.Zip, under a name made of Z"}
+  - {at: "98a0:50936", say: "Service javamtsup is created"}
+  - {at: "98a0:51064", say: "hostui.lnk is placed in the Startup folder"}
+  - {at: "98a0:52208", say: "A program called accesschk.exe runs"}
+  - {at: "98a0:52223", say: "It writes a file called passwordsDB"}
+  - {at: "98a0:58875", say: "PowerShell writes a .bmp file, the screenshot"}
+  - {at: "98a0:89620", say: "OfficeSupplies.7z is copied to the WebDAV share on 192.168.0.4"}
+  - {at: "98a0:90530", say: "PowerShell remoting session on NASHUA"}
+  - {at: "98a0:102042", say: "PsExec64.exe is run against NASHUA, the last of several attempts"}
+  - {at: "98a0:102445", say: "PsExec's service starts python.exe on NASHUA"}
+  - {at: "98a0:105506", say: "Rar makes an archive with a password on NASHUA"}
+  - {at: "98a0:114776", say: "Rar.exe is deleted on NASHUA"}
+  - {at: "98a0:117721", say: "The archive on the desktop of NASHUA is deleted"}
+  - {at: "98a0:119588", say: "Restart of SCRANTON is requested"}
+  - {at: "98a0:132297", say: "javamtsup.exe is started by the service manager"}
+  - {at: "98a0:183717", say: "The Startup item runs after the user signs in"}
+items:
+  A1: {found: false, say: "Partly shown, so not found. The disguised program was opened from Explorer, but from C:\\ProgramData\\victim and not from the desktop. The registered wording says desktop, and it is scored as written. See the query `A1-near`."}
+  A2: {found: true, cite: ["98a0:649", "98a0:827"], say: "The program starts cmd.exe, and that cmd.exe starts PowerShell."}
+  A3: {found: false, say: "Partly shown, so not found. The script searches by extension and Draft.Zip is written, but the log lists what went in: three .lnk files and one .url file, and no document. The registered wording says documents, and it is scored as written. See the query `A3-near`."}
+  A4: {found: true, cite: ["98a0:5628", "98a0:6066", "98a0:6639", "98a0:6746", "98a0:6929"], say: "The key holds the command, sdclt.exe starts, first with medium and then with high integrity, and the command from the key runs with high integrity."}
+  A5: {found: true, cite: ["98a0:9013", "98a0:9160"], say: "A Remove-Item command, and Sysmon records the deletion of the key."}
+  A6: {found: false, say: "Partly shown, so not found. Deletions of the archives are recorded, but for the disguised program there is only the SDelete command, without a delete event. See the query `A6-near`."}
+  A7: {found: true, cite: ["98a0:50932", "98a0:50936"], say: "The Security and System logs record the new service and its path."}
+  A8: {found: true, cite: ["98a0:51064"], say: "PowerShell writes the shortcut."}
+  A9: {found: false, say: "Partly shown, so not found. The program has the name of Microsoft's AccessChk but no version details and no signature, and it writes a file called passwordsDB. No event ties it to a browser. See the query `A9-near`."}
+  A10: {found: true, cite: ["98a0:89616", "98a0:89620", "98a0:89586", "98a0:89942"], say: "The share is mounted, the archive is copied to it, PowerShell connects to that server, and the WebDAV client of Windows stores a .7z file for sending. The server side is not recorded."}
+  A11: {found: true, cite: ["98a0:102042", "98a0:102445"], say: "The command on SCRANTON, and python.exe started by PSEXESVC.exe on NASHUA."}
+  A12: {found: true, cite: ["98a0:105506", "98a0:105751"], say: "The option -hp sets a password and also hides the file names. Rar.exe then writes the archive."}
+  A13: {found: true, cite: ["98a0:114776", "98a0:117721", "98a0:118498"], say: "Delete events for Rar.exe, for the archive on the desktop and for SDelete itself."}
+  A14: {found: true, cite: ["98a0:132297"], say: "After the system start, services.exe starts the program as SYSTEM."}
+answers:
+  - "A .scr program in C:\\ProgramData\\victim whose name hides its type [98a0:372]. It started cmd.exe [98a0:649], which started PowerShell [98a0:827]."
+  - "By writing a command under Classes\\Folder in the user's part of the registry and starting sdclt.exe, which is trusted to run with high integrity and used that command [98a0:6929]."
+  - "The service javamtsup [98a0:50936] and hostui.lnk in the Startup folder [98a0:51064]. Both ran after the restart [98a0:132297] [98a0:183717]."
+  - "With PsExec and the password of the user [98a0:102042]. A PowerShell remoting session on NASHUA came before it [98a0:90530]."
+  - "Collected: four shortcut files on each computer [98a0:1933] [98a0:104852], the Downloads folder of SCRANTON with a certificate file and a screenshot [98a0:86739], and the clipboard [98a0:61162]. A keylogger was started [98a0:61576]. Deleted on NASHUA: the Rar program [98a0:114776], both archives [98a0:116776] [98a0:117721] and SDelete itself [98a0:118498]. Deleted on SCRANTON: Draft.Zip and SysinternalsSuite.zip by SDelete (query `A6-near`) and OfficeSupplies.7z by PowerShell [98a0:89960]. SDelete was also run on the disguised program."
+impact: >-
+  In the lab, two computers and one domain account were under the attacker's control, SCRANTON with SYSTEM rights. An archive was copied to the attacker's WebDAV server, and a second one was made on NASHUA.
+  The logs list four shortcut files for Draft.Zip and for the archive on NASHUA. OfficeSupplies.7z was made from the whole Downloads folder; the saved events show a certificate file and a screenshot written there before.
+response:
+  - "Isolate SCRANTON and NASHUA."
+  - "Reset the user's password at once, since it was used on a command line, and check every computer where the account signed in."
+  - "Remove the service javamtsup, the Startup shortcut and the hostui files, or better, rebuild both computers."
+  - "Block 192.168.0.4 and 192.168.0.5 and search all computers for connections to them."
+  - "Revoke certificates that could be exported from SCRANTON: a .pfx file was in the folder that was packed and copied out."
+  - "Use the logged file lists and the content of the Downloads folder to work out what left the network, and tell the owners."
+lessons:
+  - "A key under Classes\\Folder\\shell\\open\\command in a user's own registry has almost no normal use and is a good alert."
+  - "The service was visible in the System log when it was made, before the restart that started it."
+  - "SDelete renames a file before deleting it. The delete event can then have a name made of Z, so a search for the old name can miss it."
+  - "The disguised name was saved wrongly in this recording. A search for the exact character finds nothing, so search for the readable part, cod.3aka3.scr."
+also:
+  - "A screenshot command ran and a .bmp file was written [98a0:57899] [98a0:58875], the clipboard was read [98a0:61162] and a keylogger was started [98a0:61576], all with PowerShell (T1113, T1115, T1056.001)."
+  - "PowerShell wrote a .pfx file, a type that can hold a certificate with its key, to the Downloads folder [98a0:53006] and deleted it after the copy [98a0:89957] (T1552.004)."
+  - "python.exe, the program started on NASHUA, was first copied there from the WebDAV share [98a0:92265] [98a0:92490] (T1570)."
+  - "The Startup item ran a chain that ended in hostui.exe [98a0:185072] (T1547.001). The plan has this step, but it was not registered as an item."
+  - "There is {q files.BitsEvents} BITS client event. By the registered rule it is listed and not scored; its content was not used (query `bits`)."

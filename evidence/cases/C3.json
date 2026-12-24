@@ -1,0 +1,335 @@
+{
+ "case": "C3-conti-leak",
+ "ran": "2026-12-24 16:11 UTC",
+ "queries": {
+  "addresses": {
+   "sha256": "85d41f4c51b9cd11a829a3fc90a71fcc56b2e7502658a5eabe41ab489a9b35b4",
+   "rows": [
+    {
+     "FileId": "2c7a383fd86573de",
+     "Computer": "win-dc-86.attackrange.local",
+     "Address": "10.0.1.14",
+     "Connections": 193
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "Computer": "win-host-316.attackrange.local",
+     "Address": "10.0.1.15",
+     "Connections": 186
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "Computer": "win-dc-15.attackrange.local",
+     "Address": "10.0.1.14",
+     "Connections": 389
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "Computer": "win-host-456.attackrange.local",
+     "Address": "10.0.1.15",
+     "Connections": 357
+    }
+   ]
+  },
+  "also": {
+   "sha256": "eb38f291405ffd12566ae48193689713e3163dba1fde297a18725f3e66ad8efc",
+   "rows": [
+    {
+     "FileId": "3e029c83315658ec",
+     "EventIndex": 97,
+     "TimeCreated": "2021-08-10T10:50:20.000Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 4104,
+     "EventRecordID": 82409,
+     "Shows": "New-NetFirewallRule -DisplayName \"New RDP Port 2330\" -Direction Inbound -LocalPort 2330 -Protocol TCP -Action allow"
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 3253,
+     "TimeCreated": "2021-08-10T10:50:21.594Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 13,
+     "EventRecordID": 46981,
+     "Shows": "C:\\Windows\\system32\\svchost.exe wrote firewall rule: v2.26|Action=Allow|Active=TRUE|Dir=In|Protocol=6|LPort=2330|Name=New RDP Port 2330|"
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 4129,
+     "TimeCreated": "2021-08-10T10:52:24.399Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 47447,
+     "Shows": "C:\\Windows\\explorer.exe started as ATTACKRANGE\\Administrator: \"C:\\Program Files\\Notepad++\\notepad++.exe\"  \"C:\\Temp\\1.bat\""
+    },
+    {
+     "FileId": "3e029c83315658ec",
+     "EventIndex": 229,
+     "TimeCreated": "2021-08-10T11:11:13.000Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 4104,
+     "EventRecordID": 82576,
+     "Shows": "New-NetFirewallRule -DisplayName \"New RDP Port 2330\" -Direction Inbound -LocalPort 2330 -Protocol TCP -Action allow"
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 11125,
+     "TimeCreated": "2021-08-10T11:11:13.183Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 13,
+     "EventRecordID": 51244,
+     "Shows": "C:\\Windows\\system32\\svchost.exe wrote firewall rule: v2.26|Action=Allow|Active=TRUE|Dir=In|Protocol=6|LPort=2330|Name=New RDP Port 2330|"
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 11403,
+     "TimeCreated": "2021-08-10T11:11:19.378Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 51312,
+     "Shows": "C:\\Windows\\explorer.exe started as ATTACKRANGE\\Administrator: C:\\Windows\\system32\\cmd.exe /c \"\"C:\\Temp\\1.bat\" \""
+    }
+   ]
+  },
+  "files": {
+   "sha256": "d6f09ad79cea0d7812562f55180646390237aaf07f8431ddbacc14cf655c55f0",
+   "rows": [
+    {
+     "FileId": "d7e5b728083f9f42",
+     "Events": 11535,
+     "First": "2021-08-10T10:41:40.078Z",
+     "Last": "2021-08-10T11:11:40.056Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    },
+    {
+     "FileId": "3e029c83315658ec",
+     "Events": 238,
+     "First": "2021-08-10T10:50:07.000Z",
+     "Last": "2021-08-10T11:11:14.000Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "Events": 4896,
+     "First": "2021-08-17T15:04:22.147Z",
+     "Last": "2021-08-17T15:19:20.728Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    }
+   ]
+  },
+  "K1-near": {
+   "sha256": "c20a6902672e3c064b030111cf26d87f6ad68a991dbadd4e10155bff6a90bbf1",
+   "rows": [
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 112,
+     "TimeCreated": "2021-08-17T15:04:37.111Z",
+     "Computer": "win-host-316.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 54430,
+     "Shows": "own time 2021-08-17T15:04:37.1090000Z, C:\\Windows\\System32\\cmd.exe started as WIN-HOST-316\\Administrator: 7z  a -tzip -mx5 \\\\10.0.1.14\\c$\\temp\\topsecret.7z C:\\Temp\\terraform_1416226694.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 104,
+     "TimeCreated": "2021-08-17T15:04:37.151Z",
+     "Computer": "win-host-316.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 54438,
+     "Shows": "own time 2021-08-17T15:04:37.1440000Z, C:\\ProgramData\\chocolatey\\bin\\7z.exe started as WIN-HOST-316\\Administrator: \"c:\\program files\\7-zip\\7z.exe\" a -tzip -mx5 \\\\10.0.1.14\\c$\\temp\\topsecret.7z C:\\Temp\\terraform_1416226694.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 96,
+     "TimeCreated": "2021-08-17T15:04:37.261Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 23,
+     "EventRecordID": 74765,
+     "Shows": "System deleted C:\\Temp\\topsecret.7z"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 700,
+     "TimeCreated": "2021-08-17T15:06:24.417Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 75039,
+     "Shows": "own time 2021-08-17T15:06:24.4150000Z, C:\\Windows\\System32\\cmd.exe started as ATTACKRANGE\\Administrator: 7z  a -tzip -mx5 \\\\10.0.1.15\\c$\\temp\\topsecret_dc.7z C:\\Temp\\terraform_2622642.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 692,
+     "TimeCreated": "2021-08-17T15:06:24.452Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 75047,
+     "Shows": "own time 2021-08-17T15:06:24.4500000Z, C:\\ProgramData\\chocolatey\\bin\\7z.exe started as ATTACKRANGE\\Administrator: \"c:\\program files\\7-zip\\7z.exe\" a -tzip -mx5 \\\\10.0.1.15\\c$\\temp\\topsecret_dc.7z C:\\Temp\\terraform_2622642.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 723,
+     "TimeCreated": "2021-08-17T15:06:26.002Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 75068,
+     "Shows": "own time 2021-08-17T15:06:23.6070000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 721,
+     "TimeCreated": "2021-08-17T15:06:26.002Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 75070,
+     "Shows": "own time 2021-08-17T15:06:23.6280000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 720,
+     "TimeCreated": "2021-08-17T15:06:26.002Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 75071,
+     "Shows": "own time 2021-08-17T15:06:23.6290000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 719,
+     "TimeCreated": "2021-08-17T15:06:26.002Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 75072,
+     "Shows": "own time 2021-08-17T15:06:23.6300000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4620,
+     "TimeCreated": "2021-08-17T15:18:27.520Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 77144,
+     "Shows": "own time 2021-08-17T15:18:27.5180000Z, C:\\Windows\\System32\\cmd.exe started as ATTACKRANGE\\Administrator: 7z  a -tzip -mx5 \\\\10.0.1.15\\c$\\temp\\topsecret_dc2.7z C:\\Temp\\terraform_2622642.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4612,
+     "TimeCreated": "2021-08-17T15:18:27.557Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 77152,
+     "Shows": "own time 2021-08-17T15:18:27.5540000Z, C:\\ProgramData\\chocolatey\\bin\\7z.exe started as ATTACKRANGE\\Administrator: \"c:\\program files\\7-zip\\7z.exe\" a -tzip -mx5 \\\\10.0.1.15\\c$\\temp\\topsecret_dc2.7z C:\\Temp\\terraform_2622642.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4634,
+     "TimeCreated": "2021-08-17T15:18:29.106Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 77163,
+     "Shows": "own time 2021-08-17T15:18:26.7100000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4631,
+     "TimeCreated": "2021-08-17T15:18:29.106Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 77166,
+     "Shows": "own time 2021-08-17T15:18:26.7430000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4630,
+     "TimeCreated": "2021-08-17T15:18:29.106Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 77167,
+     "Shows": "own time 2021-08-17T15:18:26.7450000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4629,
+     "TimeCreated": "2021-08-17T15:18:29.106Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 3,
+     "EventRecordID": 77168,
+     "Shows": "own time 2021-08-17T15:18:26.7460000Z, System 10.0.1.14 -> 10.0.1.15:445"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4671,
+     "TimeCreated": "2021-08-17T15:18:35.625Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 77177,
+     "Shows": "own time 2021-08-17T15:18:35.6230000Z, C:\\Windows\\System32\\cmd.exe started as ATTACKRANGE\\Administrator: 7z  a -tzip -mx5 \\\\10.0.1.15\\c$\\temp\\topsecret_dc3.7z C:\\Temp\\terraform_2622642.cmd -p<password removed>"
+    },
+    {
+     "FileId": "2c7a383fd86573de",
+     "EventIndex": 4663,
+     "TimeCreated": "2021-08-17T15:18:35.668Z",
+     "Computer": "win-dc-86.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 77185,
+     "Shows": "own time 2021-08-17T15:18:35.6660000Z, C:\\ProgramData\\chocolatey\\bin\\7z.exe started as ATTACKRANGE\\Administrator: \"c:\\program files\\7-zip\\7z.exe\" a -tzip -mx5 \\\\10.0.1.15\\c$\\temp\\topsecret_dc3.7z C:\\Temp\\terraform_2622642.cmd -p<password removed>"
+    }
+   ]
+  },
+  "K1": {
+   "sha256": "494d1e28060a10e9515387de60e0105735a23fe8441b715665e8f7c9b5cd6fc4",
+   "rows": []
+  },
+  "K2": {
+   "sha256": "e9b746dccc37c089552e2753b8d491a4fe11f77674d0ef228483738ed063be5c",
+   "rows": [
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 11322,
+     "TimeCreated": "2021-08-10T11:11:19.790Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 51393,
+     "Shows": "C:\\Windows\\System32\\cmd.exe started as ATTACKRANGE\\Administrator: RunDll32.exe  user32.dll,LockWorkStation"
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 11313,
+     "TimeCreated": "2021-08-10T11:11:19.822Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 51402,
+     "Shows": "C:\\Windows\\System32\\winlogon.exe started as NT AUTHORITY\\SYSTEM: \"LogonUI.exe\" /flags:0x0 /state0:0xa3a36055 /state1:0x41c64e6d"
+    }
+   ]
+  },
+  "K3-near": {
+   "sha256": "8933fd75bf30dd8290850f165e8aa610ac162608203433fc03733e21d31ad23a",
+   "rows": [
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 11376,
+     "TimeCreated": "2021-08-10T11:11:19.468Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 51339,
+     "Shows": "C:\\Windows\\System32\\cmd.exe started as ATTACKRANGE\\Administrator: MsiExec.exe  /X{FED1005D-CBC8-45D5-A288-FFC7BB304121} /qn REBOOT=SUPPRESS /PASSIVE"
+    },
+    {
+     "FileId": "d7e5b728083f9f42",
+     "EventIndex": 11334,
+     "TimeCreated": "2021-08-10T11:11:19.685Z",
+     "Computer": "win-dc-15.attackrange.local",
+     "EventID": 1,
+     "EventRecordID": 51381,
+     "Shows": "C:\\Windows\\System32\\cmd.exe started as ATTACKRANGE\\Administrator: MsiExec.exe  /qn /X{2519A41E-5D7C-429B-B2DB-1E943927CB3D} REBOOT=ReallySuppress"
+    }
+   ]
+  },
+  "K3": {
+   "sha256": "86db3ca763da78696192ef7eab0b358871d9942db2c16c471e6dd4035e9e86dd",
+   "rows": []
+  }
+ }
+}

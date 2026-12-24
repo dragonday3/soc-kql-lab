@@ -1,0 +1,6 @@
+// Near L5: every "net group" command. The group name in them is not Domain Admins.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID == 1
+| where tostring(EventData.Image) endswith @"\net.exe" and tostring(EventData.CommandLine) matches regex @"(?i)^net\s+group\b"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.User, ": ", EventData.CommandLine)
+| order by TimeCreated asc

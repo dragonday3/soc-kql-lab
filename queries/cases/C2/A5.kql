@@ -1,0 +1,7 @@
+// A5: the key from A4 is removed again. The kind of change is only in the message text.
+CaseEvents
+| where FileId == "98a073140860560d"
+| where (EventID == 12 and tostring(EventData.TargetObject) contains @"_Classes\Folder" and tostring(EventData.Message) has "DeleteKey")
+    or (EventID == 4104 and tostring(EventData.ScriptBlockText) startswith @"Remove-Item -Path HKCU:\Software\Classes\Folder")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 12, strcat("DeleteKey ", EventData.TargetObject), tostring(EventData.ScriptBlockText))
+| order by TimeCreated asc

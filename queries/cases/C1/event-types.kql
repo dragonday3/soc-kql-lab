@@ -1,0 +1,6 @@
+// Which kinds of events exist. No Sysmon 10 (process access) means L4 cannot be seen there.
+CaseEvents
+| where FileId in ("55555312391cf49c", "6fb7acc46cae3150")
+| where EventID in (1, 10, 4656, 4663, 4688, 4697, 7045, 1102)
+| summarize Events = count() by FileId, EventID
+| order by FileId asc, EventID asc

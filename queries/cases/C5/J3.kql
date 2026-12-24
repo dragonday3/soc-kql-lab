@@ -1,0 +1,10 @@
+// J3: the started shell (bash) connects to port 443 on the attacker's machine. PowerShell on Windows is in J3-near.
+CaseEvents
+| where FileId in ("959e1c5c8f84f843", "c667b9e7e3a7969e", "69ce1f900d72243f", "7982120483aacfc5")
+| extend Json = parse_json(tostring(EventData.EventData)), Xml = strcat(EventData.SyslogMessage, EventData.EventData)
+| extend Program = case(FileId == "69ce1f900d72243f", tostring(Json.Image), FileId == "7982120483aacfc5", tostring(EventData.ProcessName), FileId == "c667b9e7e3a7969e", extract(@"Name=""Image"">([^<]*)", 1, Xml), extract(@"Name=""Application"">([^<]*)", 1, Xml))
+| extend To = case(FileId == "69ce1f900d72243f", tostring(Json.DestinationIp), FileId == "7982120483aacfc5", tostring(EventData.DestinationIp), FileId == "c667b9e7e3a7969e", extract(@"Name=""DestinationIp"">([^<]*)", 1, Xml), extract(@"Name=""DestAddress"">([^<]*)", 1, Xml))
+| extend Port = case(FileId == "69ce1f900d72243f", tostring(Json.DestinationPort), FileId == "7982120483aacfc5", tostring(EventData.DestinationPort), FileId == "c667b9e7e3a7969e", extract(@"Name=""DestinationPort"">([^<]*)", 1, Xml), extract(@"Name=""DestPort"">([^<]*)", 1, Xml))
+| where Program matches regex @"(?i)bash$" and Port == "443" and To startswith "192.168."
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(Program, " -> ", To, ":", Port)
+| order by TimeCreated asc

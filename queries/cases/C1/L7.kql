@@ -1,0 +1,8 @@
+// L7: RDP allowed through the firewall, or its port set, by command line.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID == 1
+| where (tostring(EventData.Image) endswith @"\netsh.exe" and tostring(EventData.CommandLine) has "3389")
+    or (tostring(EventData.Image) endswith @"\reg.exe" and tostring(EventData.CommandLine) matches regex @"(?i)\badd\b.*RDP-Tcp.*PortNumber")
+    or tostring(EventData.CommandLine) has "rdp.bat"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started: ", EventData.CommandLine)
+| order by TimeCreated asc

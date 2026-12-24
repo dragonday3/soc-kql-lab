@@ -1,0 +1,11 @@
+// L11: the LockBit programs run, the first ransom notes appear, and one is opened.
+let Notes = CaseEvents
+    | where FileId == "6fb7acc46cae3150" and EventID == 11 and tostring(EventData.Image) endswith @"\LB3.exe" and tostring(EventData.TargetFilename) endswith ".README.txt"
+    | order by TimeCreated asc, EventIndex desc
+    | take 1;
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID == 1
+| where tostring(EventData.Image) endswith @"\LB3.exe" or tostring(EventData.Image) endswith @"\LB3_pass.exe" or tostring(EventData.CommandLine) endswith ".README.txt"
+| union Notes
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename), strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine))
+| order by TimeCreated asc

@@ -1,0 +1,10 @@
+// L3: a service that only writes to a named pipe (Meterpreter GetSystem) and is disabled at once (Start = 4), then SYSTEM shells from the same program.
+let Program = toscalar(CaseEvents | where FileId == "6fb7acc46cae3150" and EventID == 1 and tostring(EventData.Image) endswith @"\qSwUwejx.exe" | project tostring(EventData.ProcessId) | take 1);
+CaseEvents
+| where FileId == "6fb7acc46cae3150"
+| where (EventID == 13 and tostring(EventData.TargetObject) endswith @"\ImagePath" and tostring(EventData.Details) contains @"\\.\pipe\")
+    or (EventID == 13 and tostring(EventData.TargetObject) endswith @"\Services\kwayzc\Start")
+    or (EventID == 1 and tostring(EventData.ParentImage) endswith @"\services.exe" and tostring(EventData.CommandLine) contains @"\\.\pipe\")
+    or (EventID == 1 and tostring(EventData.ParentProcessId) == Program and tostring(EventData.Image) endswith @"\cmd.exe" and TimeCreated > datetime(2026-04-24 09:20:00) and tostring(EventData.User) endswith @"\SYSTEM")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 13, strcat(EventData.TargetObject, " = ", EventData.Details), strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine))
+| order by TimeCreated asc

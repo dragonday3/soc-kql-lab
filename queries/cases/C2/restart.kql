@@ -1,0 +1,6 @@
+// The restart of the first computer.
+CaseEvents
+| where FileId == "98a073140860560d" and Channel == "System" and Computer startswith "SCRANTON"
+| where EventID in (1074, 6005, 6006) or (EventID == 12 and Provider_Name == "Microsoft-Windows-Kernel-General")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 1074, "restart requested", EventID == 6006, "event log service stopped", EventID == 6005, "event log service started", "operating system started")
+| order by TimeCreated asc

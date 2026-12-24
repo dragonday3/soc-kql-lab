@@ -1,0 +1,5 @@
+// Near A6: SDelete commands on the first computer and the deletions recorded for them.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID in (1, 23) and Computer startswith "SCRANTON" and tostring(EventData.Image) endswith @"\sdelete64.exe"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 1, tostring(EventData.CommandLine), strcat("deleted ", EventData.TargetFilename))
+| order by TimeCreated asc

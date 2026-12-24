@@ -1,0 +1,6 @@
+// A14: javamtsup is started by the service manager after the restart, that is after the last system start in the log.
+let Start = toscalar(CaseEvents | where FileId == "98a073140860560d" and Computer startswith "SCRANTON" and Channel == "System" and EventID == 12 and Provider_Name == "Microsoft-Windows-Kernel-General" | summarize max(TimeCreated));
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 1 and TimeCreated > Start
+| where tostring(EventData.Image) endswith @"\javamtsup.exe" and tostring(EventData.ParentImage) endswith @"\services.exe"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine)

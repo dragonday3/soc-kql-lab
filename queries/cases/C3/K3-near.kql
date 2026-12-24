@@ -1,0 +1,6 @@
+// Near K3: msiexec.exe asked to uninstall by product code. Only the commands are recorded.
+CaseEvents
+| where FileId == "d7e5b728083f9f42" and EventID == 1
+| where tostring(EventData.Image) endswith @"\msiexec.exe" and tostring(EventData.CommandLine) matches regex @"(?i)\s/(x|uninstall)"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine)
+| order by TimeCreated asc

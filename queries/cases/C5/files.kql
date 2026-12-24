@@ -1,0 +1,7 @@
+// Time range, odd dates (more than 30 days from the file's median) and BITS client events, per file.
+let Median = CaseEvents | where FileId in ("959e1c5c8f84f843", "20ca2d3371daca5b", "c667b9e7e3a7969e", "69ce1f900d72243f", "7982120483aacfc5") | summarize Median = percentile(TimeCreated, 50) by FileId;
+CaseEvents
+| where FileId in ("959e1c5c8f84f843", "20ca2d3371daca5b", "c667b9e7e3a7969e", "69ce1f900d72243f", "7982120483aacfc5")
+| lookup kind=leftouter Median on FileId
+| summarize Events = count(), First = min(TimeCreated), Last = max(TimeCreated), OddDates = countif(abs(TimeCreated - Median) > 30d), BitsEvents = countif(Provider_Name has "Bits-Client") by FileId
+| order by First asc

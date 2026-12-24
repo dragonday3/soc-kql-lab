@@ -1,0 +1,7 @@
+// Which computer has which address: the source of connections that each computer started itself.
+CaseEvents
+| where FileId in ("d7e5b728083f9f42", "2c7a383fd86573de") and EventID == 3 and tostring(EventData.Initiated) == "true"
+| extend Address = tostring(EventData.SourceIp)
+| where Address startswith "10."
+| summarize Connections = count() by FileId, Computer, Address
+| order by FileId asc, Computer asc

@@ -1,0 +1,6 @@
+// A1: a program with a right-to-left character in its name runs from the Desktop.
+// In this file the character U+202E was saved wrongly as three characters, so both forms are searched.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 1
+| where tostring(EventData.Image) matches regex @"(?i)\\Desktop\\[^\\]*(\x{202E}|\x{00E2}\x{20AC}\x{00AE})"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = tostring(EventData.CommandLine)

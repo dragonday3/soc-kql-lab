@@ -2,13 +2,14 @@
 
 Public attack datasets loaded into a real Kusto (KQL) engine and investigated as known-answer exercises.
 
-Status: Phases 0 to 3. No investigations and no detection-rule results exist yet.
+Status: Phases 0 to 4. Five of the eight cases are done. No detection-rule results exist yet.
 
 - **Phase 0, feasibility:** one small dataset was ingested and one query was run. See [docs/phase0-feasibility.md](docs/phase0-feasibility.md).
 - **Phase 1, sources:** candidate files are pinned by commit, size and sha256, and their event dates were checked. See [docs/sources.md](docs/sources.md), and [docs/licences.md](docs/licences.md) for licences and similar work.
 - **Phase 2, the plan:** [PREREG.md](PREREG.md) fixes 8 cases, what counts as found in each, and how 50 detection rules will be tested, before any of it is run. It is in force from the git tag `cases-v1`. [docs/rule-coverage.md](docs/rule-coverage.md) shows what the held-out data can and cannot test.
 - **Phase 3, ingestion:** the case files and the held-out files are loaded by script, and the row count of every file is compared with the catalogue. The reader and all 50 queries were first tested on made-up events. See [docs/ingestion.md](docs/ingestion.md).
-- **Next:** the investigations. No rule has been run on the held-out data yet.
+- **Phase 4, investigations:** cases C1 to C5 are done as known-answer exercises, with queries, a timeline and an incident report for each. The scores, misses included, are in [reports/README.md](reports/README.md). Cases H1 to H3 are reserved for hands-on work and have not been queried.
+- **Next:** the 50 rules on the held-out data. None has been run on it yet.
 
 The engine is an Azure Data Explorer free cluster. It uses the same query language as Microsoft Sentinel, but it is not Sentinel.
 
@@ -37,6 +38,16 @@ The cluster depends on one Microsoft account and a free service, so it can disap
 
 `test` sends made-up events through the reader and the 50 queries. `load` drops and rebuilds the tables `CaseEvents` and `HeldOut`, so it can be repeated; it reads the files from the pinned commits into memory, checks their hashes and keeps no dataset file on disk. It refuses to run if the test has not passed on the same code. Each of the two asks for a device-code sign-in. `ingest.py dry` reads everything without a cluster.
 
+## Run the investigations
+
+```
+.venv\Scripts\python scripts\cases.py run
+.venv\Scripts\python scripts\cases.py report
+.venv\Scripts\python scripts\cases.py check
+```
+
+`run` needs a sign-in, sends the queries in `queries/cases/` and saves their output, with passwords, hashes and long encoded text removed. `report` builds the pages in `reports/` from that output and from the texts in `data/findings/`. `check` works offline: every cited event must be in the saved output, and every score must match what its query returned. It cannot judge whether an event really proves an item; that needs a reader.
+
 ## Check the sources
 
 ```
@@ -47,7 +58,7 @@ This downloads every catalogued file again, about 1.4 GB, and compares it with `
 
 ## Check the plan
 
-Offline, no cluster needed. The first command checks that the cases, rules and held-out files agree with the catalogue. The others check the 50 queries with Microsoft's KQL parser (Node.js needed).
+Offline, no cluster needed. The first command checks that the cases, rules and held-out files agree with the catalogue. The others check the 50 rule queries and the case queries with Microsoft's KQL parser (Node.js needed).
 
 ```
 .venv\Scripts\python scripts\prereg.py check
@@ -59,8 +70,8 @@ node scripts/kql-check.js
 
 ## Data and licence
 
-Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copied into this repository. The rules behind `queries/rules/` come from [purple-detection-lab](https://github.com/dragonday3/purple-detection-lab), also MIT. The rows in `evidence/phase0.json` come from `splunk/attack_data` and stay under Apache-2.0. Details are in [docs/licences.md](docs/licences.md).
+Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copied into this repository. The rules behind `queries/rules/` come from [purple-detection-lab](https://github.com/dragonday3/purple-detection-lab), also MIT. The event excerpts in `evidence/` and `reports/` stay under the licences of their sources: Apache-2.0 for `splunk/attack_data` (Phase 0, C1, C3) and MIT for `OTRF/Security-Datasets` (C2, C4, C5). Details are in [docs/licences.md](docs/licences.md).
 
 ## AI assistance
 
-An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, and researched the licences and similar work. Cluster creation and sign-in were done by hand.
+An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, wrote and ran the queries of cases C1 to C5 and wrote their reports, and researched the licences and similar work. Cluster creation and sign-in were done by hand.

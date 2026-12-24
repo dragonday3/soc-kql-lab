@@ -1,0 +1,5 @@
+// Time range, odd dates (more than 30 days from the file's median) and BITS client events.
+let Median = toscalar(CaseEvents | where FileId == "98a073140860560d" | summarize percentile(TimeCreated, 50));
+CaseEvents
+| where FileId == "98a073140860560d"
+| summarize Events = count(), First = min(TimeCreated), Last = max(TimeCreated), OddDates = countif(abs(TimeCreated - Median) > 30d), BitsEvents = countif(Provider_Name has "Bits-Client") by FileId

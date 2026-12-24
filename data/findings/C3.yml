@@ -1,0 +1,45 @@
+summary: >-
+  Two separate lab runs. On 10 August a firewall port was opened, and a batch file told Windows to uninstall two applications and locked the screen.
+  On 17 August 7-Zip was told to write password-protected archives straight to other computers' administrative shares.
+what: >-
+  On 10 August PowerShell added a firewall rule named "New RDP Port 2330", twice [d7e5:3253] [d7e5:11125]. The account Administrator opened C:\Temp\1.bat in an editor [d7e5:4129] and later started it from Explorer [d7e5:11403]. Within the same second it called msiexec twice to uninstall applications [d7e5:11376] [d7e5:11334] and rundll32 to lock the workstation [d7e5:11322].
+
+  On 17 August 7-Zip ran on two computers. Each time it was told to pack one file into an archive on another computer's C$ share, with a password [2c7a:112] [2c7a:700]. No event shows an archive being created there. The two days are separate recordings and nothing in them links one to the other.
+timeline:
+  - {at: "d7e5:3253", say: "A firewall rule opens port 2330, named \"New RDP Port 2330\""}
+  - {at: "d7e5:11125", say: "The same firewall rule is written again"}
+  - {at: "d7e5:4129", say: "The batch file 1.bat is opened in Notepad++"}
+  - {at: "d7e5:11403", say: "1.bat is started from Explorer"}
+  - {at: "d7e5:11376", say: "msiexec is told to uninstall a first application"}
+  - {at: "d7e5:11334", say: "msiexec is told to uninstall a second application"}
+  - {at: "d7e5:11322", say: "rundll32 locks the workstation"}
+  - {at: "d7e5:11313", say: "The lock screen program starts"}
+  - {at: "2c7a:112", say: "7-Zip on the first computer is told to write an archive to 10.0.1.14"}
+  - {at: "2c7a:96", say: "The receiving computer records a deletion of topsecret.7z"}
+  - {at: "2c7a:700", say: "7-Zip on the domain controller is told to write an archive to 10.0.1.15"}
+  - {at: "2c7a:4620", say: "The same command with a new archive name"}
+  - {at: "2c7a:4671", say: "And once more"}
+items:
+  K1: {found: false, say: "Partly shown, so not found. The commands name a C$ share, and connections to file sharing are logged within seconds of two of them, but by their own time they were made just before the commands, so they do not prove a copy. No event shows an archive being created. The one file event is a deletion of topsecret.7z on the receiving computer, which may have been an older file. The public detection behind this item looks only at the command. See the query `K1-near`."}
+  K2: {found: true, cite: ["d7e5:11322", "d7e5:11313"], say: "The command line calls LockWorkStation in user32.dll, and the lock screen program starts within the same second."}
+  K3: {found: false, say: "Partly shown, so not found. Two uninstall commands are recorded, but no event shows that anything was removed, and the applications may not have been installed. The public detection behind this item looks only at the command, but the registered wording says that an application is uninstalled. See the query `K3-near`."}
+answers:
+  - "10 August: cmd.exe, msiexec.exe and rundll32.exe by the domain Administrator on win-dc-15, from C:\\Temp\\1.bat [d7e5:11403]. Before that, PowerShell ran a script that adds a firewall rule [3e02:97] [3e02:229]; the saved events do not show its account. 17 August: 7z.exe from a command prompt, by the local Administrator on win-host-316 [2c7a:112] and the domain Administrator on win-dc-86 [2c7a:700]."
+  - "It was at least tried. On each of two computers 7-Zip was told to pack one file with a password, onto the C$ share of 10.0.1.14 [2c7a:112] and of 10.0.1.15 [2c7a:700]. Both are internal addresses. No event shows the finished archives, or data leaving the network."
+  - "Opening port 2330 in the firewall [d7e5:3253], locking the screen, and trying to uninstall two applications without a prompt. The logs give only the product codes, so it is not shown that they were security tools, or that they were removed."
+impact: >-
+  In the lab, small. An open firewall port, two uninstall commands and a lock screen on one domain controller, and 7-Zip commands for one test file on each of two computers. In a live network the same steps by a domain Administrator would mean that the domain is lost.
+response:
+  - "Find out who used the Administrator accounts, and reset them."
+  - "Remove the firewall rule for port 2330 and check for connections to it."
+  - "Collect C:\\Temp\\1.bat, and look for the archives on both receiving computers."
+  - "Look up the two product codes in the software inventory. If they are security tools, install them again and check the gap in protection."
+  - "Search all computers for archive tools writing to administrative shares."
+lessons:
+  - "An archive program with a network share in its command line is easy to find and rarely normal."
+  - "The password is on the command line. It is readable by defenders, and by anyone else who can read the logs."
+  - "One batch file started the uninstall commands and the lock screen, so its own process start is worth keeping."
+also:
+  - "PowerShell added a firewall rule that allows incoming connections to port 2330, named as an RDP port [3e02:97] [d7e5:3253] (T1562.004)."
+  - "The batch file itself, opened in an editor and later run from Explorer [d7e5:4129] [d7e5:11403] (T1059.003)."
+  - "The first archive has a delete event on the receiving computer in the same second as the command ran [2c7a:96]. The process is System, as for any change made over a share. 7-Zip may have replaced a file with the same name."

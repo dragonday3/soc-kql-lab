@@ -1,0 +1,5 @@
+// G4: mail read through the Microsoft Graph API. 00000003-0000-0000-c000-000000000000 is Microsoft Graph.
+CaseEvents
+| where FileId == "0348e0df9231aa31"
+| where tostring(EventData.Operation) == "MailItemsAccessed" and tostring(EventData.AppId) == "00000003-0000-0000-c000-000000000000"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat("MailItemsAccessed in the mailbox of ", extract("^([^@]+)", 1, tostring(EventData.UserId)), ", ", EventData.ClientInfoString, " AppId ", EventData.AppId, ", ", EventData.ResultStatus)

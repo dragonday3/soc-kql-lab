@@ -1,0 +1,8 @@
+// Where the attacker's programs connected to. Public addresses are left out: PowerShell also fetched a module.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 3
+| extend Program = extract(@"([^\\]+)$", 1, tostring(EventData.Image)), To = tostring(EventData.DestinationIp), Port = tostring(EventData.DestinationPort)
+| where Program endswith "cod.3aka3.scr" or Program in~ ("powershell.exe", "python.exe")
+| where To startswith "192.168." or To startswith "10."
+| summarize Connections = count(), First = min(TimeCreated), Last = max(TimeCreated) by Computer, Program, To, Port
+| order by First asc

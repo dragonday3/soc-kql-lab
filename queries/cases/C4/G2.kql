@@ -1,0 +1,8 @@
+// G2: the DKM container of AD FS is searched (LDAP), and the attribute that holds the key is read on the domain controller.
+// 8d3bca50-1d7e-11d0-a081-00aa006c33ed is the schema ID of thumbnailPhoto.
+CaseEvents
+| where FileId in ("693a86732e0762c7", "d5ed3b0b8040ec2f")
+| where (FileId == "693a86732e0762c7" and tostring(EventData.ActionType) == "LdapSearch" and tostring(EventData.AdditionalFields_string) contains "CN=ADFS,CN=Microsoft,CN=Program Data")
+    or (EventID == 4662 and tostring(EventData.Properties) has "8d3bca50-1d7e-11d0-a081-00aa006c33ed")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 4662, strcat(EventData.SubjectUserName, " read thumbnailPhoto of object ", EventData.ObjectName), strcat(EventData.InitiatingProcessAccountName, " (", EventData.InitiatingProcessFileName, " on ", EventData.DeviceName, ") LDAP search in CN=ADFS,CN=Microsoft,CN=Program Data, filter ", extract(@"SearchFilter"":""([^""]*)", 1, tostring(EventData.AdditionalFields_string))))
+| order by TimeCreated asc

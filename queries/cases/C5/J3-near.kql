@@ -1,0 +1,15 @@
+// Near J3: on Windows the started PowerShell also connects to port 443, but as a download over HTTP and not as a reverse shell.
+// The encoded command is decoded in the query, never run, and only the parts that show what it is are returned.
+CaseEvents
+| where FileId in ("959e1c5c8f84f843", "69ce1f900d72243f")
+| extend Json = parse_json(tostring(EventData.EventData)), Xml = tostring(EventData.EventData)
+| extend Decoded = replace_string(base64_decode_tostring(extract(@"-Enc\s+([A-Za-z0-9+/=]+)", 1, tostring(Json.CommandLine))), "\0", "")
+| extend Address = replace_string(base64_decode_tostring(extract(@"([A-Za-z0-9+/]{30,}={0,2})", 1, Decoded)), "\0", "")
+| where (FileId == "69ce1f900d72243f" and EventID == 1 and tostring(Json.Image) endswith @"\powershell.exe" and tostring(Json.ParentImage) endswith @"\tomcat9.exe")
+    or (FileId == "69ce1f900d72243f" and EventID == 3 and tostring(Json.Image) endswith @"\powershell.exe" and tostring(Json.DestinationPort) == "443")
+    or (FileId == "959e1c5c8f84f843" and EventID == 5156 and extract(@"Name=""Application"">([^<]*)", 1, Xml) endswith @"\powershell.exe" and extract(@"Name=""DestPort"">([^<]*)", 1, Xml) == "443")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(
+    EventID == 1, strcat("powershell.exe as ", Json.User, ", decoded command contains: ", iff(Decoded contains "WebClient", "WebClient ", ""), iff(Decoded contains "DownloadData", "DownloadData ", ""), iff(Decoded contains "/news.php", "/news.php ", ""), iff(Decoded contains "IEX", "IEX ", ""), iff(Address startswith "http://", strcat("address ", Address, " "), ""), iff(Decoded contains "TCPClient", "TCPClient", "(no TCPClient)")),
+    EventID == 3, strcat(Json.Image, " as ", Json.User, " -> ", Json.DestinationIp, ":", Json.DestinationPort),
+    strcat(extract(@"Name=""Application"">([^<]*)", 1, Xml), " -> ", extract(@"Name=""DestAddress"">([^<]*)", 1, Xml), ":443"))
+| order by TimeCreated asc

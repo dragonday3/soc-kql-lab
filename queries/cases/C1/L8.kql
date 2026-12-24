@@ -1,0 +1,6 @@
+// L8: AnyDesk installed, and running as a service afterwards.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID == 1
+| where tostring(EventData.Image) endswith @"\anydesk.exe" and tostring(EventData.CommandLine) has_any ("install", "service")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine)
+| order by TimeCreated asc

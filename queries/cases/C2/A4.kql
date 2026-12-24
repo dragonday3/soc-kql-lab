@@ -1,0 +1,9 @@
+// A4: a command is written under Classes\Folder, sdclt.exe starts, and the command runs with high integrity.
+CaseEvents
+| where FileId == "98a073140860560d"
+| where (EventID == 13 and tostring(EventData.TargetObject) contains @"_Classes\Folder\shell\open\command")
+    or (EventID == 1 and tostring(EventData.Image) endswith @"\sdclt.exe")
+    or (EventID == 1 and tostring(EventData.ParentImage) endswith @"\sdclt.exe")
+    or (EventID == 1 and tostring(EventData.ParentCommandLine) has "Microsoft.BackupAndRestoreCenter")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 13, strcat(EventData.TargetObject, " = ", substring(EventData.Details, 0, 120)), strcat(EventData.ParentImage, " started with ", EventData.IntegrityLevel, " integrity: ", substring(EventData.CommandLine, 0, 120)))
+| order by TimeCreated asc

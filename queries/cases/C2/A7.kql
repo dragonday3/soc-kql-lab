@@ -1,0 +1,5 @@
+// A7: service javamtsup created.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID in (4697, 7045) and tostring(EventData) has "javamtsup"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat("service ", EventData.ServiceName, " -> ", EventData.ImagePath, EventData.ServiceFileName)
+| order by TimeCreated asc

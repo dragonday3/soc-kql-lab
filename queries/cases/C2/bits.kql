@@ -1,0 +1,4 @@
+// The registered rule: BITS client events are listed, not scored.
+CaseEvents
+| where FileId == "98a073140860560d" and Provider_Name has "Bits-Client"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat("BITS client event ", EventID)

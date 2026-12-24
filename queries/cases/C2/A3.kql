@@ -1,0 +1,9 @@
+// A3 needs documents collected into Draft.Zip. This asks for the part that decides it: a compress command whose files include a document,
+// that is anything but the shortcuts (.lnk, .url) that the script also collects.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 4103
+| extend Text = tostring(EventData.Payload)
+| where Text contains "CommandInvocation(Compress-Archive)" and Text contains "Draft.Zip"
+| extend Files = extract(@"name=""LiteralPath""; value=""([^""]*)", 1, Text)
+| where Files matches regex @"(?i)\.(docx?|xlsx?|pptx?|pps|ppsx|pdf|od[st]|wp[sd]|lwp|jtd|xps|pst|ost|txt|jpg|zip|rar)(,|$)"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = Files

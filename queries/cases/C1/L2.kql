@@ -1,0 +1,6 @@
+// L2: the file downloaded in L1 runs. Its connection out is included.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID in (1, 3)
+| where tostring(EventData.Image) endswith @"\qSwUwejx.exe"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 1, strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine), strcat(EventData.Image, " -> ", EventData.DestinationIp, ":", EventData.DestinationPort))
+| order by TimeCreated asc

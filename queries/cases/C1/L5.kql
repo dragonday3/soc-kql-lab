@@ -1,0 +1,5 @@
+// L5: the Domain Admins group queried, by command line or as a group enumeration (4799) in the Security log.
+CaseEvents
+| where FileId in ("55555312391cf49c", "6fb7acc46cae3150")
+| where (EventID in (1, 4688) and tostring(EventData.CommandLine) has "Domain Admins") or (EventID == 4799 and tostring(EventData.TargetUserName) =~ "Domain Admins")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.CommandLine, EventData.TargetUserName)

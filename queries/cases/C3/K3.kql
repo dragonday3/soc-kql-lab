@@ -1,0 +1,8 @@
+// K3 needs an application uninstalled by msiexec.exe. This asks for the part that decides it: files or registry keys removed by msiexec.exe,
+// a change to an Uninstall key, or an installer event about a removal (1034, 11724).
+CaseEvents
+| where FileId in ("d7e5b728083f9f42", "3e029c83315658ec")
+| where (EventID in (12, 13, 23, 26) and tostring(EventData.Image) endswith @"\msiexec.exe")
+    or (EventID in (12, 13) and tostring(EventData.TargetObject) contains @"\CurrentVersion\Uninstall\")
+    or (Provider_Name == "MsiInstaller" and EventID in (1034, 11724))
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.Image, " ", EventData.TargetObject, EventData.TargetFilename)

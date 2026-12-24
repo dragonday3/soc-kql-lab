@@ -1,0 +1,8 @@
+// A2: the disguised program starts cmd.exe, and that cmd.exe starts PowerShell.
+let Payload = CaseEvents | where FileId == "98a073140860560d" and EventID == 1 and tostring(EventData.ParentImage) endswith "cod.3aka3.scr" and tostring(EventData.Image) endswith @"\cmd.exe";
+let Shells = Payload | project Guid = tostring(EventData.ProcessGuid);
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 1 and tostring(EventData.Image) endswith @"\powershell.exe" and tostring(EventData.ParentProcessGuid) in (Shells)
+| union Payload
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started: ", EventData.CommandLine)
+| order by TimeCreated asc

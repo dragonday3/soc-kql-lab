@@ -1,0 +1,7 @@
+// Seen but not on the list: a command typed in the Linux shell.
+CaseEvents
+| where FileId == "c667b9e7e3a7969e"
+| extend Log = tostring(EventData.SyslogMessage)
+| where extract(@"Name=""CommandLine"">([^<]*)", 1, Log) == "whoami" and extract(@"Name=""User"">([^<]*)", 1, Log) == "tomcat"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(extract(@"Name=""ParentImage"">([^<]*)", 1, Log), " started: ", extract(@"Name=""CommandLine"">([^<]*)", 1, Log))
+| order by TimeCreated asc

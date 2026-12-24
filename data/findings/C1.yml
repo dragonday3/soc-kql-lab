@@ -1,0 +1,75 @@
+summary: >-
+  An exposed ActiveMQ server was made to download and run a program. That program gave the attacker a remote session, which was raised to SYSTEM.
+  Remote access tools were installed, RDP was opened, event logs were cleared, and {min 6fb7:3305 6fb7:2250} minutes after the first malicious event the LockBit program ran on the same computer.
+what: >-
+  The attacker's machine 10.0.2.13 connected to the ActiveMQ port on 10.0.2.12 [6fb7:3305]. Ten seconds later the Java process of ActiveMQ started a command that used CertUtil to download a program and run it [6fb7:3301].
+  The program connected back to the attacker on port 4444 [6fb7:3291].
+
+  AnyDesk was installed and set up with a password. Then a short-lived service that only wrote to a named pipe ran [6fb7:2949], and after it the same program could start shells as SYSTEM [6fb7:2907].
+  A batch file set the RDP port, opened the firewall for it and cleared three event logs.
+  With SYSTEM rights the attacker listed users, tried to query a domain group, installed Radmin, and built LockBit programs from a configuration on the computer itself [6fb7:2311].
+
+  LB3.exe was started from the desktop session [6fb7:2250]. It wrote {q lb3-effect.Notes} ransom notes in {q lb3-effect.Folders} folders. While it ran, the domain Administrator, a different account from the server's own Administrator, logged on over the network from this server to the domain controller [5555:91]. The logon events do not name the program behind them.
+timeline:
+  - {at: "6fb7:3305", say: "First malicious event: 10.0.2.13 connects to the ActiveMQ port 61616"}
+  - {at: "6fb7:3301", say: "ActiveMQ (Java) starts a command that downloads a program with CertUtil"}
+  - {at: "6fb7:3298", say: "The downloaded program runs"}
+  - {at: "6fb7:3291", say: "It connects to 10.0.2.13 on port 4444"}
+  - {at: "6fb7:3144", say: "AnyDesk is installed, set to start with Windows"}
+  - {at: "6fb7:3097", say: "An AnyDesk password is set (removed here)"}
+  - {at: "6fb7:2949", say: "A service writes to a named pipe as SYSTEM, the pattern of Meterpreter's GetSystem"}
+  - {at: "6fb7:2907", say: "A first shell runs as SYSTEM"}
+  - {at: "6fb7:2895", say: "The downloaded program starts another shell as SYSTEM"}
+  - {at: "6fb7:2867", say: "rdp.bat sets the RDP port to 3389"}
+  - {at: "6fb7:2864", say: "rdp.bat opens port 3389 in the firewall"}
+  - {at: "6fb7:2843", say: "The Security log is cleared, right after System and Application"}
+  - {at: "5555:977", say: "The Security log records that it was cleared"}
+  - {at: "6fb7:2771", say: "A query for a domain group called \"Admins Domain\""}
+  - {at: "6fb7:2670", say: "Radmin Server is installed"}
+  - {at: "6fb7:2311", say: "A LockBit builder makes LB3.exe on this computer"}
+  - {at: "6fb7:2292", say: "RDP connection from 10.0.1.10"}
+  - {at: "6fb7:2259", say: "LB3_pass.exe is started"}
+  - {at: "6fb7:2250", say: "LB3.exe is started, taken here as the start of encryption"}
+  - {at: "6fb7:2241", say: "LB3.exe writes its first ransom note"}
+  - {at: "5555:91", say: "Domain controller: the domain Administrator logs on over the network from 10.0.2.12"}
+  - {at: "6fb7:999", say: "The ransom note is opened in Notepad"}
+items:
+  L1: {found: true, cite: ["6fb7:3301"], say: "The parent process is java.exe, the working folder is ActiveMQ's, and the command calls certutil with a link on the attacker's machine."}
+  L2: {found: true, cite: ["6fb7:3298", "6fb7:3291"], say: "The file saved by CertUtil starts and connects out."}
+  L3: {found: true, cite: ["6fb7:2950", "6fb7:2949", "6fb7:2948", "6fb7:2907", "6fb7:2895"], say: "A service with a random name writes to a pipe of the same name as SYSTEM, and is disabled again within the same second. After it, the program could start shells as SYSTEM."}
+  L4: {found: false, say: "No process access event (Sysmon 10) and no handle event on LSASS (Security 4656 or 4663) exists in the files, so this could not be seen even if it happened."}
+  L5: {found: false, say: "The only group queries name \"Admins Domain\", which is not the Domain Admins group. It was probably meant, but \"probably\" does not count. See the query `L5-near`."}
+  L6: {found: false, say: "No service with a PowerShell command was created or started on any computer in the files."}
+  L7: {found: true, cite: ["6fb7:2867", "6fb7:2864"], say: "Both parts are there: the port is set and the firewall rule is added."}
+  L8: {found: true, cite: ["6fb7:3144", "6fb7:3133"], say: "The installer runs, and AnyDesk then runs as a service."}
+  L9: {found: true, cite: ["6fb7:2843", "6fb7:2844", "6fb7:2845", "5555:977"], say: "Three wevtutil commands, and the Security log's own event 1102."}
+  L10: {found: false, say: "The program name does not occur in any field of the three files."}
+  L11: {found: true, cite: ["6fb7:2250", "6fb7:2241", "6fb7:999"], say: "LB3.exe runs, writes {q lb3-effect.Notes} ransom notes, and one is opened. File contents are not logged, so the encryption itself is not visible, only the program and its notes."}
+answers:
+  - "Through the ActiveMQ port: java.exe started cmd.exe, which ran certutil and then the downloaded program [6fb7:3301]. The connection to port 61616 just before it is the likely trigger, but the request itself is not logged."
+  - "SYSTEM came from a service writing to a named pipe [6fb7:2949]. How credentials were taken, if at all, is not visible: there is no evidence of LSASS being read."
+  - "The domain controller EC2AMAZ-TLJH2O4 was reached over the network. After failed Kerberos sign-ins [5555:110], the domain Administrator logged on there from the ActiveMQ server with NTLM [5555:91], in the same minute as LB3.exe ran. The events do not name the program that did it, and the attacker's tools and address do not appear on any other computer (query `other-hosts`)."
+  - "AnyDesk with a password, Radmin, and RDP opened in the firewall keep access. Clearing the event logs hides it."
+  - "LB3.exe started at {t 6fb7:2250}, {min 6fb7:3305 6fb7:2250} minutes after the first malicious event at {t 6fb7:3305}."
+impact: >-
+  In the lab, one server was fully controlled and had ransomware run on it as Administrator. LB3.exe also made {q lb3-effect.LogChannelChanges} registry changes to event log channels, which can stop later logging. A logon of the domain Administrator from this server to the domain controller succeeded [5555:91], so the domain has to be treated as reached.
+  The files cannot show how many documents were encrypted or whether data was taken.
+response:
+  - "Disconnect the server from the network but keep it running, so that memory can be collected."
+  - "Block the attacker's address 10.0.2.13 and look for connections to it from every other computer."
+  - "Check the domain controller for changes from the time of the network logons. Reset the passwords of the domain Administrator, of the server's own Administrator and of every account that was used on the server. Treat stored credentials as stolen."
+  - "Look on all computers for AnyDesk and Radmin installs, for the RDP firewall rule, and for the hash of the downloaded program."
+  - "Rebuild the server from a clean image, update ActiveMQ and take port 61616 off untrusted networks. Restore data from backups made before the first malicious event."
+lessons:
+  - "Java starting cmd.exe or certutil on a server is rare in normal work and was visible at the very start."
+  - "Clearing the logs did not hide the attack, because this recording still holds the events from before it."
+  - "Sysmon did not record process access here. Without it, or handle auditing, credential theft from LSASS stays invisible."
+  - "Files in this recording also contain the lab's own set-up from earlier the same day, which has to be separated from the attack."
+also:
+  - "The AnyDesk password was set on the command line, so it is readable in the log [6fb7:3097]."
+  - "Discovery commands such as net user and net view as SYSTEM [6fb7:2778] [6fb7:2763] (T1087, T1018)."
+  - "Radmin Server was installed as a second remote access tool [6fb7:2670] (T1219)."
+  - "A file was saved under the name of Advanced IP Scanner [6fb7:2739] (T1105). The link was a web page, so it is probably not the program, and no event shows it running."
+  - "The LockBit builder ran on the victim itself, making several variants [6fb7:2311] (T1587.001). That is unusual for a real attack and probably a shortcut of the lab."
+  - "An RDP connection came from 10.0.1.10 shortly before LB3.exe was started [6fb7:2292] (T1021.001). It may belong to the lab's operator."
+  - "The Security log was cleared a second time, seconds after LB3.exe started [5555:75]."

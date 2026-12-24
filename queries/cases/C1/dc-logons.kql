@@ -1,0 +1,8 @@
+// User logons and failed attempts recorded on other computers, coming from the ActiveMQ server 10.0.2.12 during the attack. Computer accounts are left out.
+CaseEvents
+| where FileId == "55555312391cf49c" and EventID in (4624, 4625, 4771, 4776) and TimeCreated >= datetime(2026-04-24 09:19:00)
+| where Computer !startswith "EC2AMAZ-I41BETP"
+| where tostring(EventData.IpAddress) endswith "10.0.2.12" or tostring(EventData.Workstation) =~ "EC2AMAZ-I41BETP"
+| where tostring(EventData.TargetUserName) !endswith "$"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(case(EventID == 4624, strcat("logon, type ", EventData.LogonType, " ", EventData.AuthenticationPackageName), EventID == 4771, "Kerberos sign-in failed", EventID == 4776, "NTLM password check", "logon failed"), ": ", EventData.TargetDomainName, iff(isempty(tostring(EventData.TargetDomainName)), "", "\\"), EventData.TargetUserName, " from ", EventData.IpAddress, EventData.Workstation, ", status ", EventData.Status)
+| order by TimeCreated asc

@@ -1,0 +1,6 @@
+// Seen but not on the list: the other records in the Defender file, and the AD FS audit events with the connection to port 80 before them.
+CaseEvents
+| where FileId in ("693a86732e0762c7", "d5ed3b0b8040ec2f")
+| where (FileId == "693a86732e0762c7" and not(tostring(EventData.ActionType) == "LdapSearch" and tostring(EventData.AdditionalFields_string) contains "CN=ADFS")) or EventID in (412, 501) or (EventID == 5156 and tostring(EventData.DestPort) == "80")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 5156, strcat("connection to port ", EventData.DestPort, " accepted by ", EventData.Application), EventID in (412, 501), strcat("AD FS audit event ", EventID, " ", extract(@"SIMULANDLABS\\+(\w+)", 1, tostring(EventData.EventData_dynamic))), strcat(EventData.ActionType, " by ", EventData.AccountDisplayName, iff(isempty(tostring(EventData.AccountName)), "", strcat(" (", EventData.AccountName, ")")), EventData.InitiatingProcessAccountName, " ", EventData.DeviceName, iff(tostring(EventData.AdditionalFields_string) contains "Domain Admins", ", search for members of Domain Admins", "")))
+| order by TimeCreated asc

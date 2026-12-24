@@ -1,4 +1,4 @@
-// Offline check: every query in queries/rules/ parses and binds with Microsoft's own KQL parser. No cluster, no sign-in.
+// Offline check: every query in queries/rules/ and queries/cases/ parses and binds with Microsoft's own KQL parser. No cluster, no sign-in.
 //   npm install --no-save --ignore-scripts @kusto/language-service-next@12.4.1
 //   node scripts/kql-check.js
 const fs = require("fs"), path = require("path");
@@ -8,26 +8,29 @@ const L = global.Kusto.Language, S = L.Symbols;
 
 const root = path.join(__dirname, "..");
 const schema = fs.readFileSync(path.join(root, "PREREG.md"), "utf8").match(/\.create table HeldOut (\([^)]+\))/)[1];
-const table = S.TableSymbol.From(schema).WithName("HeldOut");
-const db = new S.DatabaseSymbol.ctor("soclab", [table]);
-const globals = L.GlobalState.Default.WithDatabase(db);
+const globalsFor = name => L.GlobalState.Default.WithDatabase(new S.DatabaseSymbol.ctor("soclab", [S.TableSymbol.From(schema).WithName(name)]));
 
-function problems(text) {
-  const d = L.KustoCode.ParseAndAnalyze(text, globals).GetDiagnostics(), out = [];
+function problems(text, table = "HeldOut") {
+  const d = L.KustoCode.ParseAndAnalyze(text, globalsFor(table)).GetDiagnostics(), out = [];
   for (let i = 0; i < d.Count; i++) if (d.getItem(i).Severity === "Error") out.push(d.getItem(i).Message);
   return out;
 }
 // The check has to be able to pass and to fail.
 if (problems("HeldOut | where EventID == 1 | summarize count() by FileId").length) throw new Error("the parser refused a correct query");
-for (const bad of ["HeldOut | where (", "HeldOut | where Missing == 1"])
+for (const bad of ["HeldOut | where (", "HeldOut | where Missing == 1", "CaseEvents | count"])
   if (!problems(bad).length) throw new Error("the parser accepted a broken query: " + bad);
 
-const dir = path.join(root, "queries", "rules");
 let failed = 0;
-const files = fs.readdirSync(dir).filter(f => f.endsWith(".kql"));
-for (const f of files) {
-  const p = problems(fs.readFileSync(path.join(dir, f), "utf8"));
-  if (p.length) { failed++; console.log(f + ": " + p.join("; ")); }
+// Each folder sees only its own table, so a case query that names HeldOut fails here.
+for (const [folder, table] of [["rules", "HeldOut"], ["cases", "CaseEvents"]]) {
+  const dir = path.join(root, "queries", folder);
+  const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".kql"));
+  let bad = files.length ? 0 : 1;
+  for (const f of files) {
+    const p = problems(fs.readFileSync(path.join(dir, f), "utf8"), table);
+    if (p.length) { bad++; console.log(f + ": " + p.join("; ")); }
+  }
+  failed += bad;
+  console.log(`${folder}: ${files.length - (files.length ? bad : 0)}/${files.length} queries parse and bind`);
 }
-console.log(`${files.length - failed}/${files.length} queries parse and bind`);
-process.exit(failed || !files.length ? 1 : 0);
+process.exit(failed ? 1 : 0);

@@ -1,0 +1,6 @@
+// Near A9: the program called accesschk.exe has no version details, is not signed and writes a file called passwordsDB.
+CaseEvents
+| where FileId == "98a073140860560d" and tostring(EventData.Image) endswith @"\accesschk.exe"
+| where EventID in (1, 11) or (EventID == 7 and tostring(EventData.ImageLoaded) endswith @"\accesschk.exe")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 7, strcat("loaded ", EventData.ImageLoaded, ", signed: ", EventData.Signed), EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename), strcat(EventData.CommandLine, " (company: ", EventData.Company, ", product: ", EventData.Product, ")"))
+| order by TimeCreated asc

@@ -1,0 +1,5 @@
+// A8: hostui.lnk placed in the Startup folder.
+CaseEvents
+| where FileId == "98a073140860560d" and EventID == 11
+| where tostring(EventData.TargetFilename) endswith @"\StartUp\hostui.lnk"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.Image, " wrote ", EventData.TargetFilename)

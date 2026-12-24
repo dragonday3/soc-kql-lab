@@ -1,0 +1,10 @@
+// Seen but not on the list: AnyDesk and Radmin set-up, discovery, tool downloads, the LockBit builder and an RDP logon source.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and TimeCreated >= datetime(2026-04-24 09:19:00)
+| where (EventID == 1 and (
+        tostring(EventData.CommandLine) matches regex @"(?i)(^net\s+(user|view)\b|^netstat\b|^ipconfig\b|--set-password|^certutil.*(anydesk|git-for-windows)|Invoke-WebRequest|^keygen\b|^builder\b)"
+        or tostring(EventData.CommandLine) matches regex @"(?i)(^msiexec\s+/i.*radmin|^netsh.*radmin)"))
+    or (EventID == 11 and tostring(EventData.TargetFilename) endswith @"\advanced_ip_scanner.exe")
+    or (EventID == 3 and tostring(EventData.DestinationPort) == "3389")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 1, strcat(EventData.User, ": ", EventData.CommandLine), EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename), strcat(EventData.SourceIp, " -> ", EventData.DestinationIp, ":", EventData.DestinationPort))
+| order by TimeCreated asc

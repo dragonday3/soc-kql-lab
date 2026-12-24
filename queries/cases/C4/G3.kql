@@ -1,0 +1,7 @@
+// G3: activity in the cloud directory as the impersonated user.
+CaseEvents
+| where FileId == "c45f9b67de7ac1ee"
+| extend By = tostring(parse_json(tostring(EventData.InitiatedBy)).user.userPrincipalName)
+| where By startswith "pgustavo@"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(extract("^([^@]+)", 1, By), ": ", trim(" ", tostring(EventData.OperationName)), " (", EventData.targetDisplayName, EventData.ModifiedApplication, iff(isempty(tostring(EventData.Permissions)), "", strcat("application not named, permissions now ", EventData.Permissions, " on ", EventData.PermissionsAddedTo)), "), ", EventData.Result)
+| order by TimeCreated asc

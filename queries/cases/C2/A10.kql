@@ -1,0 +1,13 @@
+// A10: a WebDAV share is mounted, an archive is copied to it, PowerShell connects to that server, and Windows' WebDAV client stores the file for sending.
+CaseEvents
+| where FileId == "98a073140860560d"
+| where (EventID == 4103 and tostring(EventData.Payload) contains "CommandInvocation(New-PSDrive)" and tostring(EventData.Payload) contains "webdav")
+    or (EventID == 4103 and tostring(EventData.Payload) contains "CommandInvocation(Copy-Item)" and tostring(EventData.Payload) contains "WebDavShare")
+    or (EventID == 11 and tostring(EventData.TargetFilename) endswith @"\OfficeSupplies.7z")
+    or (EventID == 11 and tostring(EventData.TargetFilename) contains @"\TfsStore\Tfs_DAV\" and tostring(EventData.TargetFilename) endswith ".7z")
+    or (EventID == 3 and tostring(EventData.Image) endswith @"\powershell.exe" and tostring(EventData.DestinationIp) == "192.168.0.4" and tostring(EventData.DestinationPort) == "80")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(
+    EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename),
+    EventID == 3, strcat(EventData.Image, " -> ", EventData.DestinationIp, ":", EventData.DestinationPort),
+    strcat(extract(@"CommandInvocation\(([^)]+)\)", 1, tostring(EventData.Payload)), " ", extract(@"name=""Path""; value=""([^""]*)", 1, tostring(EventData.Payload)), " -> ", extract(@"name=""(Destination|Root)""; value=""([^""]*)", 2, tostring(EventData.Payload))))
+| order by TimeCreated asc

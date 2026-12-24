@@ -1,0 +1,11 @@
+// J2: the Java process starts a shell or command. Linux base64 text is decoded in the query, never run.
+CaseEvents
+| where FileId in ("959e1c5c8f84f843", "20ca2d3371daca5b", "c667b9e7e3a7969e", "69ce1f900d72243f")
+| extend Json = parse_json(tostring(EventData.EventData)), Log = tostring(EventData.SyslogMessage)
+| extend Parent = case(FileId == "69ce1f900d72243f", tostring(Json.ParentImage), FileId == "959e1c5c8f84f843", tostring(EventData.ParentProcessName), FileId == "c667b9e7e3a7969e", extract(@"Name=""ParentImage"">([^<]*)", 1, Log), "")
+| extend Command = case(FileId == "69ce1f900d72243f", tostring(Json.CommandLine), FileId == "959e1c5c8f84f843", tostring(EventData.CommandLine), FileId == "c667b9e7e3a7969e", extract(@"Name=""CommandLine"">([^<]*)", 1, Log), extract(@"cmdline=""(.*)"" redactors", 1, Log))
+| where (FileId in ("69ce1f900d72243f", "c667b9e7e3a7969e") and Parent matches regex @"(?i)(/java|\\tomcat9\.exe)$" and Command != "")
+    or (EventID == 4688 and Parent endswith @"\tomcat9.exe")
+    or (FileId == "20ca2d3371daca5b" and Log has "AUOMS_EXECVE" and Log has "success=yes" and Log has "user=tomcat" and Command startswith "bash -c")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(iff(Parent == "", "account tomcat", Parent), " started: ", Command), Decoded = base64_decode_tostring(extract(@"\{echo,([A-Za-z0-9+/=]+)\}", 1, Command))
+| order by TimeCreated asc

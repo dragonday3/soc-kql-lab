@@ -1,0 +1,5 @@
+// L1: the ActiveMQ (Java) process starts a command that downloads a file with CertUtil.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID == 1
+| where tostring(EventData.ParentImage) endswith @"\java.exe" and tostring(EventData.CommandLine) has "certutil"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started: ", EventData.CommandLine, " (folder: ", EventData.CurrentDirectory, ")")

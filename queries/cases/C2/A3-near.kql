@@ -1,0 +1,14 @@
+// Near A3: the script that searches by extension, the zip files it writes, and the files that went into them.
+// Passwords in these commands are not returned.
+CaseEvents
+| where FileId == "98a073140860560d"
+| extend Text = tostring(EventData.Payload)
+| where (EventID == 4104 and tostring(EventData.ScriptBlockText) has "Compress-Archive" and tostring(EventData.ScriptBlockText) contains "Draft.Zip")
+    or (EventID == 11 and tostring(EventData.TargetFilename) matches regex @"(?i)\\Roaming\\(Draft|working)\.zip$")
+    or (EventID == 4103 and Text contains "CommandInvocation(CompressArchiveHelper)")
+    or (EventID == 4103 and Text contains "CommandInvocation(Compress-7Zip)")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(
+    EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename),
+    EventID == 4104, substring(EventData.ScriptBlockText, 0, 480),
+    strcat("into ", extract(@"name=""(destinationPath|ArchiveFileName)""; value=""([^""]*)", 2, Text), ": ", extract(@"name=""(sourcePath|Path)""; value=""([^""]*)", 2, Text)))
+| order by TimeCreated asc

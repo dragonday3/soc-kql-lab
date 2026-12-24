@@ -1,0 +1,6 @@
+// K1 needs an archive written to a network share. This asks for the part that decides it: an archive file created on the receiving side,
+// or a file event of 7z.exe itself on a share.
+CaseEvents
+| where FileId == "2c7a383fd86573de" and EventID == 11
+| where (tostring(EventData.Image) == "System" and tostring(EventData.TargetFilename) contains ".7z") or (tostring(EventData.Image) endswith @"\7z.exe" and tostring(EventData.TargetFilename) startswith @"\\")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.Image, " wrote ", EventData.TargetFilename)

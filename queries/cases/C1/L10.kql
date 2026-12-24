@@ -1,0 +1,5 @@
+// L10: Defender settings changed with SystemSettingsAdminFlows.exe. All three files, any field.
+CaseEvents
+| where FileId in ("405c2a15b183abd9", "55555312391cf49c", "6fb7acc46cae3150")
+| where tostring(EventData) contains "SystemSettingsAdminFlows"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.CommandLine, EventData.NewProcessName)

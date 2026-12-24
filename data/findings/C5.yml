@@ -1,0 +1,39 @@
+summary: >-
+  In both recordings a web application running on Tomcat contacted the attacker's LDAP port and started a shell program, which connected to the attacker's port 443: a reverse shell on Linux, a hidden download with PowerShell on Windows. The Linux recording is from 11 May, the Windows one from 13 May 2022.
+what: >-
+  **Linux, 11 May.** The Java process on UBUNTU5 connected to 192.168.2.6 on port 1389 [c667:5] and then on port 8888 [c667:6]. It started bash with a base64 command [c667:7]. Decoded, the command opens an interactive shell to port 443, and bash made that connection [c667:32]. Seconds later whoami ran in it [c667:79].
+
+  **Windows, 13 May.** tomcat9.exe on WORKSTATION5 connected to 192.168.3.5 on port 1389 [959e:15] and started a hidden PowerShell with an encoded command [69ce:27]. The command downloads more code over HTTP and runs it, and PowerShell connected to port 443 [69ce:447].
+timeline:
+  - {at: "c667:5", say: "Linux: Java connects to port 1389"}
+  - {at: "c667:6", say: "Linux: Java connects to port 8888"}
+  - {at: "c667:7", say: "Linux: Java starts bash with a base64 command"}
+  - {at: "c667:32", say: "Linux: bash connects to port 443"}
+  - {at: "c667:79", say: "Linux: whoami runs in the shell"}
+  - {at: "959e:15", say: "Windows: tomcat9.exe connects to port 1389"}
+  - {at: "69ce:27", say: "Windows: tomcat9.exe starts hidden PowerShell"}
+  - {at: "959e:34", say: "Windows: PowerShell connects to port 443"}
+items:
+  J1: {found: true, cite: ["c667:5", "c667:6", "7982:0", "69ce:35", "959e:15"], say: "Found in both variants. Linux: java to ports 1389 and 8888. Windows: tomcat9.exe to port 1389. tomcat9.exe is the Windows service program that runs Java inside itself, so no java.exe appears."}
+  J2: {found: true, cite: ["c667:7", "20ca:5", "69ce:27", "959e:16"], say: "Found in both variants. Linux: java starts bash. Windows: tomcat9.exe starts powershell.exe."}
+  J3: {found: true, cite: ["c667:32", "7982:3"], say: "Found on Linux only: bash connects to port 443, as its decoded command says. Not counted on Windows: powershell.exe also connects to port 443, but its command is a download over HTTP and not a reverse shell. See the query `J3-near`."}
+answers:
+  - "Tomcat's Java process. On Linux it is java and started bash [c667:7]; on Windows it is tomcat9.exe and started PowerShell [69ce:27]."
+  - "Linux: 192.168.2.6 on ports 1389, 8888 and 443. Windows: 192.168.3.5 on ports 1389 and 443."
+  - "Yes on Linux: the shell connected out and whoami ran in it [c667:79]. On Windows PowerShell ran a command that downloads and runs code [69ce:27], and connected to the attacker's server [69ce:447]. That gives remote control if it worked, but the files show no command that came through it."
+  - "On Linux, Java connected to port 8888 as well, which fits loading code from there; no such connection was found on Windows. Linux used a reverse shell, Windows a download that runs in memory. The Linux command can be read after decoding, the Windows one is long and encoded. The Linux files are syslog text and connection records, the Windows ones are Security and Sysmon events."
+impact: >-
+  In the lab, the attacker could run commands as the web server's account: tomcat on Linux and LOCAL SERVICE on Windows. Neither is an administrator account. Everything that the web application can read has to be treated as exposed.
+response:
+  - "Isolate both servers and stop Tomcat."
+  - "Block outgoing connections from web servers, except to known addresses. That alone would have stopped this attack at its first step."
+  - "Update Log4j in every application, not only this one, and search for the vulnerable version in all Java software."
+  - "Search web server logs for jndi strings, and all connection logs for ports 1389 and 8888."
+  - "Replace the passwords and keys stored in the web application's settings."
+lessons:
+  - "A web server's Java process that starts a shell is the strongest signal, and it looks the same on both systems."
+  - "A rule that looks only for java.exe misses the Windows variant, because the process there is tomcat9.exe."
+  - "Port 443 does not mean HTTPS. The program behind the connection matters more than the port."
+also:
+  - "The command whoami ran in the Linux shell [c667:79] (T1033)."
+  - "The connection records of the Linux host appear to carry the start of a time window, because their times are earlier than the matching Sysmon events [7982:0]. They are not used in the timeline."

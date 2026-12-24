@@ -1,0 +1,5 @@
+// L4: LSASS memory opened by another process. Sysmon 10, or Security 4656/4663 on the LSASS process.
+CaseEvents
+| where FileId in ("55555312391cf49c", "6fb7acc46cae3150")
+| where (EventID == 10 and tostring(EventData.TargetImage) endswith @"\lsass.exe") or (EventID in (4656, 4663) and tostring(EventData.ObjectName) endswith @"\lsass.exe")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.SourceImage, EventData.ProcessName, " -> lsass.exe")

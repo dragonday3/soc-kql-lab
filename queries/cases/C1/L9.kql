@@ -1,0 +1,6 @@
+// L9: event logs cleared, by command and as the Security log records it (1102).
+CaseEvents
+| where FileId in ("55555312391cf49c", "6fb7acc46cae3150")
+| where (EventID == 1 and tostring(EventData.Image) endswith @"\wevtutil.exe" and tostring(EventData.CommandLine) matches regex @"(?i)\bcl\b") or EventID == 1102
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 1, strcat(EventData.CommandLine, " (from: ", EventData.ParentCommandLine, ")"), strcat("Security log cleared by ", EventData.SubjectDomainName, @"\", EventData.SubjectUserName))
+| order by TimeCreated asc

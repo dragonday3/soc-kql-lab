@@ -1,0 +1,13 @@
+// Near K1: the 7-Zip commands with a share as target, connections to file sharing (port 445) logged within five seconds of them, and an archive
+// deleted over the network. UtcTime is shown too, because by it the connections were made slightly before the commands.
+let Runs = CaseEvents
+    | where FileId == "2c7a383fd86573de" and EventID == 1
+    | where tostring(EventData.Image) endswith @"\7z.exe" and tostring(EventData.CommandLine) matches regex @"\s\\\\[^\\\s]+\\";
+let Seconds = Runs | extend Offset = range(0, 5) | mv-expand Offset to typeof(int) | distinct Second = bin(TimeCreated, 1s) + Offset * 1s;
+CaseEvents
+| where FileId == "2c7a383fd86573de"
+| where (EventID == 3 and tostring(EventData.DestinationPort) == "445" and tostring(EventData.DestinationIp) in ("10.0.1.14", "10.0.1.15") and tostring(EventData.Initiated) == "true" and bin(TimeCreated, 1s) in (Seconds))
+    or (EventID == 23 and tostring(EventData.Image) == "System" and tostring(EventData.TargetFilename) endswith ".7z")
+| union Runs
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 1, strcat("own time ", EventData.UtcTime, ", ", EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine), EventID == 3, strcat("own time ", EventData.UtcTime, ", ", EventData.Image, " ", EventData.SourceIp, " -> ", EventData.DestinationIp, ":445"), strcat(EventData.Image, " deleted ", EventData.TargetFilename))
+| order by TimeCreated asc

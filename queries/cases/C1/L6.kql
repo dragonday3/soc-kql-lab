@@ -1,0 +1,7 @@
+// L6: a service whose command is PowerShell with an encoded command, on any computer.
+CaseEvents
+| where FileId in ("55555312391cf49c", "6fb7acc46cae3150")
+| where (EventID == 13 and tostring(EventData.TargetObject) endswith @"\ImagePath" and tostring(EventData.Details) matches regex @"(?i)(powershell|pwsh).*\s-e(nc|c|ncodedcommand)?\s")
+    or (EventID == 1 and tostring(EventData.ParentImage) endswith @"\services.exe" and tostring(EventData.CommandLine) has "powershell")
+    or (EventID == 4697 and tostring(EventData.ServiceFileName) has "powershell")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.TargetObject, " ", EventData.Details, EventData.CommandLine, EventData.ServiceFileName)

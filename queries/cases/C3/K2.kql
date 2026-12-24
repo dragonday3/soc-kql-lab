@@ -1,0 +1,11 @@
+// K2: rundll32.exe locks the workstation, and the lock screen program starts within two seconds.
+let Lock = CaseEvents
+    | where FileId == "d7e5b728083f9f42" and EventID == 1
+    | where tostring(EventData.Image) endswith @"\rundll32.exe" and tostring(EventData.CommandLine) contains "LockWorkStation";
+let At = toscalar(Lock | summarize min(TimeCreated));
+CaseEvents
+| where FileId == "d7e5b728083f9f42" and EventID == 1
+| where tostring(EventData.Image) endswith @"\LogonUI.exe" and TimeCreated between (At .. 2s)
+| union Lock
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine)
+| order by TimeCreated asc

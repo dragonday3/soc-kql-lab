@@ -1,0 +1,364 @@
+{
+ "case": "C4-golden-saml",
+ "ran": "2026-12-24 16:08 UTC",
+ "queries": {
+  "also": {
+   "sha256": "28deff32b81a4a5273ae7bd62b6c70184510a1c459896e76525118e28c5d5160",
+   "rows": [
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 6,
+     "TimeCreated": "2021-08-02T13:08:18.374Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "Directory Services replication by Gustavo Pedro (pgustavo) adfs01.simulandlabs.com"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 16,
+     "TimeCreated": "2021-08-02T13:09:19.323Z",
+     "Computer": "ADFS01.simulandlabs.com",
+     "EventID": 5156,
+     "EventRecordID": null,
+     "Shows": "connection to port 80 accepted by System"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 0,
+     "TimeCreated": "2021-08-02T13:09:20.040Z",
+     "Computer": "ADFS01.simulandlabs.com",
+     "EventID": 412,
+     "EventRecordID": null,
+     "Shows": "AD FS audit event 412 "
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 1,
+     "TimeCreated": "2021-08-02T13:09:20.040Z",
+     "Computer": "ADFS01.simulandlabs.com",
+     "EventID": 501,
+     "EventRecordID": null,
+     "Shows": "AD FS audit event 501 adfsadmin"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 5,
+     "TimeCreated": "2021-08-02T13:13:02.057Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "Directory Services replication by Gustavo Pedro (pgustavo) adfs01.simulandlabs.com"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 4,
+     "TimeCreated": "2021-08-02T13:15:30.513Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "LdapSearch by wardog adfs01.simulandlabs.com, search for members of Domain Admins"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 8,
+     "TimeCreated": "2021-08-02T13:27:20.000Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "Add delegated permission grant. by Gustavo Pedro "
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 7,
+     "TimeCreated": "2021-08-02T13:32:07.000Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "MailItemsAccessed by SimuLandApp "
+    }
+   ]
+  },
+  "event-types": {
+   "sha256": "aebbe2cdd9f702d04ebd9b5165c16219294115a9c6524cb5407c5761e6741741",
+   "rows": [
+    {
+     "FileId": "0348e0df9231aa31",
+     "Kind": "MailItemsAccessed",
+     "Events": 1
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "Kind": "Add delegated permission grant.",
+     "Events": 1
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "Kind": "Directory Services replication",
+     "Events": 2
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "Kind": "LdapSearch",
+     "Events": 5
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "Kind": "MailItemsAccessed",
+     "Events": 1
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "Kind": "Add delegated permission grant",
+     "Events": 1
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "Kind": "Update application",
+     "Events": 1
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "Kind": "Update application \u2013 Certificates and secrets management",
+     "Events": 2
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 18",
+     "Events": 1
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 33205",
+     "Events": 1
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 412",
+     "Events": 1
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 4624",
+     "Events": 28
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 4662",
+     "Events": 5
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 501",
+     "Events": 1
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Kind": "event 5156",
+     "Events": 1
+    }
+   ]
+  },
+  "files": {
+   "sha256": "a962e5cfa1f874144762d0a1741a9f32b4207ddcbb202d81a21ad884c9ebe2fc",
+   "rows": [
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "Events": 38,
+     "First": "2021-08-02T13:05:32.770Z",
+     "Last": "2021-08-02T13:32:54.280Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "Events": 9,
+     "First": "2021-08-02T13:08:18.374Z",
+     "Last": "2021-08-02T13:32:07.000Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "Events": 4,
+     "First": "2021-08-02T13:25:12.246Z",
+     "Last": "2021-08-02T13:29:25.983Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    },
+    {
+     "FileId": "0348e0df9231aa31",
+     "Events": 1,
+     "First": "2021-08-02T13:32:07.000Z",
+     "Last": "2021-08-02T13:32:07.000Z",
+     "OddDates": 0,
+     "BitsEvents": 0
+    }
+   ]
+  },
+  "G1": {
+   "sha256": "5c1b1baf77fb5bceb8cff13298cf7e073cb0755276ec34e4c0552e9eef0eccf9",
+   "rows": [
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 15,
+     "TimeCreated": "2021-08-02T13:05:32.770Z",
+     "Computer": "ADFS01.simulandlabs.com",
+     "EventID": 18,
+     "EventRecordID": null,
+     "Shows": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -> pipe \\MICROSOFT##WID\\tsql\\query"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 12,
+     "TimeCreated": "2021-08-02T13:05:33.483Z",
+     "Computer": "ADFS01.simulandlabs.com",
+     "EventID": 33205,
+     "EventRecordID": null,
+     "Shows": "SIMULANDLABS\\wardog: SELECT ServiceSettingsData from IdentityServerPolicy.ServiceSettings in AdfsConfigurationV4"
+    }
+   ]
+  },
+  "G2": {
+   "sha256": "93fbdfc8aaec858f463804c8ef5c1139bac2c7b79db621a518db563bf7f526f2",
+   "rows": [
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 13,
+     "TimeCreated": "2021-08-02T13:11:39.770Z",
+     "Computer": "DC01.simulandlabs.com",
+     "EventID": 4662,
+     "EventRecordID": null,
+     "Shows": "wardog read thumbnailPhoto of object %{9736f74f-fd37-4b02-80e8-8120a72ad6c2}"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 14,
+     "TimeCreated": "2021-08-02T13:11:39.770Z",
+     "Computer": "DC01.simulandlabs.com",
+     "EventID": 4662,
+     "EventRecordID": null,
+     "Shows": "wardog read thumbnailPhoto of object %{9736f74f-fd37-4b02-80e8-8120a72ad6c2}"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 0,
+     "TimeCreated": "2021-08-02T13:11:39.772Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "wardog (powershell.exe on adfs01.simulandlabs.com) LDAP search in CN=ADFS,CN=Microsoft,CN=Program Data, filter (objectClass=*)"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 1,
+     "TimeCreated": "2021-08-02T13:11:39.774Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "wardog (powershell.exe on adfs01.simulandlabs.com) LDAP search in CN=ADFS,CN=Microsoft,CN=Program Data, filter (&(objectclass=contact)(!name=CryptoPolicy)(ThumbnailPhoto=*))"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 2,
+     "TimeCreated": "2021-08-02T13:11:53.583Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "wardog (powershell.exe on adfs01.simulandlabs.com) LDAP search in CN=ADFS,CN=Microsoft,CN=Program Data, filter (name=CryptoPolicy)"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 19,
+     "TimeCreated": "2021-08-02T13:11:53.630Z",
+     "Computer": "DC01.simulandlabs.com",
+     "EventID": 4662,
+     "EventRecordID": null,
+     "Shows": "wardog read thumbnailPhoto of object %{9736f74f-fd37-4b02-80e8-8120a72ad6c2}"
+    },
+    {
+     "FileId": "693a86732e0762c7",
+     "EventIndex": 3,
+     "TimeCreated": "2021-08-02T13:11:53.634Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "wardog (powershell.exe on adfs01.simulandlabs.com) LDAP search in CN=ADFS,CN=Microsoft,CN=Program Data, filter (l=9736f74f-fd37-4b02-80e8-8120a72ad6c2)"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 20,
+     "TimeCreated": "2021-08-02T13:13:11.000Z",
+     "Computer": "DC01.simulandlabs.com",
+     "EventID": 4662,
+     "EventRecordID": null,
+     "Shows": "wardog read thumbnailPhoto of object %{9736f74f-fd37-4b02-80e8-8120a72ad6c2}"
+    },
+    {
+     "FileId": "d5ed3b0b8040ec2f",
+     "EventIndex": 21,
+     "TimeCreated": "2021-08-02T13:13:11.003Z",
+     "Computer": "DC01.simulandlabs.com",
+     "EventID": 4662,
+     "EventRecordID": null,
+     "Shows": "wardog read thumbnailPhoto of object %{9736f74f-fd37-4b02-80e8-8120a72ad6c2}"
+    }
+   ]
+  },
+  "G3": {
+   "sha256": "cd2da421c89ea059131c37f09374fb1c08fc4faf7940188b168ad6ad42fc5949",
+   "rows": [
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "EventIndex": 2,
+     "TimeCreated": "2021-08-02T13:25:12.246Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "pgustavo: Update application (SimuLandApp), success"
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "EventIndex": 3,
+     "TimeCreated": "2021-08-02T13:27:20.017Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "pgustavo: Add delegated permission grant (application not named, permissions now User.Read Mail.ReadWrite on Microsoft Graph), success"
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "EventIndex": 0,
+     "TimeCreated": "2021-08-02T13:29:25.983Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "pgustavo: Update application \u2013 Certificates and secrets management (SimuLandApp), success"
+    },
+    {
+     "FileId": "c45f9b67de7ac1ee",
+     "EventIndex": 1,
+     "TimeCreated": "2021-08-02T13:29:25.983Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "pgustavo: Update application \u2013 Certificates and secrets management (SimuLandApp), success"
+    }
+   ]
+  },
+  "G4": {
+   "sha256": "9c14339280a2cc9aeb4834caff3f5518e658f79ed02eedad60e7a3f51b537c33",
+   "rows": [
+    {
+     "FileId": "0348e0df9231aa31",
+     "EventIndex": 0,
+     "TimeCreated": "2021-08-02T13:32:07.000Z",
+     "Computer": "",
+     "EventID": null,
+     "EventRecordID": null,
+     "Shows": "MailItemsAccessed in the mailbox of pgustavo, Client=REST;; AppId 00000003-0000-0000-c000-000000000000, Succeeded"
+    }
+   ]
+  }
+ }
+}

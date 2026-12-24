@@ -1,0 +1,12 @@
+// Seen but not on the list: a screenshot, clipboard, keylogger, certificate export, remote shell on the second computer, and the Startup item running at logon.
+CaseEvents
+| where FileId == "98a073140860560d"
+| where (EventID == 4104 and tostring(EventData.ScriptBlockText) matches regex @"^(Invoke-ScreenCapture|Get-Keystrokes|Invoke-SeaDukeStage)")
+    or (EventID in (11, 23) and tostring(EventData.TargetFilename) matches regex @"(?i)\\Downloads\\[^\\]+\.(pfx|bmp)$")
+    or (EventID == 23 and tostring(EventData.TargetFilename) endswith @"\OfficeSupplies.7z")
+    or (EventID == 11 and tostring(EventData.TargetFilename) endswith @"\Temp\python.exe" and Computer startswith "NASHUA")
+    or (EventID == 4103 and tostring(EventData.Payload) startswith "CommandInvocation(Get-Clipboard)")
+    or (EventID == 1 and tostring(EventData.Image) endswith @"\wsmprovhost.exe" and Computer startswith "NASHUA")
+    or (EventID == 1 and tostring(EventData.CommandLine) has_any ("hostui.bat", "hostui.exe") and tostring(EventData.Image) !endswith @"\conhost.exe")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 4104, substring(EventData.ScriptBlockText, 0, 120), EventID == 4103, "Get-Clipboard ran", EventID == 23, strcat(EventData.Image, " deleted ", EventData.TargetFilename), EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename), strcat(EventData.ParentImage, " started: ", EventData.CommandLine))
+| order by TimeCreated asc

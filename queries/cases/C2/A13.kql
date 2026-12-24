@@ -1,0 +1,6 @@
+// A13: tools and archives deleted on the second computer. Deletions (23) and the commands for them.
+CaseEvents
+| where FileId == "98a073140860560d" and Computer startswith "NASHUA"
+| where (EventID in (1, 23) and tostring(EventData.Image) endswith @"\sdelete64.exe") or (EventID == 23 and tostring(EventData.TargetFilename) endswith @"\sdelete64.exe")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = iff(EventID == 1, tostring(EventData.CommandLine), strcat(EventData.Image, " deleted ", EventData.TargetFilename))
+| order by TimeCreated asc

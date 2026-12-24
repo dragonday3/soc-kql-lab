@@ -1,0 +1,4 @@
+// What LB3.exe did according to Sysmon: ransom notes written and event log channels changed in the registry.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and tostring(EventData.Image) endswith @"\LB3.exe" and EventID in (11, 13)
+| summarize Notes = countif(EventID == 11 and tostring(EventData.TargetFilename) endswith ".README.txt"), OtherFiles = countif(EventID == 11 and tostring(EventData.TargetFilename) !endswith ".README.txt"), LogChannelChanges = countif(EventID == 13 and tostring(EventData.TargetObject) contains @"\WINEVT\Channels\"), Folders = dcountif(extract(@"^(.*)\\", 1, tostring(EventData.TargetFilename)), EventID == 11), First = min(TimeCreated), Last = max(TimeCreated)

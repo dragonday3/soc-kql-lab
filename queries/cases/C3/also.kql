@@ -1,0 +1,8 @@
+// Seen but not on the list: the batch file behind K2 and the uninstall commands, and a firewall rule for RDP on another port.
+CaseEvents
+| where FileId in ("d7e5b728083f9f42", "3e029c83315658ec")
+| where (EventID == 1 and tostring(EventData.CommandLine) contains @"C:\Temp\1.bat")
+    or (EventID == 13 and tostring(EventData.TargetObject) contains @"\FirewallRules\" and tostring(EventData.Details) contains "2330")
+    or (EventID == 4104 and tostring(EventData.ScriptBlockText) contains "New-NetFirewallRule" and tostring(EventData.ScriptBlockText) contains "2330")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 1, strcat(EventData.ParentImage, " started as ", EventData.User, ": ", EventData.CommandLine), EventID == 13, strcat(EventData.Image, " wrote firewall rule: ", EventData.Details), extract(@"(New-NetFirewallRule[^\r\n]*)", 1, tostring(EventData.ScriptBlockText)))
+| order by TimeCreated asc

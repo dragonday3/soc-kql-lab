@@ -1,0 +1,7 @@
+// A12: Rar.exe is told to make an archive with a password (-hp) on the second computer, and writes it.
+CaseEvents
+| where FileId == "98a073140860560d" and Computer startswith "NASHUA"
+| where (EventID == 1 and tostring(EventData.Image) endswith @"\Rar.exe" and tostring(EventData.CommandLine) contains " -hp")
+    or (EventID in (11, 23) and tostring(EventData.TargetFilename) endswith @"\Desktop\working.zip")
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = case(EventID == 1, tostring(EventData.CommandLine), EventID == 11, strcat(EventData.Image, " wrote ", EventData.TargetFilename), strcat(EventData.Image, " deleted ", EventData.TargetFilename))
+| order by TimeCreated asc

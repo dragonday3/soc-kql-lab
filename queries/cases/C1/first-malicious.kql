@@ -1,0 +1,7 @@
+// The attacker's machine talks to the ActiveMQ port, and ActiveMQ (Java) fetches something back.
+CaseEvents
+| where FileId == "6fb7acc46cae3150" and EventID == 3
+| where tostring(EventData.Image) endswith @"\java.exe"
+| where tostring(EventData.DestinationPort) == "61616" or tostring(EventData.DestinationPort) == "8080"
+| project FileId, EventIndex, TimeCreated, Computer, EventID, EventRecordID, Shows = strcat(EventData.Image, " ", EventData.SourceIp, " -> ", EventData.DestinationIp, ":", EventData.DestinationPort)
+| order by TimeCreated asc
