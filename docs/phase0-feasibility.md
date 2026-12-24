@@ -8,10 +8,10 @@ This is Azure Data Explorer (Kusto), not Microsoft Sentinel.
 |---|---|
 | Events in the source file | 130 |
 | Rows in Kusto | 130 |
-| Upload and queue | 3.6 s |
-| Upload start to all rows queryable | 26.0 s |
+| Upload and queue | 3.1 s |
+| Upload start to all rows queryable | 21.3 s |
 | Table batching window | 00:00:20 |
-| Query rows / time including network | 11 / 0.25 s |
+| Query rows / time including network | 11 / 0.41 s |
 | Service type reported by the cluster | Azure Data Explorer Personal |
 | Node | 4 processors, 8 GiB memory |
 | Concurrent ingestions / queries | 3 / 40 |
@@ -24,9 +24,7 @@ About 100 GB uncompressed (20 GB compressed), 10 databases, 100 tables per datab
 
 ## Evidence notes
 
-- Account metadata was removed from `evidence/phase0.json` after the run; the script now removes it before writing.
-- `.show database <db> details` failed with a syntax error in the recorded run. The script no longer runs it, so no database-level size was measured.
-- `.show table details` reported 0 rows although the count query returned all rows. Its statistics probably lag behind ingestion; the count query is the figure used here.
+- Account metadata is removed before `evidence/phase0.json` is written.
 
 ## Cost
 

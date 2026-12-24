@@ -1,6 +1,7 @@
 """Phase 0 feasibility: one device-code sign-in, one ingestion, one query, limits recorded.
 
-Usage: python scripts/phase0.py <windows-sysmon.log> [--parse-only | --report]
+Usage: python scripts/phase0.py <windows-sysmon.log> [--parse-only | --report | --replace]
+--replace drops the Phase 0 table first, so the run can be repeated.
 Needs KUSTO_CLUSTER (cluster URI) and KUSTO_DB, from the environment or a git-ignored .env.
 KUSTO_TENANT defaults to "organizations" (work or school accounts); see README for personal accounts.
 The token lives in this process's memory only.
@@ -65,6 +66,7 @@ def report(rows):
     offering = json.loads(e["limits"][".show version"][0]["ServiceOffering"])["Type"]
     cap = {r["Resource"]: r["Total"] for r in e["limits"][".show capacity"]}
     batching = json.loads(e["limits"][f".show table {TABLE} details"][0]["IngestionBatchingPolicy"])
+    stats = e["limits"][f".show table {TABLE} details"][0]["TotalRowCount"]
     years = collections.Counter(r["TimeCreated"][:4] for r in rows)
     hits = collections.Counter(r["TimeCreated"][:4] for r in e["query_rows"])
     lines = ["# Phase 0: feasibility", "",
@@ -86,9 +88,9 @@ def report(rows):
         "Free for one year; Microsoft may renew it, and may change or end the service at any time without notice. "
         "Source: https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free (read 2026-12-23).", "",
         "## Evidence notes", "",
-        "- Account metadata was removed from `evidence/phase0.json` after the run; the script now removes it before writing.",
-        "- `.show database <db> details` failed with a syntax error in the recorded run. The script no longer runs it, so no database-level size was measured.",
-        "- `.show table details` reported 0 rows although the count query returned all rows. Its statistics probably lag behind ingestion; the count query is the figure used here.", "",
+        "- Account metadata is removed before `evidence/phase0.json` is written.",
+        *([f"- `.show table details` reported {stats} rows although the count query returned {e['rows_in_kusto']}. "
+           "Its statistics probably lag behind ingestion; the count query is the figure used here."] if stats != e["rows_in_kusto"] else []), "",
         "## Cost", "",
         "Observed by hand on 2026-12-24, not taken from the evidence file: zero. Cluster creation asked for no card and no Azure subscription, so there is no billing account attached.", "",
         "## Finding: event dates", "",
@@ -149,9 +151,12 @@ def main():
 
     out = {"dataset_sha256": SHA256, "source_events": len(rows), "limits": {}}
     print("signed in, version", clean(run(".show version", True), host), flush=True)
+    if "--replace" in sys.argv:
+        run(f".drop table {TABLE} ifexists", True)
+        print("dropped", TABLE, flush=True)
     if any(r["TableName"] == TABLE for r in run(".show tables", True)):
         if run(f"{TABLE} | count")[0]["Count"]:
-            sys.exit(f"{TABLE} already has rows; drop it first (.drop table {TABLE}) to repeat the run")
+            sys.exit(f"{TABLE} already has rows; use --replace to drop it and repeat the run")
     run(f".create-merge table {TABLE} (EventID:int, TimeCreated:datetime, EventRecordID:long, Computer:string, EventData:dynamic)", True)
 
     body = "\n".join(json.dumps(r) for r in rows).encode()
