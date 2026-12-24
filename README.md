@@ -10,7 +10,7 @@ Status: Phases 0 to 5. Five of the eight cases are done, and the 50 detection ru
 - **Phase 3, ingestion:** the case files and the held-out files are loaded by script, and the row count of every file is compared with the catalogue. The reader and all 50 queries were first tested on made-up events. See [docs/ingestion.md](docs/ingestion.md).
 - **Phase 4, investigations:** cases C1 to C5 are done as known-answer exercises, with queries, a timeline and an incident report for each. The scores, misses included, are in [reports/README.md](reports/README.md). Cases H1 to H3 are reserved for hands-on work and have not been queried.
 - **Phase 5, rules:** the 50 frozen rules ran once, unchanged, on 465 held-out files. They detected 143 of 473 scored pairs of file and technique (30.2%), or 40.1% of the 357 pairs where the file has an event type that a rule for the technique reads. Results by technique and format, every miss with a reason, and what these numbers do not show are in [docs/rule-results.md](docs/rule-results.md).
-- **Next:** a runbook for the three reserved cases.
+- **Phase 6, hands-on work:** [docs/runbook.md](docs/runbook.md) explains how to do the three reserved cases, H1 to H3, by hand. They have not been done yet, so there are no results for them.
 
 The engine is an Azure Data Explorer free cluster. It uses the same query language as Microsoft Sentinel, but it is not Sentinel.
 
@@ -59,6 +59,10 @@ The cluster depends on one Microsoft account and a free service, so it can disap
 
 `test` checks the scoring on made-up results. The run itself was `ruletest.py run`, which needs a sign-in and a committed working tree, checks the frozen files and the loaded table first, and saves every run in `evidence/rules/`. Now that the first complete run exists, it refuses another one unless it is labelled `"after tuning"` or `"after harness fix"`, the only two kinds of later run in the plan. `report` builds the two result pages from the first run and from the reasons in `data/miss-reasons.yml`. `check` works offline. It cannot judge whether a reason is right; that needs a reader.
 
+## Do the hands-on cases
+
+Follow [docs/runbook.md](docs/runbook.md). `scripts/handson.py` makes an empty report and checks offline that nothing is missing in a finished one. It holds no answers.
+
 ## Check the sources
 
 ```
@@ -69,7 +73,7 @@ This downloads every catalogued file again, about 1.4 GB, and compares it with `
 
 ## Check the plan
 
-Offline, no cluster needed. The first command checks that the cases, rules and held-out files agree with the catalogue. The others check the 50 rule queries and the case queries with Microsoft's KQL parser (Node.js needed).
+Offline, no cluster needed. The first command checks that the cases, rules and held-out files agree with the catalogue. The others check the 50 rule queries, the case queries and the practice queries in the runbook with Microsoft's KQL parser (Node.js needed).
 
 ```
 .venv\Scripts\python scripts\prereg.py check
@@ -85,4 +89,4 @@ Code and documentation are MIT ([LICENSE](LICENSE)). Dataset files are not copie
 
 ## AI assistance
 
-An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, wrote and ran the queries of cases C1 to C5 and wrote their reports, wrote the code that runs and scores the rules, ran it, chose the reasons for the misses, and researched the licences and similar work. Cluster creation and sign-in were done by hand.
+An AI assistant (Claude) wrote the scripts and documentation in this repository, chose the datasets, ran the ingestion and the Phase 0 query, drafted the cases and the test plan, wrote the made-up test events, wrote and ran the queries of cases C1 to C5 and wrote their reports, wrote the code that runs and scores the rules, ran it, chose the reasons for the misses, wrote the runbook, report template and completeness check for the hands-on cases, and researched the licences and similar work. Cluster creation and sign-in were done by hand.

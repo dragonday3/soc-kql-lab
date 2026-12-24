@@ -1,4 +1,4 @@
-// Offline check: every query in queries/rules/ and queries/cases/ parses and binds with Microsoft's own KQL parser. No cluster, no sign-in.
+// Offline check: every query in queries/rules/, queries/cases/, queries/hands-on/ and docs/runbook.md parses and binds with Microsoft's own KQL parser. No cluster, no sign-in.
 //   npm install --no-save --ignore-scripts @kusto/language-service-next@12.4.1
 //   node scripts/kql-check.js
 const fs = require("fs"), path = require("path");
@@ -33,4 +33,13 @@ for (const [folder, table] of [["rules", "HeldOut"], ["cases", "CaseEvents"]]) {
   failed += bad;
   console.log(`${folder}: ${files.length - (files.length ? bad : 0)}/${files.length} queries parse and bind`);
 }
+// The practice queries in the runbook, and hands-on queries as soon as there are any.
+const own = path.join(root, "queries", "hands-on");
+const texts = [...fs.readFileSync(path.join(root, "docs", "runbook.md"), "utf8").matchAll(/```kql\r?\n([\s\S]*?)```/g)].map((m, n) => ["runbook query " + (n + 1), m[1]]);
+if (!texts.length) throw new Error("no queries found in the runbook");
+if (fs.existsSync(own)) for (const f of fs.readdirSync(own, { recursive: true }).filter(f => f.endsWith(".kql"))) texts.push([f, fs.readFileSync(path.join(own, f), "utf8")]);
+const wrong = texts.map(([name, text]) => [name, problems(text, "CaseEvents")]).filter(([, p]) => p.length);
+for (const [name, p] of wrong) console.log(name + ": " + p.join("; "));
+failed += wrong.length;
+console.log(`runbook and hands-on: ${texts.length - wrong.length}/${texts.length} queries parse and bind`);
 process.exit(failed ? 1 : 0);

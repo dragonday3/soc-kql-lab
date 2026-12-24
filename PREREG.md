@@ -513,3 +513,11 @@ No frozen file, query, case or rule has been changed.
 - *Reasons changed in review:* the first version had 148 "no rule for that variant", 63 "rule logic did not match" and 3 "field mapping", with 22 pairs that show no step. The review found entries that did not treat similar files alike, and one file wrongly marked as showing no step. The result is 128, 84 and 2, with 25 pairs that show no step. The rates do not depend on these reasons.
 - *Code changed after the run:* only the text of the result pages, for that count, for the meaning of the two reasons, for how the events were read and in the sentence about alerts on other techniques. The scoring did not change.
 - *Not done:* no rule was changed or tuned, and no later run was made. H1 to H3 were not queried.
+
+**2026-12-24, before any hands-on work on H1 to H3.** The runbook (`docs/runbook.md`) adds three rules to section 2.1. They can only lower a score:
+
+- *Help:* any use of an AI assistant is written down in the report. If help pointed to what to look for, gave a query for the case or explained one of its events, the item is "found with help" and not counted. This extends the rule for the linked page of H1 to all three cases and to all kinds of help. General questions about KQL or event types are written down and have no effect.
+- *Order:* the report, queries and results are committed before the scored items are opened.
+- *Hints seen before:* the report says which file names, scored items or reports were seen before it was written.
+
+The recordings of H1 to H3 were not read or queried to write the runbook. Its author, an AI assistant, had seen their file names and the scored items, which are in this plan. The practice queries use a C3 recording.
